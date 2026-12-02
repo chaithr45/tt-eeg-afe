@@ -141,7 +141,7 @@ The first complete layout passed DRC, LVS and the precheck, but post-layout simu
 
 The Helsinki dataset~\cite{stevenson2019} contains EEG from 79 term neonates (111.9\,h) sampled at 256\,Hz and annotated second by second by three experts. We use the derivations C3--P3, C4--P4 and P3--P4 and take the experts' majority as the reference: 492 seizures in 46 neonates. A first threshold detector built in hardware owed its 14.2\% sensitivity to one neonate, and its line length separated seizure from non-seizure within neonates (AUC 0.74) but barely across them (0.52), which motivated background normalisation, a trained classifier and the following protocol.
 
-All results use nested patient-wise cross-validation: the neonates form five outer folds, each tested once, and every choice of features, model and threshold is made by four-fold cross-validation inside the training neonates. The threshold targets 0.5, 1 or 2 false alarms per hour (FA/h) on inner out-of-fold scores, so test neonates never influence it. Success criteria were committed before any result was computed. The model search covered windows, montages, feature sets, smoothing and four model families; a small CNN on raw EEG served as an accuracy reference only. We report event sensitivity (fraction of the 492 seizures detected), FA/h, median per-neonate and pooled AUC and Cohen's $\kappa$ against the expert majority~\cite{cohen1960}, with 95\% confidence intervals from bootstrap resampling of neonates.
+All results use nested patient-wise cross-validation: the neonates form five outer folds, each tested once, and every choice of features, model and threshold is made by four-fold cross-validation inside the training neonates. The threshold targets 0.5, 1 or 2 false alarms per hour (FA/h) on inner out-of-fold scores, so test neonates never influence it. Success criteria were committed before any result was computed. The model search covered windows, montages, feature sets, smoothing and four model families; a small CNN on raw EEG served as an accuracy reference only. We report event sensitivity (fraction of the 492 seizures detected), FA/h, median per-neonate and pooled AUC and Cohen's $\kappa$ against each expert, averaged~\cite{cohen1960}, with 95\% confidence intervals from bootstrap resampling of neonates.
 
 \subsection{Filtering and Features}
 
@@ -283,7 +283,7 @@ Trees-only procedure & 0.868 & 0.800 & 50.2 (0.99) & 35/46 & 0.448 \\
 CNN on raw EEG (reference) & 0.901 & 0.888 & 49.8 (1.10) & 39/46 & 0.573 \\
 \textbf{Hardware-exact trees (built)} & \textbf{0.810} & \textbf{0.816} & \textbf{47.8 (0.91)} & \textbf{33/46} & \textbf{0.422} \\
 \bottomrule
-\multicolumn{6}{@{}p{0.98\columnwidth}@{}}{\scriptsize Linear, MLP and cost-aware configurations of the search are omitted.}
+\multicolumn{6}{@{}p{0.98\columnwidth}@{}}{\scriptsize $\kappa$: mean against each expert. Linear, MLP and cost-aware configurations of the search are omitted.}
 \end{tabular}
 \end{table}
 
@@ -305,7 +305,7 @@ Both halves are pre-silicon. Pseudo-resistors are poorly modelled and may differ
 
 The AFE noise is the main gap. The bipolar noise of about 20\uVpp{} suits medium- and high-amplitude discharges, but it is close to the 25-\textmu V\textsubscript{pp} lower limit of normal term background, above the smallest seizures~\cite{tsuchida2013} and an order of magnitude above clinical converters~\cite{ads1299}. The detector was evaluated on clinical recordings, so the effect of this noise on detection is not yet known; the next experiment adds the AFE's simulated noise and transfer function to the Helsinki recordings and repeats the nested evaluation. Chopper stabilisation or larger input devices would attack the $1/f$ noise.
 
-The detector is not at expert level. Its agreement with the expert majority ($\kappa = 0.42$, 95\% CI 0.30--0.54) is well below that between the experts ($\kappa = 0.76$), 13 of the 46 neonates with seizures have none detected, and the per-neonate sensitivity is bimodal for every detector we tested. Software detectors report higher figures on their own data and protocols~\cite{temko2011,ansari2019,oshea2020}, which are not directly comparable. The implemented configuration (three channels, 8-s windows, 36 features) was fixed after the model search, on hardware-cost grounds and with outer-fold results known, which we disclose as a protocol amendment; the pre-declared trees-only procedure, fixed in advance, scored 50.2\%, so the late choice did not inflate the reported 47.8\%.
+The detector is not at expert level. Its mean $\kappa$ against each expert (0.42, 95\% CI 0.30--0.54) is well below the experts' mean pairwise $\kappa$ (0.76), 13 of the 46 neonates with seizures have none detected, and the per-neonate sensitivity is bimodal for every detector we tested. Software detectors report higher figures on their own data and protocols~\cite{temko2011,ansari2019,oshea2020}, which are not directly comparable. The implemented configuration (three channels, 8-s windows, 36 features) was fixed after the model search, on hardware-cost grounds and with outer-fold results known, which we disclose as a protocol amendment; the pre-declared trees-only procedure, fixed in advance, scored 50.2\%, so the late choice did not inflate the reported 47.8\%.
 
 \section{Conclusion}
 

@@ -1,0 +1,48 @@
+# DECISIONS
+
+One line of context, the choice, the reason. Newest at the bottom of each section.
+
+## Toolchain (4 Dec 2026)
+
+- **PDK:** open_pdks SKY130 `0fe599b2afb6708d281543108caf8310912f54af`, installed from the volare release files. The repository did not record which PDK produced the committed results.
+  - The typical schematic results reproduce exactly with this version: `summary.json`, all fields identical to 11 digits.
+- **Magic:** 8.3.710, built from source. Ubuntu's Magic 8.3.105 cannot read this PDK's tech file.
+- **ngspice:** 42.
+- **netgen:** netgen-lvs from Ubuntu.
+- **Re-extraction result:** extracting the committed layout with these tools gives slightly different post-layout numbers from the committed `postlayout.json`, which came from an unrecorded Magic version. Classic models, tt, 27 °C:
+
+  | | Committed | Re-extracted |
+  |---|---|---|
+  | Gain | 37.756 dB | 37.751 dB |
+  | Noise | 2.952 µVrms | 2.925 µVrms |
+  | PSRR at 50 Hz | 85.6 dB | 83.4 dB |
+
+  All new post-layout numbers use the re-extraction with the tools above.
+
+## Characterisation A of the existing amplifier (branch analog-upgrade)
+
+- **Pseudo-resistors:**
+  - **AC and noise:** each pseudo-resistor is linearised at R0 measured for that model set, corner and temperature (`char/pr_r0.py`). The old fixed 1.3e13 Ω is not used: R0 runs from about 1e14 Ω at 0 °C to about 8e11 Ω at 70 °C, so the fixed value hid most of the high-pass corner and low-frequency noise variation.
+  - **Operating point:** each linear pseudo-resistor gets a parallel 1e12 Ω branch in series with a 1e19 H inductor, which is a short at DC and open at every analysis frequency. This lets the operating point converge with R0 up to 1e15 Ω, adds no AC load and no noise, and is checked by f_L matching 1/(2π R0 C2).
+- **Corners:**
+  - **AC sweep:** 5 process corners, 1.62 / 1.8 / 1.98 V (±10 %), and 0 / 27 / 37 / 50 / 70 °C, for the schematic and the extracted layout, with both model sets.
+  - **Transient tests:** the typical point for both views, plus four corners for the schematic only: ss/1.62 V/0 °C, sf/1.62 V/0 °C, ff/1.98 V/70 °C and fs/1.98 V/70 °C. Transient runs cost minutes each, and these corners bound the pseudo-resistor and supply extremes.
+- **Noise and NEF bands:**
+  - Noise is integrated over 0.5–100 Hz and over 0.5–35 Hz.
+  - NEF and PEF are given over the amplifier's full −3 dB band, the convention of Harrison and Charles, and over 0.5–100 Hz. Both use the total supply current, bias included.
+- **Monte Carlo:**
+  - **Samples:** 200 per kind, model set and view, at tt/1.8 V/27 °C.
+  - **MIM capacitors:** PDK models, so the C1/C2 ratio mismatch is included.
+  - **Pseudo-resistors:** each one's R0 is measured in the same run on a MOS copy carrying that die's variation, then set with `alter`.
+  - **Two kinds:**
+    - "die" (process and mismatch; one channel per chip, as on Tiny Tapeout);
+    - "within" (mismatch only; two channels on one chip).
+  - **Classic models:** "die" cannot run (see LOG), so only "within" runs for them.
+- **CMRR:** after digital re-referencing of two single-ended channels, CMRR = |(A1 + A2)/2| / |A1 − A2|, at 50 Hz and at 0.5 Hz.
+- **Output DC offset:** taken with the reset switches closed, where the operating point is unique. It equals the OTA input offset, since the closed-loop DC gain is 1.
+- **Electrode DC offset test:** ±300 mV, present from power-up. This is a proposed value, pending a citation and your approval.
+
+## Reporting
+
+- **Worse of the two model sets:** every headline number is the worse of classic and continuous, and the set is named.
+- **Two worst-corner columns:** 0–50 °C, the v1 specification, and 0–70 °C.

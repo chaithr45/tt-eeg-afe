@@ -1,0 +1,352 @@
+[
+ {
+  "models": "ngspice",
+  "corner": "tt",
+  "temp": 0,
+  "r0_ohm": 185510939818966.56,
+  "f_lo_hz": 0.005570958011691432
+ },
+ {
+  "models": "ngspice",
+  "corner": "tt",
+  "temp": 27,
+  "r0_ohm": 66482240278377.67,
+  "f_lo_hz": 0.015545108770605016
+ },
+ {
+  "models": "ngspice",
+  "corner": "tt",
+  "temp": 37,
+  "r0_ohm": 21756442958728.875,
+  "f_lo_hz": 0.04750195877153899
+ },
+ {
+  "models": "ngspice",
+  "corner": "tt",
+  "temp": 50,
+  "r0_ohm": 5556875869262.095,
+  "f_lo_hz": 0.18598105855801944
+ },
+ {
+  "models": "ngspice",
+  "corner": "tt",
+  "temp": 70,
+  "r0_ohm": 806717006533.92,
+  "f_lo_hz": 1.281085743910649
+ },
+ {
+  "models": "ngspice",
+  "corner": "ff",
+  "temp": 0,
+  "r0_ohm": 395375626574491.25,
+  "f_lo_hz": 0.0026139033035365066
+ },
+ {
+  "models": "ngspice",
+  "corner": "ff",
+  "temp": 27,
+  "r0_ohm": 30847398123533.332,
+  "f_lo_hz": 0.033502782059678694
+ },
+ {
+  "models": "ngspice",
+  "corner": "ff",
+  "temp": 37,
+  "r0_ohm": 10835290854586.473,
+  "f_lo_hz": 0.09538033360714257
+ },
+ {
+  "models": "ngspice",
+  "corner": "ff",
+  "temp": 50,
+  "r0_ohm": 2970191255604.8706,
+  "f_lo_hz": 0.34794852166192075
+ },
+ {
+  "models": "ngspice",
+  "corner": "ff",
+  "temp": 70,
+  "r0_ohm": 481108677227.7512,
+  "f_lo_hz": 2.1481085362998855
+ },
+ {
+  "models": "ngspice",
+  "corner": "ss",
+  "temp": 0,
+  "r0_ohm": 178931739901337.4,
+  "f_lo_hz": 0.00577579839669996
+ },
+ {
+  "models": "ngspice",
+  "corner": "ss",
+  "temp": 27,
+  "r0_ohm": 59595740695988.25,
+  "f_lo_hz": 0.01734140132115932
+ },
+ {
+  "models": "ngspice",
+  "corner": "ss",
+  "temp": 37,
+  "r0_ohm": 23668637148559.4,
+  "f_lo_hz": 0.04366426549843753
+ },
+ {
+  "models": "ngspice",
+  "corner": "ss",
+  "temp": 50,
+  "r0_ohm": 6510950662115.668,
+  "f_lo_hz": 0.15872853444493187
+ },
+ {
+  "models": "ngspice",
+  "corner": "ss",
+  "temp": 70,
+  "r0_ohm": 895905200328.7708,
+  "f_lo_hz": 1.153552469682757
+ },
+ {
+  "models": "ngspice",
+  "corner": "fs",
+  "temp": 0,
+  "r0_ohm": 295147905093737.3,
+  "f_lo_hz": 0.0035015449495148995
+ },
+ {
+  "models": "ngspice",
+  "corner": "fs",
+  "temp": 27,
+  "r0_ohm": 20114349351949.258,
+  "f_lo_hz": 0.05137991979545319
+ },
+ {
+  "models": "ngspice",
+  "corner": "fs",
+  "temp": 37,
+  "r0_ohm": 7521608179399.895,
+  "f_lo_hz": 0.1374006238813857
+ },
+ {
+  "models": "ngspice",
+  "corner": "fs",
+  "temp": 50,
+  "r0_ohm": 2233523947701.939,
+  "f_lo_hz": 0.46270990624668
+ },
+ {
+  "models": "ngspice",
+  "corner": "fs",
+  "temp": 70,
+  "r0_ohm": 397134135521.2534,
+  "f_lo_hz": 2.6023289463254176
+ },
+ {
+  "models": "ngspice",
+  "corner": "sf",
+  "temp": 0,
+  "r0_ohm": 559522096287129.94,
+  "f_lo_hz": 0.0018470649565026853
+ },
+ {
+  "models": "ngspice",
+  "corner": "sf",
+  "temp": 27,
+  "r0_ohm": 56272241163693.09,
+  "f_lo_hz": 0.01836560327203881
+ },
+ {
+  "models": "ngspice",
+  "corner": "sf",
+  "temp": 37,
+  "r0_ohm": 17984212607519.88,
+  "f_lo_hz": 0.057465604916655866
+ },
+ {
+  "models": "ngspice",
+  "corner": "sf",
+  "temp": 50,
+  "r0_ohm": 4379049039798.8057,
+  "f_lo_hz": 0.2360041294464155
+ },
+ {
+  "models": "ngspice",
+  "corner": "sf",
+  "temp": 70,
+  "r0_ohm": 598697936759.6871,
+  "f_lo_hz": 1.7262021346429117
+ },
+ {
+  "models": "combined",
+  "corner": "tt",
+  "temp": 0,
+  "r0_ohm": 787061081024302.1,
+  "f_lo_hz": 0.0013130793547762377
+ },
+ {
+  "models": "combined",
+  "corner": "tt",
+  "temp": 27,
+  "r0_ohm": 66028614120598.19,
+  "f_lo_hz": 0.015651905922987985
+ },
+ {
+  "models": "combined",
+  "corner": "tt",
+  "temp": 37,
+  "r0_ohm": 21832081161049.918,
+  "f_lo_hz": 0.04733738615284529
+ },
+ {
+  "models": "combined",
+  "corner": "tt",
+  "temp": 50,
+  "r0_ohm": 5553007573455.5,
+  "f_lo_hz": 0.18611061533232767
+ },
+ {
+  "models": "combined",
+  "corner": "tt",
+  "temp": 70,
+  "r0_ohm": 806739059234.7998,
+  "f_lo_hz": 1.2810507246558003
+ },
+ {
+  "models": "combined",
+  "corner": "ff",
+  "temp": 0,
+  "r0_ohm": 698574923920999.6,
+  "f_lo_hz": 0.0014794027398523572
+ },
+ {
+  "models": "combined",
+  "corner": "ff",
+  "temp": 27,
+  "r0_ohm": 58352689966080.83,
+  "f_lo_hz": 0.017710814309359432
+ },
+ {
+  "models": "combined",
+  "corner": "ff",
+  "temp": 37,
+  "r0_ohm": 18828011311319.434,
+  "f_lo_hz": 0.054890218587214934
+ },
+ {
+  "models": "combined",
+  "corner": "ff",
+  "temp": 50,
+  "r0_ohm": 4657349874215.695,
+  "f_lo_hz": 0.22190165745598345
+ },
+ {
+  "models": "combined",
+  "corner": "ff",
+  "temp": 70,
+  "r0_ohm": 662948315525.067,
+  "f_lo_hz": 1.5589053207297905
+ },
+ {
+  "models": "combined",
+  "corner": "ss",
+  "temp": 0,
+  "r0_ohm": 192028565493462.25,
+  "f_lo_hz": 0.0053818745861331976
+ },
+ {
+  "models": "combined",
+  "corner": "ss",
+  "temp": 27,
+  "r0_ohm": 87985662489937.45,
+  "f_lo_hz": 0.011745932543942291
+ },
+ {
+  "models": "combined",
+  "corner": "ss",
+  "temp": 37,
+  "r0_ohm": 28200640666102.754,
+  "f_lo_hz": 0.0366471694270094
+ },
+ {
+  "models": "combined",
+  "corner": "ss",
+  "temp": 50,
+  "r0_ohm": 6862229102140.63,
+  "f_lo_hz": 0.15060319920220866
+ },
+ {
+  "models": "combined",
+  "corner": "ss",
+  "temp": 70,
+  "r0_ohm": 934630512005.6423,
+  "f_lo_hz": 1.1057563851870478
+ },
+ {
+  "models": "combined",
+  "corner": "fs",
+  "temp": 0,
+  "r0_ohm": 187574137388230.5,
+  "f_lo_hz": 0.0055096809764442764
+ },
+ {
+  "models": "combined",
+  "corner": "fs",
+  "temp": 27,
+  "r0_ohm": 73174142960930.47,
+  "f_lo_hz": 0.014123481528067593
+ },
+ {
+  "models": "combined",
+  "corner": "fs",
+  "temp": 37,
+  "r0_ohm": 23957782783484.973,
+  "f_lo_hz": 0.04313728301908189
+ },
+ {
+  "models": "combined",
+  "corner": "fs",
+  "temp": 50,
+  "r0_ohm": 5993033392340.044,
+  "f_lo_hz": 0.1724458364877136
+ },
+ {
+  "models": "combined",
+  "corner": "fs",
+  "temp": 70,
+  "r0_ohm": 844402785363.9161,
+  "f_lo_hz": 1.2239107619659
+ },
+ {
+  "models": "combined",
+  "corner": "sf",
+  "temp": 0,
+  "r0_ohm": 701063906893077.0,
+  "f_lo_hz": 0.0014741504252029614
+ },
+ {
+  "models": "combined",
+  "corner": "sf",
+  "temp": 27,
+  "r0_ohm": 59873801653177.39,
+  "f_lo_hz": 0.017260865819533847
+ },
+ {
+  "models": "combined",
+  "corner": "sf",
+  "temp": 37,
+  "r0_ohm": 19164203953070.51,
+  "f_lo_hz": 0.05392729376976258
+ },
+ {
+  "models": "combined",
+  "corner": "sf",
+  "temp": 50,
+  "r0_ohm": 4661763565155.669,
+  "f_lo_hz": 0.22169156414657598
+ },
+ {
+  "models": "combined",
+  "corner": "sf",
+  "temp": 70,
+  "r0_ohm": 643124641134.4409,
+  "f_lo_hz": 1.6069570194323155
+ }
+]

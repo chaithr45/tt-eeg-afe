@@ -6,7 +6,7 @@ Tests (each its own ngspice run; supply ramps from 0 V, reset held high until t_
            least-squares fit over 10 periods (offset and drift terms included), as tb_tran.fit_tone.
   offset   the 1.0 mVpp tone on top of a DC electrode offset of +300 mV and -300 mV that is present
            from power-up (the input capacitor charges to it while reset is high).
-  artifact a 20 mV or 50 mV step at the electrode once the output has settled; without reset the
+  artifact a 20 mV or 50 mV step of either polarity at the electrode once the output has settled; without reset the
            output saturates and recovers through the pseudo-resistors; with reset a 10 ms pulse on
            rst starts 5 ms after the step. Recovery time = time after the step (no reset) or after the
            reset is released (with reset) until |v_out - v_before| < 100 mV and < 10 mV (output-referred;
@@ -33,7 +33,9 @@ TRST = 0.3
 # tau ~ 10 s. Measured after a 1 s power-up (schematic, classic tt): default options gave +152 mV or
 # -86 mV depending only on the step limit; chgtol=1e-18 reltol=1e-4 gives +0.6 / -0.6 mV against a
 # 5 us reference (LOG.md, 5 Dec). So recovery is judged at 10 mV and 100 mV, not 1 mV.
-OPTS = 'gmin=1e-15 abstol=1e-15 chgtol=1e-18 reltol=1e-4 klu'
+# method=gear: the default trapezoidal method gave a false output drift (1.4-1.7 mV/s against about
+# 0.4 mV/s with 5 us steps) and a larger slow numerical wander, which sets the small-signal THD floor.
+OPTS = 'gmin=1e-15 abstol=1e-15 chgtol=1e-18 reltol=1e-4 method=gear klu'
 
 def _netlist(view):
     fn = tp.netlist(view, small_signal=False)
@@ -82,7 +84,22 @@ def t_thd(view, lib, corner, vdd, temp, app, dc=0.0):
     a, thd = fit_tone(t, vo, 10, tstop - 1.0, drift_order=2)
     ai, _ = fit_tone(t, vi, 10, tstop - 1.0, drift_order=2)
     return dict(test='offset' if dc else 'thd', app_mv=app * 1e3, dc_mv=dc * 1e3, gain_vv=float(a / ai),
-                thd_pct=float(thd), vout_mean_v=float(np.mean(vo[t > tstop - 1.0])))
+                thd_pct=float(thd), floor_pct=_thd_floor(t, vo, tstop - 1.0, a),
+                vout_mean_v=float(np.mean(vo[t > tstop - 1.0])))
+
+def _thd_floor(t, vo, t0, a1, f0=10.0):
+    """Numerical floor of the THD estimate: the same fit with four lines between the harmonics
+    (15, 25, 35, 45 Hz, orthogonal to the harmonics over the 1 s window). A real circuit makes nothing
+    there, so their RSS relative to the fundamental is the floor; a THD within 3 times it is reported
+    as below the floor."""
+    m = t > t0; tt = t[m]; yy = vo[m]
+    cols = [np.ones_like(tt)] + [(tt - tt.mean()) ** k for k in (1, 2)]
+    freqs = [f0 * h for h in range(1, 6)] + [15.0, 25.0, 35.0, 45.0]
+    for f in freqs:
+        cols += [np.sin(2 * np.pi * f * tt), np.cos(2 * np.pi * f * tt)]
+    c, *_ = np.linalg.lstsq(np.column_stack(cols), yy, rcond=None)
+    inter = [np.hypot(c[3 + 2 * k], c[4 + 2 * k]) for k in range(5, 9)]
+    return float(np.sqrt(sum(x * x for x in inter)) / a1 * 100)
 
 def _recovery(t, vo, t0, ref, tol):
     m = t > t0
@@ -163,22 +180,48 @@ def jobs(quick=False):
                     J.append(('offset', view, lib, c, v, t, dc))
                 J.append(('reset', view, lib, c, v, t))
                 tstop = 60.0 if t >= 27 else 240.0
-                for step in ((0.02, 0.05) if typ else (0.05,)):
+                for step in ((0.02, 0.05, -0.02, -0.05) if typ else (0.05, -0.05)):
                     J.append(('artifact', view, lib, c, v, t, step, False, tstop))
                     J.append(('artifact', view, lib, c, v, t, step, True, 1.5))
                 if t == 70:
                     J.append(('dc', view, lib, c, v, t))
-    return J
+    # longest runs first, so that the two workers finish together
+    cost = lambda a: (a[8] if a[0] == 'artifact' else {'thd': 3, 'offset': 3, 'reset': 2.5, 'dc': 5.3}[a[0]])
+    return sorted(J, key=cost, reverse=True)
 
 if __name__ == '__main__':
+    # Resumable: every finished job is saved to tran_partial.json (with its job tuple), finished jobs are
+    # skipped on the next start, and no new job starts after --budget seconds, so that one invocation fits
+    # a 2-hour background slot. tran.json is written once every job has a result.
     quick = '--quick' in sys.argv
+    budget = float(sys.argv[sys.argv.index('--budget') + 1]) if '--budget' in sys.argv else 1e9
+    final = os.path.join(OUT, 'tran_quick.json' if quick else 'tran.json')
+    partial = final.replace('.json', '_partial.json')
     J = jobs(quick)
-    t0 = time.time(); rows = []
+    rows = json.load(open(partial))['rows'] if os.path.exists(partial) else []
+    done = {tuple(r['job']) for r in rows}
+    todo = [a for a in J if tuple(a) not in done]
+    print(f'{len(done)} done, {len(todo)} to run', flush=True)
+    def dump(fn):
+        json.dump(dict(pdk='open_pdks sky130 0fe599b2afb6708d281543108caf8310912f54af', options=OPTS, rows=rows),
+                  open(fn, 'w'), indent=1)
+    t0 = time.time()
+    from concurrent.futures import wait, FIRST_COMPLETED
     with ProcessPoolExecutor(max_workers=os.cpu_count() or 2) as ex:
-        for i, r in enumerate(ex.map(job, J)):
-            rows.append(r)
-            print(f'{i + 1}/{len(J)} {time.time() - t0:.0f} s', {k: (round(v, 4) if isinstance(v, float) else v) for k, v in r.items()}, flush=True)
-    os.makedirs(OUT, exist_ok=True)
-    json.dump(dict(pdk='open_pdks sky130 0fe599b2afb6708d281543108caf8310912f54af', rows=rows),
-              open(os.path.join(OUT, 'tran_quick.json' if quick else 'tran.json'), 'w'), indent=1)
-    print(f'done in {time.time() - t0:.0f} s')
+        running = {}
+        while todo or running:
+            while todo and len(running) < (os.cpu_count() or 2) and time.time() - t0 < budget:
+                a = todo.pop(0); running[ex.submit(job, a)] = a
+            if not running:
+                break
+            fin, _ = wait(running, return_when=FIRST_COMPLETED)
+            for f in fin:
+                a = running.pop(f); r = f.result(); r['job'] = list(a)
+                rows.append(r); dump(partial)
+                print(f'{len(rows)}/{len(J)} {time.time() - t0:.0f} s', {k: (round(v, 4) if isinstance(v, float) else v)
+                      for k, v in r.items() if k != 'job'}, flush=True)
+    if len(rows) == len(J):
+        dump(final); os.remove(partial)
+        print(f'complete: {len(rows)} jobs, written {os.path.basename(final)}')
+    else:
+        print(f'stopped at the budget: {len(rows)}/{len(J)} saved in {os.path.basename(partial)}; run again to continue')

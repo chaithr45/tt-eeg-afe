@@ -1,0 +1,269 @@
+{
+ "pdk": "open_pdks sky130 0fe599b2afb6708d281543108caf8310912f54af",
+ "results": [
+  {
+   "models": "ngspice",
+   "idd_ua": 15.7031,
+   "devices": [
+    {
+     "device": "M1",
+     "role": "input pair",
+     "id_ua": 1.9776189999999998,
+     "gm_us": 33.21076,
+     "gm_over_id": 16.79330548503023,
+     "vov_mv": -16.72100000000021,
+     "sat_margin_mv": 500.72130999999996
+    },
+    {
+     "device": "M2",
+     "role": "input pair",
+     "id_ua": 1.9730009999999998,
+     "gm_us": 33.13315,
+     "gm_over_id": 16.793275827026953,
+     "vov_mv": -16.9640000000002,
+     "sat_margin_mv": 782.25425
+    },
+    {
+     "device": "M3a",
+     "role": "load mirror (diode side, 1 of 3 in series)",
+     "id_ua": 1.9776189999999998,
+     "gm_us": 17.92844,
+     "gm_over_id": 9.0656693731199,
+     "vov_mv": 211.32289999999998,
+     "sat_margin_mv": 575.8038
+    },
+    {
+     "device": "M4a",
+     "role": "load mirror (output side, 1 of 3 in series)",
+     "id_ua": 1.973,
+     "gm_us": 17.88347,
+     "gm_over_id": 9.06410035478966,
+     "vov_mv": 211.9000000000001,
+     "sat_margin_mv": 294.36240000000004
+    },
+    {
+     "device": "M5",
+     "role": "tail current source",
+     "id_ua": 3.95062,
+     "gm_us": 60.61556,
+     "gm_over_id": 15.343303076479136,
+     "vov_mv": 36.33300000000017,
+     "sat_margin_mv": 224.43335999999996
+    },
+    {
+     "device": "M6",
+     "role": "second stage driver",
+     "id_ua": 9.693663,
+     "gm_us": 172.3282,
+     "gm_over_id": 17.77740777660622,
+     "vov_mv": 83.03610000000006,
+     "sat_margin_mv": 358.28441
+    },
+    {
+     "device": "M7",
+     "role": "second stage current source",
+     "id_ua": 10.11909,
+     "gm_us": 155.13060000000002,
+     "gm_over_id": 15.330489204068744,
+     "vov_mv": 36.33300000000017,
+     "sat_margin_mv": 1254.7598600000001
+    },
+    {
+     "device": "M11",
+     "role": "bias reference (diode)",
+     "id_ua": 0.5037446000000001,
+     "gm_us": 7.726661,
+     "gm_over_id": 15.338449285610206,
+     "vov_mv": 36.33300000000017,
+     "sat_margin_mv": 974.0388600000001
+    },
+    {
+     "device": "M12",
+     "role": "bias mirror",
+     "id_ua": 0.5056202,
+     "gm_us": 7.752069,
+     "gm_over_id": 15.331802408210748,
+     "vov_mv": 36.33300000000017,
+     "sat_margin_mv": 1209.68786
+    },
+    {
+     "device": "M9",
+     "role": "bias (beta multiplier)",
+     "id_ua": 0.5037444,
+     "gm_us": 12.714550000000001,
+     "gm_over_id": 25.240082073368956,
+     "vov_mv": -148.08480000000003,
+     "sat_margin_mv": 644.30604
+    },
+    {
+     "device": "M10",
+     "role": "bias (beta multiplier)",
+     "id_ua": 0.5056203,
+     "gm_us": 12.03971,
+     "gm_over_id": 23.811761513531003,
+     "vov_mv": -89.76840000000003,
+     "sat_margin_mv": 452.39074999999997
+    },
+    {
+     "device": "MR1",
+     "role": "VREF current",
+     "id_ua": 0.5059528,
+     "gm_us": 7.756507,
+     "gm_over_id": 15.33049525568393,
+     "vov_mv": 36.33300000000017,
+     "sat_margin_mv": 1254.5168600000002
+    },
+    {
+     "device": "MR2",
+     "role": "VREF diode",
+     "id_ua": 0.5059528,
+     "gm_us": 12.54774,
+     "gm_over_id": 24.80021851840725,
+     "vov_mv": -134.5969,
+     "sat_margin_mv": 410.16504999999995
+    },
+    {
+     "device": "MS2",
+     "role": "start-up",
+     "id_ua": 0.1180201,
+     "gm_us": 2.659902,
+     "gm_over_id": 22.537703323416945,
+     "vov_mv": -89.76869999999998,
+     "sat_margin_mv": -37.189193
+    }
+   ]
+  },
+  {
+   "models": "combined",
+   "idd_ua": 12.2209,
+   "devices": [
+    {
+     "device": "M1",
+     "role": "input pair",
+     "id_ua": 1.5367899999999999,
+     "gm_us": 26.17537,
+     "gm_over_id": 17.032496307237814,
+     "vov_mv": -31.635999999999996,
+     "sat_margin_mv": 526.83483
+    },
+    {
+     "device": "M2",
+     "role": "input pair",
+     "id_ua": 1.5333240000000001,
+     "gm_us": 26.1142,
+     "gm_over_id": 17.031103667587544,
+     "vov_mv": -31.861999999999835,
+     "sat_margin_mv": 776.71599
+    },
+    {
+     "device": "M3a",
+     "role": "load mirror (diode side, 1 of 3 in series)",
+     "id_ua": 1.5367899999999999,
+     "gm_us": 15.7253,
+     "gm_over_id": 10.232562679351116,
+     "vov_mv": 185.54839999999996,
+     "sat_margin_mv": 567.0469
+    },
+    {
+     "device": "M4a",
+     "role": "load mirror (output side, 1 of 3 in series)",
+     "id_ua": 1.5333240000000001,
+     "gm_us": 15.69209,
+     "gm_over_id": 10.234034033250637,
+     "vov_mv": 186.04500000000002,
+     "sat_margin_mv": 317.24449999999996
+    },
+    {
+     "device": "M5",
+     "role": "tail current source",
+     "id_ua": 3.070113,
+     "gm_us": 49.03974,
+     "gm_over_id": 15.973268736362472,
+     "vov_mv": 20.155999999999842,
+     "sat_margin_mv": 256.97261
+    },
+    {
+     "device": "M6",
+     "role": "second stage driver",
+     "id_ua": 7.414542,
+     "gm_us": 139.5218,
+     "gm_over_id": 18.81731872312545,
+     "vov_mv": 68.45289999999993,
+     "sat_margin_mv": 356.76501
+    },
+    {
+     "device": "M7",
+     "role": "second stage current source",
+     "id_ua": 7.856835,
+     "gm_us": 125.3398,
+     "gm_over_id": 15.952963247923623,
+     "vov_mv": 20.154000000000003,
+     "sat_margin_mv": 1272.61251
+    },
+    {
+     "device": "M11",
+     "role": "bias reference (diode)",
+     "id_ua": 0.3909057,
+     "gm_us": 6.239863,
+     "gm_over_id": 15.96257869864778,
+     "vov_mv": 20.154999999999923,
+     "sat_margin_mv": 965.7053800000001
+    },
+    {
+     "device": "M12",
+     "role": "bias mirror",
+     "id_ua": 0.39257739999999997,
+     "gm_us": 6.263334,
+     "gm_over_id": 15.954392687913264,
+     "vov_mv": 20.154000000000003,
+     "sat_margin_mv": 1227.96849
+    },
+    {
+     "device": "M9",
+     "role": "bias (beta multiplier)",
+     "id_ua": 0.39090549999999996,
+     "gm_us": 9.94786,
+     "gm_over_id": 25.448247722275593,
+     "vov_mv": -158.1997,
+     "sat_margin_mv": 660.96147
+    },
+    {
+     "device": "M10",
+     "role": "bias (beta multiplier)",
+     "id_ua": 0.39257739999999997,
+     "gm_us": 9.440353,
+     "gm_over_id": 24.047112747702748,
+     "vov_mv": -100.26559999999995,
+     "sat_margin_mv": 442.73151
+    },
+    {
+     "device": "MR1",
+     "role": "VREF current",
+     "id_ua": 0.3928404,
+     "gm_us": 6.26697,
+     "gm_over_id": 15.952967159182203,
+     "vov_mv": 20.154000000000003,
+     "sat_margin_mv": 1272.3855099999998
+    },
+    {
+     "device": "MR2",
+     "role": "VREF diode",
+     "id_ua": 0.3928404,
+     "gm_us": 9.825495,
+     "gm_over_id": 25.011416850201766,
+     "vov_mv": -144.67979999999997,
+     "sat_margin_mv": 400.39258
+    },
+    {
+     "device": "MS2",
+     "role": "start-up",
+     "id_ua": 0.1175901,
+     "gm_us": 2.711403,
+     "gm_over_id": 23.05808907382509,
+     "vov_mv": -100.26270000000004,
+     "sat_margin_mv": -33.86205
+    }
+   ]
+  }
+ ]
+}

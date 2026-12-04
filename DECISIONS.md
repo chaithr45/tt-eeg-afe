@@ -40,6 +40,10 @@ One line of context, the choice, the reason. Newest at the bottom of each sectio
   - **Classic models:** "die" cannot run (see LOG), so only "within" runs for them.
 - **CMRR:** after digital re-referencing of two single-ended channels, CMRR = |(A1 + A2)/2| / |A1 − A2|, at 50 Hz and at 0.5 Hz.
 - **Output DC offset:** taken with the reset switches closed, where the operating point is unique. It equals the OTA input offset, since the closed-loop DC gain is 1.
+- **Monte Carlo summaries:** mean ± 3σ where the spread is close to Gaussian; median and minimum for CMRR in dB, which is far from Gaussian. For "within" samples the supply current is the sum of two cores, so the per-channel spread is σ(sum)/√2.
+- **f_L in the PVT table:** 1/(2π R0 C2) from the measured R0, because at 0 °C the corner falls below the AC sweep's lowest frequency. The Monte Carlo f_L is read from the AC response (interpolated), since there R0 changes with every sample.
+- **Noise breakdown:** ngspice's per-generator output noise (needs the pts_per_summary argument), grouped by block, referred to the input with the analysis' own gain, integrated over the band. The sum of generators matches the total to better than 1e-12. Schematic only (post-layout noise is within 1 %).
+- **Operating point table:** ngspice device operating-point values at tt/1.8 V/27 °C, both model sets, schematic.
 - **Electrode DC offset test:** ±300 mV, present from power-up. This is a proposed value, pending a citation and your approval.
 
 ## Reporting

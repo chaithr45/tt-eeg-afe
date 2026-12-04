@@ -122,8 +122,13 @@ def mc_stats(mc, view):
         d['f_lo_hz'] = (np.array([r[f'{c}_f_lo_hz'] for r, c in chans(base)]), kind)
         d['out_offset_mv'] = (np.array([r['out_offset_mv'] for r in base if 'out_offset_mv' in r]), kind)
         d['vref_v'] = (np.array([r['vref_v'] for r in base if r.get('vref_v') is not None]), kind)
-        d['idd_ua'] = (np.array([r['idd_ua'] / (2 if r['kind'] == 'within' else 1) for r in base
-                                 if r.get('idd_ua') is not None]), kind + (' (per channel)' if kind == 'within' else ''))
+        tot = np.array([r['idd_ua'] for r in base if r.get('idd_ua') is not None])
+        if kind == 'within' and len(tot):
+            # Two independent cores share one supply, so only their SUM is measured. Per channel:
+            # mean = mean(sum)/2 and sigma = sigma(sum)/sqrt(2) (halving the sum would give sigma/sqrt(2)).
+            m = tot.mean()
+            tot = m / 2 + (tot - m) / np.sqrt(2)
+        d['idd_ua'] = (tot, kind + (' (per channel)' if kind == 'within' else ''))
         if view == 'schematic':
             d['m5_margin_v'] = (np.array([r['m5_margin_v'] for r in base if 'm5_margin_v' in r]), kind)
         if win:
@@ -343,7 +348,7 @@ def figures():
         plt.close(fig); made.append('fig_A3_fl_temperature')
     mc = load('mc.json')
     if mc:
-        fig, axs = plt.subplots(1, 3, figsize=(8.0, 2.8))
+        fig, axs = plt.subplots(1, 3, figsize=(8.0, 3.2))
         for view in VIEWS:
             S = mc_stats(mc, view)
             for lib in ('ngspice', 'combined'):
@@ -356,9 +361,11 @@ def figures():
                         ax.hist(d[key][0], bins=25, histtype='step', color=C_SET[lib], ls=LS_VIEW[view], lw=1.5, label=lab)
                         ax.set_xlabel(xl, fontsize=8)
         axs[0].set_ylabel('Samples')
-        axs[0].legend(fontsize=6.5, frameon=False)
-        fig.suptitle('Monte Carlo at tt, 1.8 V, 27 °C (simulation; offset: die samples where available)', fontsize=8.5, x=0.01, ha='left')
-        fig.tight_layout()
+        h, l = axs[0].get_legend_handles_labels()
+        fig.legend(h, l, ncol=4, fontsize=7, frameon=False, loc='upper left', bbox_to_anchor=(0.01, 0.92))
+        fig.suptitle('Monte Carlo at tt, 1.8 V, 27 °C (simulation). Offset: process + mismatch (continuous), mismatch only '
+                     '(classic). Gain mismatch, CMRR: two channels on one die.', fontsize=7.5, x=0.01, y=0.99, ha='left')
+        fig.tight_layout(rect=(0, 0, 1, 0.89))
         for ext in ('png', 'pdf'):
             fig.savefig(os.path.join(RES, f'fig_A4_montecarlo.{ext}'), dpi=200)
         plt.close(fig); made.append('fig_A4_montecarlo')

@@ -11,8 +11,6 @@ supply and temperature. Corners: tt, ff, ss, fs, sf; supply 1.62, 1.8, 1.98 V (�
 input and the output, 15 pF ∥ 1 MΩ load. The v1 specification is 0–50 °C; the 0–70 °C column is
 reported for completeness (DECISIONS.md).
 
-**Monte Carlo is PARTIAL (mc_partial.json): the run has not finished.**
-
 Not yet available: tran (TODO(measure)).
 
 **Small signal (AC and noise analyses; pseudo-resistors linearised at their R0)**
@@ -27,7 +25,7 @@ Not yet available: tran (TODO(measure)).
 | Input-referred noise, full −3 dB band (µVrms) | 8.67 [co] | 8.66 [co] | 8.99 [co, ss 1.98 V 50 °C] | 8.82 [co, ss 1.62 V 50 °C] | 9.10 [co, ss 1.8 V 70 °C] | 8.87 [cl, tt 1.8 V 70 °C] | – | – |
 | Noise density at 1 Hz (nV/√Hz) | 1206 [co] | 1205 [co] | 2038 [cl, fs 1.62 V 50 °C] | 1982 [cl, fs 1.62 V 50 °C] | 4288 [cl, fs 1.62 V 70 °C] | 4122 [cl, fs 1.62 V 70 °C] | – | – |
 | Noise density at 10 Hz (nV/√Hz) | 398 [co] | 398 [co] | 423 [cl, fs 1.62 V 50 °C] | 421 [cl, fs 1.62 V 50 °C] | 568 [cl, fs 1.62 V 70 °C] | 557 [cl, fs 1.62 V 70 °C] | – | – |
-| Supply current (bias and VREF included) (µA) | 15.70 [cl] | 15.70 [cl] | 18.17 [cl, fs 1.98 V 50 °C] | 18.17 [cl, fs 1.98 V 50 °C] | 19.80 [cl, fs 1.98 V 70 °C] | 19.80 [cl, fs 1.98 V 70 °C] | 12.34 ± 2.57 [co, die, n = 200] | 12.25 ± 2.35 [co, die, n = 200] |
+| Supply current (bias and VREF included) (µA) | 15.70 [cl] | 15.70 [cl] | 18.17 [cl, fs 1.98 V 50 °C] | 18.17 [cl, fs 1.98 V 50 °C] | 19.80 [cl, fs 1.98 V 70 °C] | 19.80 [cl, fs 1.98 V 70 °C] | 15.77 ± 3.39 [cl, within (per channel), n = 200] | 15.77 ± 3.56 [cl, within (per channel), n = 200] |
 | NEF, full −3 dB band | 8.78 [cl] | 8.78 [cl] | 9.95 [cl, ss 1.62 V 0 °C] | 10.19 [cl, ss 1.62 V 0 °C] | 9.95 [cl, ss 1.62 V 0 °C] | 10.19 [cl, ss 1.62 V 0 °C] | – | – |
 | NEF, 0.5–100 Hz | 43.0 [cl] | 43.0 [cl] | 56.3 [cl, fs 1.98 V 50 °C] | 55.4 [cl, fs 1.98 V 50 °C] | 97.5 [cl, fs 1.98 V 70 °C] | 94.3 [cl, fs 1.98 V 70 °C] | – | – |
 | PEF, full −3 dB band | 139 [cl] | 139 [cl] | 160 [cl, ss 1.62 V 0 °C] | 168 [cl, ss 1.62 V 0 °C] | 160 [cl, ss 1.62 V 0 °C] | 168 [cl, ss 1.62 V 0 °C] | – | – |
@@ -37,7 +35,7 @@ Not yet available: tran (TODO(measure)).
 | Input impedance at the pin, 50 Hz (MΩ) | 188 [cl] | 179 [cl] | 188 [cl, tt 1.62 V 0 °C] | 179 [cl, tt 1.98 V 0 °C] | 188 [cl, tt 1.62 V 0 °C] | 179 [cl, tt 1.98 V 0 °C] | – | – |
 | Input impedance at the tile input, 1 Hz (GΩ) | 13.35 [cl] | 12.46 [cl] | 13.34 [cl, fs 1.8 V 50 °C] | 12.46 [cl, tt 1.98 V 0 °C] | 13.32 [cl, fs 1.62 V 70 °C] | 12.46 [cl, tt 1.98 V 0 °C] | – | – |
 | Input impedance at the tile input, 50 Hz (MΩ) | 267 [cl] | 249 [cl] | 267 [cl, tt 1.62 V 0 °C] | 249 [cl, ff 1.98 V 0 °C] | 267 [cl, tt 1.62 V 0 °C] | 249 [cl, ff 1.98 V 0 °C] | – | – |
-| M5 saturation margin, VDS minus VDSAT as magnitudes (schematic only) (V) | 0.224 [cl] | – | -0.035 [cl, ss 1.62 V 0 °C] | – | -0.035 [cl, ss 1.62 V 0 °C] | – | 0.255 ± 0.026 [co, die, n = 200] | – |
+| M5 saturation margin, VDS minus VDSAT as magnitudes (schematic only) (V) | 0.224 [cl] | – | -0.035 [cl, ss 1.62 V 0 °C] | – | -0.035 [cl, ss 1.62 V 0 °C] | – | 0.223 ± 0.030 [cl, within, n = 200] | – |
 
 **Monte Carlo at tt, 1.8 V, 27 °C** (mean ± 3σ, or median and minimum for CMRR)
 
@@ -45,9 +43,12 @@ Not yet available: tran (TODO(measure)).
 |---|---|---|---|---|---|---|---|---|
 | Mid-band gain (10 Hz) (dB) | – | – | – | – | – | – | 37.81 ± 0.10 [co, die, n = 200] | 37.76 ± 0.10 [co, die, n = 200] |
 | High-pass corner f_L (Hz) | – | – | – | – | – | – | 0.0156 ± 0.0049 [co, die, n = 200] | 0.0147 ± 0.0046 [co, die, n = 200] |
-| Output DC offset (= OTA input offset, reset closed) (mV) | – | – | – | – | – | – | -0.20 ± 0.86 [co, die, n = 200] | -0.23 ± 0.71 [co, die, n = 200] |
-| VREF (V) | – | – | – | – | – | – | 0.443 ± 0.009 [co, die, n = 200] | 0.443 ± 0.009 [co, die, n = 200] |
-| Supply current (µA) | – | – | – | – | – | – | 12.34 ± 2.57 [co, die, n = 200] | 12.25 ± 2.35 [co, die, n = 200] |
-| M5 saturation margin (V) | – | – | – | – | – | – | 0.255 ± 0.026 [co, die, n = 200] | – |
+| Output DC offset (= OTA input offset, reset closed) (mV) | – | – | – | – | – | – | -0.20 ± 0.86 [co, die, n = 200] | -0.23 ± 0.83 [cl, within, n = 200] |
+| VREF (V) | – | – | – | – | – | – | 0.453 ± 0.010 [cl, within, n = 200] | 0.453 ± 0.010 [cl, within, n = 200] |
+| Supply current (µA) | – | – | – | – | – | – | 15.77 ± 3.39 [cl, within (per channel), n = 200] | 15.77 ± 3.56 [cl, within (per channel), n = 200] |
+| M5 saturation margin (V) | – | – | – | – | – | – | 0.223 ± 0.030 [cl, within, n = 200] | – |
+| Gain mismatch between two channels on one die (%) | – | – | – | – | – | – | -0.002 ± 1.394 [cl, within, n = 200] | 0.040 ± 1.264 [cl, within, n = 200] |
+| CMRR at 50 Hz after re-referencing, two channels on one die (dB) | – | – | – | – | – | – | median 49.5, min 36.2 [cl, within, n = 200] | median 49.8, min 38.0 [cl, within, n = 200] |
+| CMRR at 0.5 Hz after re-referencing, two channels on one die (dB) | – | – | – | – | – | – | median 46.5, min 36.2 [cl, within, n = 200] | median 47.0, min 37.9 [cl, within, n = 200] |
 | CMRR at 50 Hz after re-referencing, channels on two chips (dB) | – | – | – | – | – | – | median 49.4, min 35.2 [co, die pairs, n = 100] | median 48.7, min 38.7 [co, die pairs, n = 100] |
 | CMRR at 0.5 Hz after re-referencing, channels on two chips (dB) | – | – | – | – | – | – | median 44.3, min 34.6 [co, die pairs, n = 100] | median 44.9, min 37.8 [co, die pairs, n = 100] |

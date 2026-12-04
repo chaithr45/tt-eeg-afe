@@ -43,3 +43,20 @@ Problems met and what was done about them. Newest at the bottom.
   - At 70 °C (classic, fs, 1.62 V) the pseudo-resistors give 80 % (5.8 of 6.5 µVrms), because R0 has fallen to 4e11 Ω.
   - The added thing, for B: since the in-band noise is flicker, moving current into the input pair will barely lower it. Lowering it needs larger gate area in the input pair and the mirror, or chopping. The full-band NEF (to about 18 kHz) is set by thermal noise, so current does help that number. The B hand analysis has to treat the two separately.
   - The DC-only helper branch (1e12 Ω + 1e19 H) contributes 0.000 µVrms, as intended.
+
+## 5 Dec 2026 — characterisation A, Monte Carlo results (`results/char/mc.json`)
+
+- **Full run:** 1,200 samples (die: continuous × 2 views × 200; within: 2 model sets × 2 views × 200, two cores per sample), 0 errors, 75 minutes on 2 cores.
+- **Gain mismatch is set by C2, and the two model sets give different answers, as feared.** Two channels on one die, schematic: 3σ = 1.39 % (classic) against 0.25 % (continuous).
+  - Hand check from the PDK model text: classic σ(C)/C = 2.8 %·µm / √(area); continuous 0.47 %·µm / √(area). C2 is one 8.6 × 8.6 µm MIM, so σ = 0.33 % (classic) and 0.055 % (continuous) per channel; C1 (9 × 25.6²) adds only 0.04 %. The difference of two channels has √2 times that: 0.46 % and 0.078 %, against 0.46 % and 0.082 % simulated.
+  - The PDK does not say which coefficient is right; neither is measured data I have opened. Under the worse-of rule the classic number is the headline.
+- **CMRR after re-referencing is a capacitor-matching number.** At 50 Hz, two channels on one die: median 49.5 dB, minimum 36.2 dB over 200 (classic, schematic); continuous median 63.7, minimum 52.3 dB.
+  - Hand check: median |ΔA/A| = 0.674 σ = 0.31 % gives 50.2 dB (classic) and 0.055 % gives 65.2 dB (continuous). The transistors barely matter here.
+  - At 0.5 Hz the f_L mismatch adds phase error: classic median 46.5 dB.
+  - So the 62 dB in `paper/README.md` and the gain σ = 0.06 % in `README.md`, `design/README.md` and `docs/info.md` are continuous-model numbers. Under the worse-of rule the headline becomes about 50 dB median and σ = 0.33 % per channel. These files get corrected in part D. The same `paper/README.md` line estimates 14 dB at 0.5 Hz between two chips from the old fixed-resistor f_L values (0.04 and 0.14 Hz); the Monte Carlo two-chip pairs give a 44.3 dB median and a 34.6 dB minimum at 0.5 Hz (continuous, 27 °C).
+  - For B: under the classic coefficient, CMRR rises 6 dB for every 4× in C2 area, and C1 has to grow with it to keep the gain. That is an area cost to weigh, not a free fix.
+- **Offset:** output offset (= OTA input offset) −0.20 ± 0.86 mV (mean ± 3σ, continuous die, schematic); classic within −0.24 ± 0.83 mV. Harmless at the input: the input capacitor blocks it.
+- **f_L at 27 °C:** 0.0156 ± 0.0049 Hz (continuous die, schematic). Process and mismatch move f_L far less than temperature does (fig_A3).
+- **Supply current:** 12.34 ± 2.57 µA (continuous die) and 15.77 ± 3.39 µA per channel (classic within).
+  - Correction made in `char_report.py`: within samples measure the SUM of two cores on one supply. Halving the sum gave σ/√2 per channel; the per-channel σ is σ(sum)/√2. The first interim table understated the classic spread (2.52 instead of 3.56 µA, layout).
+- **M5 margin at typical:** 0.223 ± 0.030 V (classic within). Mismatch is not the M5 problem; supply and corner are.

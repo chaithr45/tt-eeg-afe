@@ -39,14 +39,17 @@ wrdata {name}.txt v(pad) v(src) v(xtop.vref) i(Vdd)
     d = spice.load(f'{name}.txt')
     return d[:, 0], d[:, 1], d[:, 3], d[:, 5], -d[:, 7]
 
-def fit_tone(t, y, f0, t0, harmonics=5):
-    """Least-squares fit of a tone (+ offset and drift); returns amplitude and THD (%)."""
+def fit_tone(t, y, f0, t0, harmonics=5, drift_order=1):
+    """Least-squares fit of a tone (+ offset and a polynomial drift of order drift_order);
+    returns amplitude and THD (%). drift_order=2 is used by char/char_tran.py: the output still
+    relaxes with tau = 1/(2 pi f_L) (about 10 s at 27 C) and a curved drift leaks into the harmonics."""
     m = t > t0; tt = t[m]; yy = y[m]
-    cols = [np.ones_like(tt), tt - tt.mean()]
+    cols = [np.ones_like(tt)] + [(tt - tt.mean()) ** k for k in range(1, drift_order + 1)]
     for h in range(1, harmonics + 1):
         cols += [np.sin(2 * np.pi * h * f0 * tt), np.cos(2 * np.pi * h * f0 * tt)]
     c, *_ = np.linalg.lstsq(np.column_stack(cols), yy, rcond=None)
-    a = [np.hypot(c[2 + 2 * k], c[3 + 2 * k]) for k in range(harmonics)]
+    o = 1 + drift_order
+    a = [np.hypot(c[o + 2 * k], c[o + 1 + 2 * k]) for k in range(harmonics)]
     return a[0], np.sqrt(sum(x * x for x in a[1:])) / a[0] * 100
 
 if __name__ == '__main__':

@@ -9,7 +9,8 @@ Tests (each its own ngspice run; supply ramps from 0 V, reset held high until t_
   artifact a 20 mV or 50 mV step at the electrode once the output has settled; without reset the
            output saturates and recovers through the pseudo-resistors; with reset a 10 ms pulse on
            rst starts 5 ms after the step. Recovery time = time after the step (no reset) or after the
-           reset is released (with reset) until |v_out - v_before| < 1 mV and stays there.
+           reset is released (with reset) until |v_out - v_before| < 100 mV and < 10 mV (output-referred;
+           0.13 mV at the input for 10 mV) and stays there. 1 mV is below the numerical floor (see OPTS).
   reset    power-up reset release: output step at release (resolved with 2 us steps) and the output
            drift over the next 2 s.
   dc70     DC level of the output over 5 s after reset release at the hot corners: checks whether the
@@ -27,6 +28,12 @@ from tb_tran import fit_tone
 
 OUT = os.path.join(spice.SIM_DIR, '..', 'results', 'char')
 TRST = 0.3
+# chgtol: ngspice's default charge tolerance (1e-14 C) lets each step leave up to ~10 fC on the floating
+# amplifier input; on C2 (154 fF) that is tens of mV at the output, and with R0 ~ 7e13 ohm it stays for
+# tau ~ 10 s. Measured after a 1 s power-up (schematic, classic tt): default options gave +152 mV or
+# -86 mV depending only on the step limit; chgtol=1e-18 reltol=1e-4 gives +0.6 / -0.6 mV against a
+# 5 us reference (LOG.md, 5 Dec). So recovery is judged at 10 mV and 100 mV, not 1 mV.
+OPTS = 'gmin=1e-15 abstol=1e-15 chgtol=1e-18 reltol=1e-4 klu'
 
 def _netlist(view):
     fn = tp.netlist(view, small_signal=False)
@@ -40,7 +47,7 @@ def _run(view, lib, corner, vdd, temp, src, rst_pwl, tstop, tmax, name, extra_no
     fn = _netlist(view)
     n = tp.NODES[view]
     body = f'''
-.option gmin=1e-15 abstol=1e-15 klu
+.option {OPTS}
 .include {fn}
 Vdd vdd 0 PWL(0 0 100u {vdd})
 Vin src 0 {src}
@@ -72,12 +79,12 @@ def t_thd(view, lib, corner, vdd, temp, app, dc=0.0):
         src = f'PWL(0 {dc} {pts})'
     t, vo, vi, vr = _run(view, lib, corner, vdd, temp, src, RST_POWERUP, tstop, '50u',
                          f'thd_{view}_{lib}_{corner}_{vdd}_{temp}_{app}_{dc}')
-    a, thd = fit_tone(t, vo, 10, tstop - 1.0)
-    ai, _ = fit_tone(t, vi, 10, tstop - 1.0)
+    a, thd = fit_tone(t, vo, 10, tstop - 1.0, drift_order=2)
+    ai, _ = fit_tone(t, vi, 10, tstop - 1.0, drift_order=2)
     return dict(test='offset' if dc else 'thd', app_mv=app * 1e3, dc_mv=dc * 1e3, gain_vv=float(a / ai),
                 thd_pct=float(thd), vout_mean_v=float(np.mean(vo[t > tstop - 1.0])))
 
-def _recovery(t, vo, t0, ref, tol=1e-3):
+def _recovery(t, vo, t0, ref, tol):
     m = t > t0
     bad = np.where(abs(vo[m] - ref) >= tol)[0]
     if len(bad) == 0:
@@ -98,10 +105,10 @@ def t_artifact(view, lib, corner, vdd, temp, step, with_reset, tstop):
                          f'art_{view}_{lib}_{corner}_{vdd}_{temp}_{step}_{int(with_reset)}')
     before = float(np.interp(ta - 1e-3, t, vo))
     t0 = ta + 1e-4 if not with_reset else ta + 5e-3 + 10e-3 + 10e-6
-    rec = _recovery(t, vo, t0, before)
+    rec = {f'recovery_{int(tol * 1e3)}mv_s': _recovery(t, vo, t0, before, tol) for tol in (0.1, 0.01)}
     sat = float(np.max(abs(vo[(t > ta) & (t < ta + 0.05)] - before)))
     return dict(test='artifact', step_mv=step * 1e3, reset=with_reset, v_before=before, peak_dev_v=sat,
-                recovery_s=rec, t_end_s=float(t[-1]), dev_end_mv=float((vo[-1] - before) * 1e3))
+                t_end_s=float(t[-1]), dev_end_mv=float((vo[-1] - before) * 1e3), **rec)
 
 def t_reset(view, lib, corner, vdd, temp):
     t, vo, vi, vr = _run(view, lib, corner, vdd, temp, '0', f'0 0 50u 0 60u 1.8 10m 1.8 10.01m 0', 30e-3, '2u',

@@ -60,3 +60,16 @@ Problems met and what was done about them. Newest at the bottom.
 - **Supply current:** 12.34 ± 2.57 µA (continuous die) and 15.77 ± 3.39 µA per channel (classic within).
   - Correction made in `char_report.py`: within samples measure the SUM of two cores on one supply. Halving the sum gave σ/√2 per channel; the per-channel σ is σ(sum)/√2. The first interim table understated the classic spread (2.52 instead of 3.56 µA, layout).
 - **M5 margin at typical:** 0.223 ± 0.030 V (classic within). Mismatch is not the M5 problem; supply and corner are.
+
+## 5 Dec 2026 — characterisation A, transient tests: numerical floor (`char/char_tran.py`)
+
+- **The first transient run was numerically wrong and was stopped after 14 of 92 jobs** (its log is kept outside the repo; no result from it is used).
+  - Symptom: the settled output just before the artifact step was 0.605 V, 0.367 V or 0.453 V for the same circuit, depending only on the maximum time step.
+  - Cause: ngspice's default charge tolerance (chgtol = 1e-14 C) allows about 10 fC of error per step on the floating amplifier input. On C2 (154 fF) that is tens of mV at the output, and with R0 ≈ 7e13 Ω it stays for τ ≈ 10 s.
+  - Test (1 s power-up, no input, schematic, classic tt; error against a 5 µs reference of 0.4528 V): default options +152 mV (1 ms step limit) and −86 mV (200 µs); chgtol = 1e-18 +2.2 / −1.3 mV; chgtol = 1e-18 with reltol = 1e-4 +0.6 / −0.6 mV.
+  - Consequence: recovery is judged at 10 mV and 100 mV at the output (0.13 and 1.3 mV at the electrode), not at 1 mV, which is at the numerical floor.
+- **A second floor limits small-signal THD.** With the tighter options the 0.1 mVpp schematic run still gave 0.26 % THD while the layout run gave 0.0009 %, and the absolute harmonic amplitude fell as the input grew, which distortion cannot do.
+  - The residual after fitting the tone and a quadratic drift is a slow wander of about ±250 µV at the output, not locked to the tone (the tone-locked part is ±18 µV). A deterministic simulation has no noise, so this is accumulated numerical charge error (about 40 aC on C2).
+  - Tighter tolerances barely help (reltol 1e-5, chgtol 1e-20: 110 µV rms residual). Gear integration gives 80 µV and an output drift of 0.41 mV/s, which matches the 5 µs reference (about 0.4 mV/s); the default trapezoidal method gives 1.4–1.7 mV/s. Fine-step references for both methods are running to choose the method.
+- **A real result from the probe runs:** a +50 mV electrode step without reset drives the output to the rail, and it is still 403 mV from its baseline 59 s later (schematic, classic tt, 27 °C). The pseudo-resistor conducts very little in this direction. Recovery may depend on the step's polarity, so both polarities need testing.
+- Script changes: `char_tran.py` solver options in one place (`OPTS`), recovery at 100 mV and 10 mV; `tb_tran.fit_tone` takes an optional `drift_order` (default 1, unchanged for the earlier scripts; 2 here).

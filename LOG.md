@@ -38,3 +38,8 @@ Problems met and what was done about them. Newest at the bottom.
 - **In-band noise looks flicker dominated at 27 °C.** Between 1 and 100 Hz the density falls about 0.47 decade per decade (1/f in power).
   - The pseudo-resistor's own thermal noise rises as R0 falls with temperature. That would explain the 70 °C noise (up to 6.5 µVrms, density 4.3 µV/√Hz at 1 Hz).
   - This is a hand estimate. A per-device noise breakdown in B will confirm or correct it.
+- **Noise breakdown done** (`char/char_noise_breakdown.py`, schematic; `results/char/noise_breakdown.md`). It confirms the estimate above and adds one thing.
+  - At 27 °C (both model sets), the 0.5–100 Hz noise is 61–63 % input pair and 34–37 % NMOS load mirror. About 97 % of each is flicker noise. The pseudo-resistors give 2 %.
+  - At 70 °C (classic, fs, 1.62 V) the pseudo-resistors give 80 % (5.8 of 6.5 µVrms), because R0 has fallen to 4e11 Ω.
+  - The added thing, for B: since the in-band noise is flicker, moving current into the input pair will barely lower it. Lowering it needs larger gate area in the input pair and the mirror, or chopping. The full-band NEF (to about 18 kHz) is set by thermal noise, so current does help that number. The B hand analysis has to treat the two separately.
+  - The DC-only helper branch (1e12 Ω + 1e19 H) contributes 0.000 µVrms, as intended.

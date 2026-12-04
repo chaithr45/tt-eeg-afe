@@ -1,0 +1,517 @@
+{
+ "pdk": "open_pdks sky130 0fe599b2afb6708d281543108caf8310912f54af",
+ "conditions": [
+  {
+   "models": "ngspice",
+   "corner": "tt",
+   "vdd": 1.8,
+   "temp": 27,
+   "r0_ohm": 66482240278377.67,
+   "leaf_sum_check": 1.9984014443252818e-15,
+   "bands": {
+    "0.5-100 Hz": {
+     "total_uv_rms": 2.8059967621369126,
+     "blocks": [
+      {
+       "block": "Input pair M1, M2",
+       "uv_rms": 2.2274732286621233,
+       "share_pct": 63.015974258420634,
+       "flicker_pct_of_block": 97.42633164293741
+      },
+      {
+       "block": "Load mirror M3, M4",
+       "uv_rms": 1.6456000145413634,
+       "share_pct": 34.39333057088727,
+       "flicker_pct_of_block": 97.45480588162832
+      },
+      {
+       "block": "Tail source M5",
+       "uv_rms": 0.025834271748331514,
+       "share_pct": 0.008476530246337762,
+       "flicker_pct_of_block": 99.86331944652326
+      },
+      {
+       "block": "Second stage M6, M7, Rz",
+       "uv_rms": 0.01633070223036924,
+       "share_pct": 0.0033871574811587964,
+       "flicker_pct_of_block": 99.94851042276133
+      },
+      {
+       "block": "Pseudo-resistors (R0)",
+       "uv_rms": 0.41991960181281107,
+       "share_pct": 2.239535570731075,
+       "flicker_pct_of_block": 0.0
+      },
+      {
+       "block": "DC-only helper branch (1e12 ohm)",
+       "uv_rms": 6.320274536559398e-08,
+       "share_pct": 5.0733819045331156e-14,
+       "flicker_pct_of_block": 0.0
+      },
+      {
+       "block": "Bias and VREF",
+       "uv_rms": 0.16091000720656545,
+       "share_pct": 0.3288454047572368,
+       "flicker_pct_of_block": 99.79805838394576
+      },
+      {
+       "block": "Test fixture (500 ohm pads, 1 Mohm load)",
+       "uv_rms": 0.028685066146707464,
+       "share_pct": 0.01045050747570575,
+       "flicker_pct_of_block": 0.0
+      },
+      {
+       "block": "Other",
+       "uv_rms": 2.0885605716641563e-07,
+       "share_pct": 5.540128256385117e-13,
+       "flicker_pct_of_block": null
+      }
+     ]
+    },
+    "0.5-35 Hz": {
+     "total_uv_rms": 2.4482008516762406,
+     "blocks": [
+      {
+       "block": "Input pair M1, M2",
+       "uv_rms": 1.969256976825856,
+       "share_pct": 64.70095577909656,
+       "flicker_pct_of_block": 98.90803752841927
+      },
+      {
+       "block": "Load mirror M3, M4",
+       "uv_rms": 1.3858305650044336,
+       "share_pct": 32.04248442534306,
+       "flicker_pct_of_block": 98.80989814956901
+      },
+      {
+       "block": "Tail source M5",
+       "uv_rms": 0.02300040294443863,
+       "share_pct": 0.008826261688436211,
+       "flicker_pct_of_block": 99.94287094502646
+      },
+      {
+       "block": "Second stage M6, M7, Rz",
+       "uv_rms": 0.013920315695577785,
+       "share_pct": 0.0032329879055163417,
+       "flicker_pct_of_block": 99.97650529786084
+      },
+      {
+       "block": "Pseudo-resistors (R0)",
+       "uv_rms": 0.4178146005274208,
+       "share_pct": 2.912548294032067,
+       "flicker_pct_of_block": 0.0
+      },
+      {
+       "block": "DC-only helper branch (1e12 ohm)",
+       "uv_rms": 6.320264349019946e-08,
+       "share_pct": 6.664635425240564e-14,
+       "flicker_pct_of_block": 0.0
+      },
+      {
+       "block": "Bias and VREF",
+       "uv_rms": 0.1400832469680104,
+       "share_pct": 0.327399724714959,
+       "flicker_pct_of_block": 99.91169017692793
+      },
+      {
+       "block": "Test fixture (500 ohm pads, 1 Mohm load)",
+       "uv_rms": 0.016518603172633803,
+       "share_pct": 0.004552527219102964,
+       "flicker_pct_of_block": 0.0
+      },
+      {
+       "block": "Other",
+       "uv_rms": 1.1718571004216928e-07,
+       "share_pct": 2.2911589641521964e-13,
+       "flicker_pct_of_block": null
+      }
+     ]
+    }
+   }
+  },
+  {
+   "models": "combined",
+   "corner": "tt",
+   "vdd": 1.8,
+   "temp": 27,
+   "r0_ohm": 66028614120598.19,
+   "leaf_sum_check": 2.886579864025407e-15,
+   "bands": {
+    "0.5-100 Hz": {
+     "total_uv_rms": 2.9218755577202544,
+     "blocks": [
+      {
+       "block": "Input pair M1, M2",
+       "uv_rms": 2.2789973031478454,
+       "share_pct": 60.836495940805676,
+       "flicker_pct_of_block": 97.09669661935783
+      },
+      {
+       "block": "Load mirror M3, M4",
+       "uv_rms": 1.7695457352886192,
+       "share_pct": 36.67753605565321,
+       "flicker_pct_of_block": 96.92405238260376
+      },
+      {
+       "block": "Tail source M5",
+       "uv_rms": 0.022953290326719413,
+       "share_pct": 0.006171155203184361,
+       "flicker_pct_of_block": 99.84557456672206
+      },
+      {
+       "block": "Second stage M6, M7, Rz",
+       "uv_rms": 0.016627308232009284,
+       "share_pct": 0.0032383252373639,
+       "flicker_pct_of_block": 99.93979499493273
+      },
+      {
+       "block": "Pseudo-resistors (R0)",
+       "uv_rms": 0.42134273840795433,
+       "share_pct": 2.0794457569475226,
+       "flicker_pct_of_block": 0.0
+      },
+      {
+       "block": "DC-only helper branch (1e12 ohm)",
+       "uv_rms": 6.320023049002919e-08,
+       "share_pct": 4.67857820558865e-14,
+       "flicker_pct_of_block": 0.0
+      },
+      {
+       "block": "Bias and VREF",
+       "uv_rms": 0.1818793566823728,
+       "share_pct": 0.3874747332198369,
+       "flicker_pct_of_block": 99.76767086494247
+      },
+      {
+       "block": "Test fixture (500 ohm pads, 1 Mohm load)",
+       "uv_rms": 0.028685070289880613,
+       "share_pct": 0.009638032932673988,
+       "flicker_pct_of_block": 0.0
+      },
+      {
+       "block": "Other",
+       "uv_rms": 2.1268859807002747e-07,
+       "share_pct": 5.298646986676656e-13,
+       "flicker_pct_of_block": null
+      }
+     ]
+    },
+    "0.5-35 Hz": {
+     "total_uv_rms": 2.5431574634230687,
+     "blocks": [
+      {
+       "block": "Input pair M1, M2",
+       "uv_rms": 2.0128449278831644,
+       "share_pct": 62.643228630471306,
+       "flicker_pct_of_block": 98.76577500737433
+      },
+      {
+       "block": "Load mirror M3, M4",
+       "uv_rms": 1.4880485142439424,
+       "share_pct": 34.23636746791232,
+       "flicker_pct_of_block": 98.55754171488854
+      },
+      {
+       "block": "Tail source M5",
+       "uv_rms": 0.020432476883511675,
+       "share_pct": 0.006454989356230328,
+       "flicker_pct_of_block": 99.93547950072892
+      },
+      {
+       "block": "Second stage M6, M7, Rz",
+       "uv_rms": 0.014173578478176983,
+       "share_pct": 0.00310607918621771,
+       "flicker_pct_of_block": 99.97253350496045
+      },
+      {
+       "block": "Pseudo-resistors (R0)",
+       "uv_rms": 0.41923060312893895,
+       "share_pct": 2.7174368087092113,
+       "flicker_pct_of_block": 0.0
+      },
+      {
+       "block": "DC-only helper branch (1e12 ohm)",
+       "uv_rms": 6.320012861868833e-08,
+       "share_pct": 6.175745949769802e-14,
+       "flicker_pct_of_block": 0.0
+      },
+      {
+       "block": "Bias and VREF",
+       "uv_rms": 0.15865453018457482,
+       "share_pct": 0.3891871143376946,
+       "flicker_pct_of_block": 99.89880696061263
+      },
+      {
+       "block": "Test fixture (500 ohm pads, 1 Mohm load)",
+       "uv_rms": 0.01651860555373469,
+       "share_pct": 0.004218910026729144,
+       "flicker_pct_of_block": 0.0
+      },
+      {
+       "block": "Other",
+       "uv_rms": 1.205831008269139e-07,
+       "share_pct": 2.2481557391555338e-13,
+       "flicker_pct_of_block": null
+      }
+     ]
+    }
+   }
+  },
+  {
+   "models": "ngspice",
+   "corner": "fs",
+   "vdd": 1.62,
+   "temp": 50,
+   "r0_ohm": 2233523947701.939,
+   "leaf_sum_check": 2.6645352591003757e-15,
+   "bands": {
+    "0.5-100 Hz": {
+     "total_uv_rms": 3.696213788461946,
+     "blocks": [
+      {
+       "block": "Input pair M1, M2",
+       "uv_rms": 2.2462267078047895,
+       "share_pct": 36.9311650084237,
+       "flicker_pct_of_block": 97.3533435907215
+      },
+      {
+       "block": "Load mirror M3, M4",
+       "uv_rms": 1.712814580594887,
+       "share_pct": 21.47368296727894,
+       "flicker_pct_of_block": 97.57199882460911
+      },
+      {
+       "block": "Tail source M5",
+       "uv_rms": 0.03442347757944171,
+       "share_pct": 0.008673518690599097,
+       "flicker_pct_of_block": 99.85627288349666
+      },
+      {
+       "block": "Second stage M6, M7, Rz",
+       "uv_rms": 0.0184368514379989,
+       "share_pct": 0.0024880513926416655,
+       "flicker_pct_of_block": 99.94936934346644
+      },
+      {
+       "block": "Pseudo-resistors (R0)",
+       "uv_rms": 2.377923903316082,
+       "share_pct": 41.38869559628847,
+       "flicker_pct_of_block": 0.0
+      },
+      {
+       "block": "DC-only helper branch (1e12 ohm)",
+       "uv_rms": 6.560092660508271e-08,
+       "share_pct": 3.1499653893117984e-14,
+       "flicker_pct_of_block": 0.0
+      },
+      {
+       "block": "Bias and VREF",
+       "uv_rms": 0.1606091227701479,
+       "share_pct": 0.18881054875412642,
+       "flicker_pct_of_block": 99.82444646489724
+      },
+      {
+       "block": "Test fixture (500 ohm pads, 1 Mohm load)",
+       "uv_rms": 0.02976383852208075,
+       "share_pct": 0.006484309171042818,
+       "flicker_pct_of_block": 0.0
+      },
+      {
+       "block": "Other",
+       "uv_rms": 2.444927891657081e-07,
+       "share_pct": 4.3754018325768637e-13,
+       "flicker_pct_of_block": null
+      }
+     ]
+    },
+    "0.5-35 Hz": {
+     "total_uv_rms": 3.4123131755242833,
+     "blocks": [
+      {
+       "block": "Input pair M1, M2",
+       "uv_rms": 1.9854099250157895,
+       "share_pct": 33.85342481587213,
+       "flicker_pct_of_block": 98.87658660155093
+      },
+      {
+       "block": "Load mirror M3, M4",
+       "uv_rms": 1.4428978295018493,
+       "share_pct": 17.880242070628178,
+       "flicker_pct_of_block": 98.86542379836219
+      },
+      {
+       "block": "Tail source M5",
+       "uv_rms": 0.030648599870099998,
+       "share_pct": 0.008067212789526603,
+       "flicker_pct_of_block": 99.93990446942803
+      },
+      {
+       "block": "Second stage M6, M7, Rz",
+       "uv_rms": 0.015710396733433874,
+       "share_pct": 0.002119710439465427,
+       "flicker_pct_of_block": 99.97688131960729
+      },
+      {
+       "block": "Pseudo-resistors (R0)",
+       "uv_rms": 2.366003685694785,
+       "share_pct": 48.076524835585914,
+       "flicker_pct_of_block": 0.0
+      },
+      {
+       "block": "DC-only helper branch (1e12 ohm)",
+       "uv_rms": 6.56008208640956e-08,
+       "share_pct": 3.6959048458339036e-14,
+       "flicker_pct_of_block": 0.0
+      },
+      {
+       "block": "Bias and VREF",
+       "uv_rms": 0.14360056795910114,
+       "share_pct": 0.17709836393952974,
+       "flicker_pct_of_block": 99.9256396403012
+      },
+      {
+       "block": "Test fixture (500 ohm pads, 1 Mohm load)",
+       "uv_rms": 0.017139837958321486,
+       "share_pct": 0.0025229907450386594,
+       "flicker_pct_of_block": 0.0
+      },
+      {
+       "block": "Other",
+       "uv_rms": 1.449228509952941e-07,
+       "share_pct": 1.8037484551485167e-13,
+       "flicker_pct_of_block": null
+      }
+     ]
+    }
+   }
+  },
+  {
+   "models": "ngspice",
+   "corner": "fs",
+   "vdd": 1.62,
+   "temp": 70,
+   "r0_ohm": 397134135521.2534,
+   "leaf_sum_check": 1.3322676295501878e-15,
+   "bands": {
+    "0.5-100 Hz": {
+     "total_uv_rms": 6.489521466707084,
+     "blocks": [
+      {
+       "block": "Input pair M1, M2",
+       "uv_rms": 2.289875224753011,
+       "share_pct": 12.450829609955223,
+       "flicker_pct_of_block": 97.37470072418161
+      },
+      {
+       "block": "Load mirror M3, M4",
+       "uv_rms": 1.692275083356882,
+       "share_pct": 6.800119948088294,
+       "flicker_pct_of_block": 97.54832538691552
+      },
+      {
+       "block": "Tail source M5",
+       "uv_rms": 0.05448431294333222,
+       "share_pct": 0.007048839318288423,
+       "flicker_pct_of_block": 99.86064222116327
+      },
+      {
+       "block": "Second stage M6, M7, Rz",
+       "uv_rms": 0.02037607643014526,
+       "share_pct": 0.0009858612012767925,
+       "flicker_pct_of_block": 99.94812367539066
+      },
+      {
+       "block": "Pseudo-resistors (R0)",
+       "uv_rms": 5.8148972355778765,
+       "share_pct": 80.28949776458555,
+       "flicker_pct_of_block": 0.0
+      },
+      {
+       "block": "DC-only helper branch (1e12 ohm)",
+       "uv_rms": 6.76436879228039e-08,
+       "share_pct": 1.0864986917413859e-14,
+       "flicker_pct_of_block": 0.0
+      },
+      {
+       "block": "Bias and VREF",
+       "uv_rms": 0.43498395839611287,
+       "share_pct": 0.44928418902411005,
+       "flicker_pct_of_block": 99.96249723013169
+      },
+      {
+       "block": "Test fixture (500 ohm pads, 1 Mohm load)",
+       "uv_rms": 0.030671402364695628,
+       "share_pct": 0.0022337878270783755,
+       "flicker_pct_of_block": 0.0
+      },
+      {
+       "block": "Other",
+       "uv_rms": 2.542114972925208e-07,
+       "share_pct": 1.534493419974107e-13,
+       "flicker_pct_of_block": null
+      }
+     ]
+    },
+    "0.5-35 Hz": {
+     "total_uv_rms": 6.307901419108526,
+     "blocks": [
+      {
+       "block": "Input pair M1, M2",
+       "uv_rms": 2.0241721040715315,
+       "share_pct": 10.29734054924624,
+       "flicker_pct_of_block": 98.88582789441469
+      },
+      {
+       "block": "Load mirror M3, M4",
+       "uv_rms": 1.425542401813639,
+       "share_pct": 5.10728959807359,
+       "flicker_pct_of_block": 98.85425185194084
+      },
+      {
+       "block": "Tail source M5",
+       "uv_rms": 0.048512632458199006,
+       "share_pct": 0.005914797601735501,
+       "flicker_pct_of_block": 99.94172165042426
+      },
+      {
+       "block": "Second stage M6, M7, Rz",
+       "uv_rms": 0.017365394843489097,
+       "share_pct": 0.0007578784006900997,
+       "flicker_pct_of_block": 99.97631833330529
+      },
+      {
+       "block": "Pseudo-resistors (R0)",
+       "uv_rms": 5.785747857898047,
+       "share_pct": 84.12967505516507,
+       "flicker_pct_of_block": 0.0
+      },
+      {
+       "block": "DC-only helper branch (1e12 ohm)",
+       "uv_rms": 6.764357888867266e-08,
+       "share_pct": 1.149961655540384e-14,
+       "flicker_pct_of_block": 0.0
+      },
+      {
+       "block": "Bias and VREF",
+       "uv_rms": 0.42700255614595517,
+       "share_pct": 0.4582380568600999,
+       "flicker_pct_of_block": 99.98125319597996
+      },
+      {
+       "block": "Test fixture (500 ohm pads, 1 Mohm load)",
+       "uv_rms": 0.017662852211603255,
+       "share_pct": 0.0007840646525232346,
+       "flicker_pct_of_block": 0.0
+      },
+      {
+       "block": "Other",
+       "uv_rms": 1.1368683772161603e-07,
+       "share_pct": 3.248258457710431e-14,
+       "flicker_pct_of_block": null
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

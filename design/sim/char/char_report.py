@@ -190,10 +190,17 @@ TR_METRICS = [
     ('THD, 1 mVpp on a −300 mV electrode offset', '%', lambda r: r['test'] == 'offset' and r['dc_mv'] < 0, 'thd_pct', 'max', 4),
     ('Gain on a +300 mV electrode offset', 'dB', lambda r: r['test'] == 'offset' and r['dc_mv'] > 0, 'gain_db', 'min', 2),
     ('Gain on a −300 mV electrode offset', 'dB', lambda r: r['test'] == 'offset' and r['dc_mv'] < 0, 'gain_db', 'min', 2),
-    ('Recovery from a 20 mV artifact, no reset', 's', lambda r: r['test'] == 'artifact' and abs(r['step_mv'] - 20) < 1e-6 and not r['reset'], 'recovery_s', 'max', 2),
-    ('Recovery from a 50 mV artifact, no reset', 's', lambda r: r['test'] == 'artifact' and abs(r['step_mv'] - 50) < 1e-6 and not r['reset'], 'recovery_s', 'max', 2),
-    ('Recovery from a 20 mV artifact, 10 ms reset (after release)', 'ms', lambda r: r['test'] == 'artifact' and abs(r['step_mv'] - 20) < 1e-6 and r['reset'], 'recovery_ms', 'max', 1),
-    ('Recovery from a 50 mV artifact, 10 ms reset (after release)', 'ms', lambda r: r['test'] == 'artifact' and abs(r['step_mv'] - 50) < 1e-6 and r['reset'], 'recovery_ms', 'max', 1),
+]
+for mv in (20, 50):
+    for rst in (False, True):
+        for tol in (100, 10):
+            TR_METRICS.append((f'Back within {tol} mV of the output baseline after a ±{mv} mV artifact, '
+                               + ('10 ms reset (time after release)' if rst else 'no reset (time after the step)'),
+                               'ms' if rst else 's',
+                               (lambda mv, rst: lambda r: r['test'] == 'artifact' and abs(abs(r['step_mv']) - mv) < 1e-6
+                                and bool(r['reset']) == rst)(mv, rst),
+                               f'recovery_{tol}mv_' + ('ms' if rst else 's'), 'max', 1 if rst else 2))
+TR_METRICS += [
     ('Output step at reset release', 'mV', lambda r: r['test'] == 'reset', 'release_step_mv', 'absmax', 2),
     ('Output drift over 2 s after power-up reset', 'mV', lambda r: r['test'] == 'reset', 'drift_2s_mv', 'absmax', 2),
     ('Output − VREF 5 s after reset release (70 °C corners)', 'mV', lambda r: r['test'] == 'dc', 'dev_5s_mv', 'absmax', 1),
@@ -202,8 +209,12 @@ TR_METRICS = [
 def tr_value(r, key):
     if key == 'gain_db':
         return 20 * np.log10(abs(r['gain_vv'])) if r.get('gain_vv') else None
-    if key == 'recovery_ms':
-        return None if r.get('recovery_s') is None else r['recovery_s'] * 1e3
+    if key.startswith('recovery_') and key.endswith('_ms'):
+        v = r.get(key[:-3] + '_s')
+        return None if v is None else v * 1e3
+    if key == 'thd_pct' and r.get('floor_pct') is not None:
+        # a THD within 3 times the run's numerical floor is only an upper bound
+        return max(r['thd_pct'], 3 * r['floor_pct'])
     return r.get(key)
 
 def tr_cell(rows, sel, key, how, nd, view, cond_filter, sets=('ngspice', 'combined')):
@@ -211,10 +222,13 @@ def tr_cell(rows, sel, key, how, nd, view, cond_filter, sets=('ngspice', 'combin
     if not R:
         return None
     vals = [(tr_value(r, key), r) for r in R]
+    sign = lambda r: (('+' if r['step_mv'] > 0 else '−') + ' step') if 'step_mv' in r else ''
     nonrec = [r for v, r in vals if v is None]
-    if nonrec and key in ('recovery_s', 'recovery_ms'):
+    if nonrec and key.startswith('recovery_'):
         r = nonrec[0]
-        return f'not recovered within {r["t_end_s"] - 1.0:.0f} s [{TAG[r["models"]]}, {cond(r)}]'
+        lab = ', '.join(x for x in (TAG[r['models']] if len(sets) > 1 else '', sign(r),
+                                    '' if (r['corner'], r['vdd'], r['temp']) == TYP else cond(r)) if x)
+        return f'not within {r["t_end_s"] - 1.0:.0f} s [{lab}]'
     vals = [(v, r) for v, r in vals if v is not None]
     if not vals:
         return None
@@ -225,14 +239,20 @@ def tr_cell(rows, sel, key, how, nd, view, cond_filter, sets=('ngspice', 'combin
     else:
         v, r = max(vals, key=lambda x: abs(x[0]))
     is_typ = (r['corner'], r['vdd'], r['temp']) == TYP
-    lab = TAG[r['models']] if len(sets) > 1 else ''
+    parts = [TAG[r['models']] if len(sets) > 1 else '']
+    if key.startswith('recovery_'):
+        parts.append(sign(r))
     if not is_typ:
-        lab = (lab + ', ' if lab else '') + cond(r)
-    return f'{fmt(v, nd)}' + (f' [{lab}]' if lab else '')
+        parts.append(cond(r))
+    lab = ', '.join(x for x in parts if x)
+    txt = fmt(v, nd)
+    if key == 'thd_pct' and r.get('floor_pct') is not None and r['thd_pct'] < 3 * r['floor_pct']:
+        txt = f'< {fmt(v, nd)} (numerical floor)'
+    return txt + (f' [{lab}]' if lab else '')
 
 # ----------------------------------------------------------------------------- table
 def build(sets=('ngspice', 'combined')):
-    ac = load('ac_grid.json'); mc = load('mc.json') or load('mc_partial.json'); tran = load('tran.json')
+    ac = load('ac_grid.json'); mc = load('mc.json') or load('mc_partial.json'); tran = load('tran.json') or load('tran_partial.json')
     cols = ['Typical, schematic', 'Typical, layout', 'Worst 0–50 °C, schematic', 'Worst 0–50 °C, layout',
             'Worst 0–70 °C, schematic', 'Worst 0–70 °C, layout', 'Monte Carlo, schematic', 'Monte Carlo, layout']
     lines, js = [], {}
@@ -273,7 +293,7 @@ def build(sets=('ngspice', 'combined')):
             if any(cells + [w50, w70]):
                 row(label, unit, cells + [w50, None, w70, None, None, None])
     return '\n'.join(lines), js, dict(ac=ac is not None, mc=mc is not None, mc_partial=load('mc.json') is None and mc is not None,
-                                     tran=tran is not None)
+                                     tran=tran is not None, tran_partial=load('tran.json') is None and tran is not None)
 
 PREAMBLE = """# Characterisation A: the existing amplifier (v1 tile, committed layout)
 
@@ -286,7 +306,12 @@ Magic 8.3.710. Each headline cell is the **worse of the two SKY130 model sets** 
 supply and temperature. Corners: tt, ff, ss, fs, sf; supply 1.62, 1.8, 1.98 V (±10 %); temperature
 0, 27, 37, 50, 70 °C. Typical = tt, 1.8 V, 27 °C. Test environment: 500 Ω + 5 pF pad path at the
 input and the output, 15 pF ∥ 1 MΩ load. The v1 specification is 0–50 °C; the 0–70 °C column is
-reported for completeness (DECISIONS.md).
+reported for completeness (DECISIONS.md). Transient runs: ngspice gear integration with chgtol = 1e-18 C
+and reltol = 1e-4; at the default tolerances the floating amplifier input collects numerical charge errors
+of tens of mV at the output (LOG.md, 5 Dec). Artifact recovery is the time until the output is back within
+100 mV or 10 mV of its value before the step and stays there; each cell is the worse of the two step
+polarities and names it. A THD within 3 times the run's numerical floor (the fit's content at 15, 25, 35
+and 45 Hz) is given as an upper bound.
 """
 
 # ----------------------------------------------------------------------------- figures
@@ -377,6 +402,8 @@ if __name__ == '__main__':
     note = ''
     if have['mc_partial']:
         note += '\n**Monte Carlo is PARTIAL (mc_partial.json): the run has not finished.**\n'
+    if have['tran_partial']:
+        note += '\n**Transient results are PARTIAL (tran_partial.json): the run has not finished.**\n'
     if missing:
         note += f'\nNot yet available: {", ".join(missing)} (TODO(measure)).\n'
     open(os.path.join(RES, 'table_A.md'), 'w').write(PREAMBLE + note + '\n' + table + '\n')

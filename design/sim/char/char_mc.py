@@ -218,11 +218,19 @@ if __name__ == '__main__':
     jobs = [(k, l, v, s + (0 if k == 'die' else 1000)) for k in ('die', 'within') for l in LIBS for v in VIEWS
             for s in range(1, n + 1) if not (k == 'die' and l == 'ngspice')]
     t0 = time.time(); rows = []
+    final = os.path.join(OUT, 'mc.json' if n >= 200 else f'mc_n{n}.json')
+    partial = final.replace('.json', '_partial.json')
+    def dump(fn):
+        json.dump(dict(n=n, pdk='open_pdks sky130 0fe599b2afb6708d281543108caf8310912f54af', rows=rows),
+                  open(fn, 'w'), indent=1)
     with ProcessPoolExecutor(max_workers=os.cpu_count() or 2) as ex:
         for i, row in enumerate(ex.map(_job, jobs, chunksize=4)):
             rows.append(row)
             if i % 50 == 0 or 'error' in row:
                 print(i, row.get('error', ''), f'{time.time() - t0:.0f} s', flush=True)
-    json.dump(dict(n=n, pdk='open_pdks sky130 0fe599b2afb6708d281543108caf8310912f54af', rows=rows),
-              open(os.path.join(OUT, 'mc.json' if n >= 200 else f'mc_n{n}.json'), 'w'), indent=1)
+            if i % 100 == 99:
+                dump(partial)            # a long run that dies keeps what it has
+    dump(final)
+    if os.path.exists(partial):
+        os.remove(partial)
     print(f'{len(rows)} samples in {time.time() - t0:.0f} s')

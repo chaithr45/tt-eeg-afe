@@ -25,3 +25,4 @@ __pycache__/
 design/sim/work/
 design/sim/bsim4v5.out
 design/results/char/mcmm_*.lib
+design/results/char/*_partial.json

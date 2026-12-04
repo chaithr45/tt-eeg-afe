@@ -26,3 +26,15 @@ Problems met and what was done about them. Newest at the bottom.
   - f_L at 70 °C is 1.1–2.8 Hz, above the detector's 0.5 Hz band edge.
 - **The old 70 °C failure may be a modelling artefact.** The committed `corners.json` shows the amplifier failing at 70 °C, but it used the fixed 1.3e13 Ω linear model. With R0 at 70 °C (about 8e11 Ω) the AC operating point stays in range.
   - The transient test `dc70` with the real MOS pseudo-resistors decides which is true.
+
+## 5 Dec 2026 — characterisation A, PVT sweep results (`results/char/ac_grid.json`)
+
+- **The worst PSRR is a saturation problem.** PSRR at 50 Hz falls to 48.4 dB (classic, layout, ss, 1.62 V, 0 °C). In the same condition the schematic shows M5 out of saturation (margin −35 mV).
+  - All 15 schematic conditions with an M5 margin below 50 mV are at 1.62 V, and the PSRR falls with the margin.
+  - So the known M5 margin problem appears at −10 % supply too, not only at 70 °C. Fixing it is first in B.
+- **The two model sets disagree on supply current.** Typical: 15.70 µA classic, 12.22 µA continuous. The NEF hardly moves (8.78 against 8.76), because the noise moves the other way.
+- **Typical noise is lower than the committed 2.95 µVrms.** Now 2.81 µVrms (classic) and 2.92 µVrms (continuous) over 0.5–100 Hz.
+  - Reason: the committed run used the fixed 1.3e13 Ω pseudo-resistor model, about 5 times smaller than R0 at 27 °C. A smaller resistor adds more noise in band.
+- **In-band noise looks flicker dominated at 27 °C.** Between 1 and 100 Hz the density falls about 0.47 decade per decade (1/f in power).
+  - The pseudo-resistor's own thermal noise rises as R0 falls with temperature. That would explain the 70 °C noise (up to 6.5 µVrms, density 4.3 µV/√Hz at 1 Hz).
+  - This is a hand estimate. A per-device noise breakdown in B will confirm or correct it.

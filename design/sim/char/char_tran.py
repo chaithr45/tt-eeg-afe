@@ -68,7 +68,9 @@ wrdata {name}.txt v(ua1) v(src) v({n['vref']}) {extra_nodes}
             except OSError: pass
     return d[:, 0], d[:, 1], d[:, 3], d[:, 5]
 
-RST_POWERUP = f'0 0 50u 0 60u 1.8 {TRST} 1.8 {TRST + 10e-6} 0'
+def rst_powerup(vdd):
+    """Reset high from 60 us to TRST at the supply level (a digital pin at VDD), then low."""
+    return f'0 0 50u 0 60u {vdd} {TRST} {vdd} {TRST + 10e-6} 0'
 
 def t_thd(view, lib, corner, vdd, temp, app, dc=0.0):
     amp = app / 2
@@ -79,7 +81,7 @@ def t_thd(view, lib, corner, vdd, temp, app, dc=0.0):
         ts = np.arange(tsig, tstop + 1e-9, 1e-3)
         pts = ' '.join(f'{t:.4f} {dc + amp * np.sin(2 * np.pi * 10 * (t - tsig)):.9f}' for t in ts)
         src = f'PWL(0 {dc} {pts})'
-    t, vo, vi, vr = _run(view, lib, corner, vdd, temp, src, RST_POWERUP, tstop, '50u',
+    t, vo, vi, vr = _run(view, lib, corner, vdd, temp, src, rst_powerup(vdd), tstop, '50u',
                          f'thd_{view}_{lib}_{corner}_{vdd}_{temp}_{app}_{dc}')
     a, thd = fit_tone(t, vo, 10, tstop - 1.0, drift_order=2)
     ai, _ = fit_tone(t, vi, 10, tstop - 1.0, drift_order=2)
@@ -114,10 +116,10 @@ def _recovery(t, vo, t0, ref, tol):
 def t_artifact(view, lib, corner, vdd, temp, step, with_reset, tstop):
     ta = 1.0
     src = f'PWL(0 0 {ta} 0 {ta + 1e-4} {step})'
-    rst = RST_POWERUP
+    rst = rst_powerup(vdd)
     if with_reset:
         r0 = ta + 5e-3
-        rst = f'0 0 50u 0 60u 1.8 {TRST} 1.8 {TRST + 10e-6} 0 {r0} 0 {r0 + 10e-6} 1.8 {r0 + 10e-3} 1.8 {r0 + 10e-3 + 10e-6} 0'
+        rst = rst_powerup(vdd) + f' {r0} 0 {r0 + 10e-6} {vdd} {r0 + 10e-3} {vdd} {r0 + 10e-3 + 10e-6} 0'
     t, vo, vi, vr = _run(view, lib, corner, vdd, temp, src, rst, tstop, '1m' if not with_reset else '200u',
                          f'art_{view}_{lib}_{corner}_{vdd}_{temp}_{step}_{int(with_reset)}')
     before = float(np.interp(ta - 1e-3, t, vo))
@@ -128,18 +130,18 @@ def t_artifact(view, lib, corner, vdd, temp, step, with_reset, tstop):
                 t_end_s=float(t[-1]), dev_end_mv=float((vo[-1] - before) * 1e3), **rec)
 
 def t_reset(view, lib, corner, vdd, temp):
-    t, vo, vi, vr = _run(view, lib, corner, vdd, temp, '0', f'0 0 50u 0 60u 1.8 10m 1.8 10.01m 0', 30e-3, '2u',
+    t, vo, vi, vr = _run(view, lib, corner, vdd, temp, '0', f'0 0 50u 0 60u {vdd} 10m {vdd} 10.01m 0', 30e-3, '2u',
                          f'rst_{view}_{lib}_{corner}_{vdd}_{temp}')
     before = float(np.interp(9.5e-3, t, vo))
     after = float(np.interp(29e-3, t, vo))
-    t2, vo2, _, vr2 = _run(view, lib, corner, vdd, temp, '0', RST_POWERUP, TRST + 2.0, '200u',
+    t2, vo2, _, vr2 = _run(view, lib, corner, vdd, temp, '0', rst_powerup(vdd), TRST + 2.0, '200u',
                            f'rst2_{view}_{lib}_{corner}_{vdd}_{temp}')
     v1 = float(np.interp(TRST + 0.02, t2, vo2)); v2 = float(np.interp(TRST + 2.0, t2, vo2))
     return dict(test='reset', vout_in_reset_v=before, release_step_mv=(after - before) * 1e3,
                 drift_2s_mv=(v2 - v1) * 1e3, vref_v=float(vr2[-1]))
 
 def t_dc70(view, lib, corner, vdd, temp):
-    t, vo, vi, vr = _run(view, lib, corner, vdd, temp, '0', RST_POWERUP, TRST + 5.0, '1m',
+    t, vo, vi, vr = _run(view, lib, corner, vdd, temp, '0', rst_powerup(vdd), TRST + 5.0, '1m',
                          f'dc_{view}_{lib}_{corner}_{vdd}_{temp}')
     return dict(test='dc', vout_1s_v=float(np.interp(TRST + 1, t, vo)), vout_5s_v=float(vo[-1]),
                 vref_v=float(vr[-1]), dev_5s_mv=float((vo[-1] - vr[-1]) * 1e3))
@@ -179,7 +181,10 @@ def jobs(quick=False):
                 for dc in (0.3, -0.3):
                     J.append(('offset', view, lib, c, v, t, dc))
                 J.append(('reset', view, lib, c, v, t))
-                tstop = 60.0 if t >= 27 else 240.0
+                # 60 s at every temperature: a 240 s run at 0 C took over an hour per job with the tight
+                # solver options (LOG.md); since R0 is ~10x higher at 0 C than at 27 C, a run that has not
+                # recovered within 60 s is reported as 'not within 59 s', which is a true bound.
+                tstop = 60.0
                 for step in ((0.02, 0.05, -0.02, -0.05) if typ else (0.05, -0.05)):
                     J.append(('artifact', view, lib, c, v, t, step, False, tstop))
                     J.append(('artifact', view, lib, c, v, t, step, True, 1.5))

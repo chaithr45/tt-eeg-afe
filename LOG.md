@@ -179,3 +179,8 @@ Problems met and what was done about them. Newest at the bottom.
 - **Not yet results:**
   - The best-window estimate (0.058–0.259 Hz, classic) assumes 16× bias-device area and a cascoded bias. The schematic has to prove both.
   - Every prototype uses ideal current mirrors and an ideal level shift.
+
+## 5 Dec 2026 — paper source moved out of the public repository
+
+- `paper/` is removed from this repository going forward (its history stays; no rewrite), and `.public-check-exempt` with it, so the pre-push check has no exception.
+- The paper's own history was split out with `git subtree split` into a separate repository (`main`), and the unmerged kappa correction of the old `kappa-fix` branch came along as a branch of that repository. It is to be pushed to a new private repository.

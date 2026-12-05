@@ -73,7 +73,7 @@ One line of context, the choice, the reason. Newest at the bottom of each sectio
 - **Chopper stretch goal:** cut first; confirmed by 1 January.
 - **Part D additions:** the CV bullets and the one-pager get noise about 2.9 µVrms, PSRR about 83 dB and the v1 limitations.
 - **Public repository:** no trace of the assistant (no co-author trailers, no session links, no home-directory paths); `tools/check_public.py` runs before every push (install once per clone with `python3 tools/check_public.py --install`). Notes about the assistant live only in a private repository.
-  - Exception, pending the owner's decision: the paper source keeps its statement of the tools used in its preparation, because the publisher's policy asks for that statement in the article itself. It is listed in `.public-check-exempt`; the alternatives are to move the paper source to a private repository or to keep it here.
+  - The paper source, which keeps its statement of the tools used in its preparation (the publisher's policy asks for it in the article), was first an allowed exception; on 5 Dec the owner moved it to a private repository, and no exception remains.
   - main and kappa-fix keep their history: GitHub Actions runs point at every commit there that would need rewriting, so they were left alone (owner's rule). Their old commit messages still carry trailers.
 
 ## Reporting
@@ -87,10 +87,19 @@ One line of context, the choice, the reason. Newest at the bottom of each sectio
   - Element f_L = I_F/(UT·2π·C2), from a DC run with the element saturated (its source current is I_F).
   - Monte Carlo: mismatch only ('tt_mm'), 200 samples per model set.
   - A run with fixed bias currents splits the spread between the bias generator and the element.
-- **Proposed architecture (not decided):**
+- **Architecture (approved by the owner, 5 Dec):**
   - Every diffusion on the input nodes in a well tied to VREF: NMOS in a deep-n-well p-well, PMOS in an n-well.
   - Complementary feedback element (NMOS + low-threshold PMOS), each a scaled copy of a replica at 1 nA, gate offset by I_unit·R. The PMOS replica's drain is held below its gate.
   - The OTA drives only internal nodes; a unity-gain buffer drives the pad.
   - A 40 Hz Gm-C pole biased from the PTAT unit current.
   - Reset through minimum NMOS switches in the VREF p-well, with a shielded rst line.
 - **Why complementary rather than one NMOS:** a one-sided element rectifies signals. The output baseline moves by UT·ln I0(A/UT), 60 mV for a 100 mV output amplitude. It also recovers one artifact polarity in milliseconds and the other in about 90 s.
+
+## Review of the B hand analysis (owner, 5 Dec 2026)
+
+- **Bias devices for the f_L offset current:** 16× area (about 1 600 µm²) approved. The f_L target is 0.05–0.3 Hz including Monte Carlo 3σ; the larger devices are what make it reachable. The bias area is never cut.
+- **CMRR:** keep C2. Report about 50 dB (classic models, after re-referencing) as a v2 limitation, with the 4× C2 trade-off in one sentence (4× C2 gains 6 dB but, with C1 kept to fit the tile, drops the gain from 78.8 to 20.4).
+- **If the floorplan does not fit, cut in this order:** (1) move the 40 Hz filter capacitor over the OTA with a grounded metal shield between them; (2) a smaller C1′, only after its noise cost is shown in numbers to the owner; never the bias area.
+- **Paper source:** moved to a new private repository with its disclosure intact; removed from the public repository going forward (no history rewrite); the pre-push check's exception is removed. When the paper is on arXiv, the public README links to it.
+- **main and kappa-fix:** left as they are.
+- **Order of work:** quick floorplan with estimated block areas first, then the B schematic and full simulation against the part A table, then layout. If anything cannot be finished by 15 January, the owner is told by 1 January what will be cut.

@@ -17,8 +17,6 @@ at the output (LOG.md, 5 Dec). Artifact recovery is the time until the output is
 step polarities and names it. A THD within 3 times the run's numerical floor (the fit's content at 15, 25, 35
 and 45 Hz) is given as an upper bound.
 
-**Transient results are PARTIAL (tran_partial.json): the run has not finished.**
-
 **Small signal (AC and noise analyses; pseudo-resistors linearised at their R0)**
 
 | Metric | Typical, schematic | Typical, layout | Worst 0–50 °C, schematic | Worst 0–50 °C, layout | Worst 0–70 °C, schematic | Worst 0–70 °C, layout | Monte Carlo, schematic | Monte Carlo, layout |
@@ -87,13 +85,19 @@ and 45 Hz) is given as an upper bound.
 | THD, 1 mVpp at 10 Hz (%) | < 0.0114 (numerical floor) [cl] | 0.0021 [cl] | < 0.0196 (numerical floor) [cl, sf 1.62 V 0 °C] | – | 0.1007 [cl, fs 1.98 V 70 °C] | – | – | – |
 | Gain from the 1 mVpp tone fit (dB) | 37.78 [co] | 37.74 [co] | 37.78 [co, sf 1.62 V 0 °C] | – | 37.67 [cl, fs 1.98 V 70 °C] | – | – | – |
 | THD, 1 mVpp on a +300 mV electrode offset (%) | < 0.0211 (numerical floor) [cl] | 0.0022 [cl] | < 0.0281 (numerical floor) [cl, sf 1.62 V 0 °C] | – | 0.1009 [cl, fs 1.98 V 70 °C] | – | – | – |
-| THD, 1 mVpp on a −300 mV electrode offset (%) | < 0.0189 (numerical floor) [cl] | 0.0021 [cl] | < 0.0383 (numerical floor) [cl, sf 1.62 V 0 °C] | – | 0.0642 [co, ff 1.98 V 70 °C] | – | – | – |
+| THD, 1 mVpp on a −300 mV electrode offset (%) | < 0.0189 (numerical floor) [cl] | 0.0021 [cl] | < 0.0383 (numerical floor) [cl, sf 1.62 V 0 °C] | – | 0.1017 [cl, fs 1.98 V 70 °C] | – | – | – |
 | Gain on a +300 mV electrode offset (dB) | 37.78 [co] | 37.74 [co] | 37.78 [co, sf 1.62 V 0 °C] | – | 37.67 [cl, fs 1.98 V 70 °C] | – | – | – |
-| Gain on a −300 mV electrode offset (dB) | 37.78 [co] | 37.74 [co] | 37.78 [co, sf 1.62 V 0 °C] | – | 37.76 [cl, ff 1.98 V 70 °C] | – | – | – |
+| Gain on a −300 mV electrode offset (dB) | 37.78 [co] | 37.74 [co] | 37.78 [co, sf 1.62 V 0 °C] | – | 37.67 [cl, fs 1.98 V 70 °C] | – | – | – |
 | Back within 100 mV of the output baseline after a ±20 mV artifact, no reset (time after the step) (s) | not within 59 s [cl, + step] | not within 59 s [cl, + step] | not within 59 s [cl, + step] | – | not within 59 s [cl, + step] | – | – | – |
 | Back within 10 mV of the output baseline after a ±20 mV artifact, no reset (time after the step) (s) | not within 59 s [cl, + step] | not within 59 s [cl, + step] | not within 59 s [cl, + step] | – | not within 59 s [cl, + step] | – | – | – |
+| Back within 100 mV of the output baseline after a ±20 mV artifact, 10 ms reset (time after release) (ms) | 0.0 [cl, + step] | 0.0 [cl, + step] | 0.0 [cl, + step] | – | 0.0 [cl, + step] | – | – | – |
+| Back within 10 mV of the output baseline after a ±20 mV artifact, 10 ms reset (time after release) (ms) | 0.0 [cl, + step] | 0.0 [cl, + step] | 0.0 [cl, + step] | – | 0.0 [cl, + step] | – | – | – |
 | Back within 100 mV of the output baseline after a ±50 mV artifact, no reset (time after the step) (s) | not within 59 s [cl, + step] | not within 59 s [cl, + step] | not within 59 s [cl, + step] | – | not within 59 s [cl, + step] | – | – | – |
 | Back within 10 mV of the output baseline after a ±50 mV artifact, no reset (time after the step) (s) | not within 59 s [cl, + step] | not within 59 s [cl, + step] | not within 59 s [cl, + step] | – | not within 59 s [cl, + step] | – | – | – |
+| Back within 100 mV of the output baseline after a ±50 mV artifact, 10 ms reset (time after release) (ms) | 0.0 [cl, + step] | 0.0 [cl, + step] | 0.0 [cl, + step] | – | 0.0 [cl, + step] | – | – | – |
+| Back within 10 mV of the output baseline after a ±50 mV artifact, 10 ms reset (time after release) (ms) | 0.0 [cl, + step] | 0.0 [cl, + step] | 0.0 [cl, + step] | – | 0.0 [cl, + step] | – | – | – |
 | Control run (no artifact): output drift in the 59 s after the step time, no reset (mV) | 22.9 [cl] | -3.3 [cl] | 135.7 [cl, sf 1.62 V 0 °C] | – | -417.3 [co, fs 1.98 V 70 °C] | – | – | – |
 | Artifact run minus control before the step (numerical mismatch) (mV) | 0.00 [cl] | 0.00 [cl] | 0.00 [cl] | – | 0.00 [cl] | – | – | – |
+| Output step at reset release (mV) | 0.46 [co] | 3.63 [co] | 0.64 [cl, sf 1.62 V 0 °C] | – | 0.64 [cl, sf 1.62 V 0 °C] | – | – | – |
+| Output drift over 2 s after power-up reset (mV) | 0.62 [cl] | -0.32 [co] | 3.31 [cl, sf 1.62 V 0 °C] | – | 3.31 [cl, sf 1.62 V 0 °C] | – | – | – |
 | Output − VREF 5 s after reset release (70 °C corners) (mV) | – | – | – | – | -3.3 [co, ff 1.98 V 70 °C] | – | – | – |

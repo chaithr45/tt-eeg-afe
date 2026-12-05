@@ -53,6 +53,16 @@ and 45 Hz) is given as an upper bound.
 | Phase margin during reset (OTA as a unity-gain buffer) (°) | 6.5 | 4.8 | -18.1 [cl, ss 1.62 V 0 °C] | -18.1 [cl, ss 1.62 V 0 °C] | -18.1 [cl, ss 1.62 V 0 °C] | -18.1 [cl, ss 1.62 V 0 °C] | – | – |
 | Conditions where reset oscillates (phase margin ≤ 0°), both model sets counted | stable | stable | 13 of 60 | 17 of 60 | 16 of 75 | 21 of 75 | – | – |
 
+**DC bias after the inputs drift (operating point with the real pseudo-resistors, no input; AC around it; `dchold.md`)** (41 DC solutions that the circuit does not stay in are left out; LOG.md)
+
+| Metric | Typical, schematic | Typical, layout | Worst 0–50 °C, schematic | Worst 0–50 °C, layout | Worst 0–70 °C, schematic | Worst 0–70 °C, layout | Monte Carlo, schematic | Monte Carlo, layout |
+|---|---|---|---|---|---|---|---|---|
+| Input common mode below VREF after the drift (mV) | – | 394 | 450 [cl, ss 1.98 V 50 °C] | 481 [cl, ss 1.98 V 0 °C] | 450 [cl, ss 1.98 V 50 °C] | 481 [cl, ss 1.98 V 0 °C] | – | – |
+| Output distance from VREF after the drift (mV) | – | 4 | 440 [cl, ss 1.98 V 50 °C] | 440 [cl, ss 1.98 V 50 °C] | 440 [cl, ss 1.98 V 50 °C] | 440 [cl, ss 1.98 V 50 °C] | – | – |
+| Gain at 10 Hz after the drift (dB) | – | 37.7 | -17.6 [cl, ss 1.98 V 50 °C] | -17.6 [cl, ss 1.98 V 50 °C] | -39.6 [cl, ss 1.98 V 70 °C] | -39.6 [cl, ss 1.98 V 70 °C] | – | – |
+| High-pass corner after the drift (AC; blank below 1 mHz) (Hz) | – | 0.0158 | 0.00631 [cl, ss 1.8 V 50 °C] – 0.398 [cl, fs 1.62 V 50 °C] | 0.00251 [cl, ss 1.62 V 27 °C] – 0.398 [cl, fs 1.62 V 50 °C] | 0.00631 [cl, ss 1.8 V 50 °C] – 2.51 [cl, fs 1.62 V 70 °C] | 0.00251 [cl, ss 1.62 V 27 °C] – 2.51 [cl, fs 1.62 V 70 °C] | – | – |
+| Conditions where the amplifier no longer works after the drift (output more than 100 mV from VREF or gain more than 1 dB from 37.8 dB), both model sets counted | – | works [cl] | 3 of 19 | 4 of 60 | 9 of 34 | 10 of 75 | – | – |
+
 **Monte Carlo at tt, 1.8 V, 27 °C** (mean ± 3σ, or median and minimum for CMRR)
 
 | Metric | Typical, schematic | Typical, layout | Worst 0–50 °C, schematic | Worst 0–50 °C, layout | Worst 0–70 °C, schematic | Worst 0–70 °C, layout | Monte Carlo, schematic | Monte Carlo, layout |
@@ -72,13 +82,13 @@ and 45 Hz) is given as an upper bound.
 | Metric | Typical, schematic | Typical, layout | Worst 0–50 °C, schematic | Worst 0–50 °C, layout | Worst 0–70 °C, schematic | Worst 0–70 °C, layout | Monte Carlo, schematic | Monte Carlo, layout |
 |---|---|---|---|---|---|---|---|---|
 | THD, 0.1 mVpp at 10 Hz (%) | < 0.1969 (numerical floor) | < 0.0015 (numerical floor) | < 0.1969 (numerical floor) | – | < 0.1969 (numerical floor) | – | – | – |
-| THD, 0.5 mVpp at 10 Hz (%) | < 0.0289 (numerical floor) | – | < 0.0289 (numerical floor) | – | < 0.0289 (numerical floor) | – | – | – |
-| THD, 1 mVpp at 10 Hz (%) | < 0.0114 (numerical floor) | – | < 0.0114 (numerical floor) | – | < 0.0114 (numerical floor) | – | – | – |
-| Gain from the 1 mVpp tone fit (dB) | 37.79 | – | 37.79 | – | 37.79 | – | – | – |
-| THD, 1 mVpp on a +300 mV electrode offset (%) | < 0.0211 (numerical floor) | – | < 0.0211 (numerical floor) | – | < 0.0211 (numerical floor) | – | – | – |
-| THD, 1 mVpp on a −300 mV electrode offset (%) | < 0.0189 (numerical floor) | – | < 0.0189 (numerical floor) | – | < 0.0189 (numerical floor) | – | – | – |
-| Gain on a +300 mV electrode offset (dB) | 37.79 | – | 37.79 | – | 37.79 | – | – | – |
-| Gain on a −300 mV electrode offset (dB) | 37.79 | – | 37.79 | – | 37.79 | – | – | – |
+| THD, 0.5 mVpp at 10 Hz (%) | < 0.0289 (numerical floor) | 0.0010 | < 0.0289 (numerical floor) | – | < 0.0289 (numerical floor) | – | – | – |
+| THD, 1 mVpp at 10 Hz (%) | < 0.0114 (numerical floor) | 0.0021 | < 0.0196 (numerical floor) [sf 1.62 V 0 °C] | – | 0.1007 [fs 1.98 V 70 °C] | – | – | – |
+| Gain from the 1 mVpp tone fit (dB) | 37.79 | 37.74 | 37.78 [sf 1.62 V 0 °C] | – | 37.67 [fs 1.98 V 70 °C] | – | – | – |
+| THD, 1 mVpp on a +300 mV electrode offset (%) | < 0.0211 (numerical floor) | 0.0022 | < 0.0281 (numerical floor) [sf 1.62 V 0 °C] | – | 0.1009 [fs 1.98 V 70 °C] | – | – | – |
+| THD, 1 mVpp on a −300 mV electrode offset (%) | < 0.0189 (numerical floor) | 0.0021 | < 0.0383 (numerical floor) [sf 1.62 V 0 °C] | – | < 0.0383 (numerical floor) [sf 1.62 V 0 °C] | – | – | – |
+| Gain on a +300 mV electrode offset (dB) | 37.79 | 37.74 | 37.79 [sf 1.62 V 0 °C] | – | 37.67 [fs 1.98 V 70 °C] | – | – | – |
+| Gain on a −300 mV electrode offset (dB) | 37.79 | 37.74 | 37.78 [sf 1.62 V 0 °C] | – | 37.76 [ff 1.98 V 70 °C] | – | – | – |
 | Back within 100 mV of the output baseline after a ±20 mV artifact, no reset (time after the step) (s) | not within 59 s [+ step] | not within 59 s [+ step] | not within 59 s [+ step] | – | not within 59 s [+ step] | – | – | – |
 | Back within 10 mV of the output baseline after a ±20 mV artifact, no reset (time after the step) (s) | not within 59 s [+ step] | not within 59 s [+ step] | not within 59 s [+ step] | – | not within 59 s [+ step] | – | – | – |
 | Back within 100 mV of the output baseline after a ±50 mV artifact, no reset (time after the step) (s) | not within 59 s [+ step] | not within 59 s [+ step] | not within 59 s [+ step] | – | not within 59 s [+ step] | – | – | – |
@@ -121,6 +131,17 @@ and 45 Hz) is given as an upper bound.
 | Phase margin during reset (OTA as a unity-gain buffer) (°) | 5.8 | 5.0 | -7.5 [co, ss 1.62 V 0 °C] | -7.5 [co, ss 1.62 V 0 °C] | -7.5 [co, ss 1.62 V 0 °C] | -7.5 [co, ss 1.62 V 0 °C] | – | – |
 | Conditions where reset oscillates (phase margin ≤ 0°), both model sets counted | stable | stable | 8 of 60 | 9 of 60 | 8 of 75 | 11 of 75 | – | – |
 
+**DC bias after the inputs drift (operating point with the real pseudo-resistors, no input; AC around it; `dchold.md`)**
+
+| Metric | Typical, schematic | Typical, layout | Worst 0–50 °C, schematic | Worst 0–50 °C, layout | Worst 0–70 °C, schematic | Worst 0–70 °C, layout | Monte Carlo, schematic | Monte Carlo, layout |
+|---|---|---|---|---|---|---|---|---|
+| Input common mode below VREF after the drift (mV) | 385 | 385 | 468 [co, ss 1.98 V 0 °C] | 468 [co, ss 1.98 V 0 °C] | 468 [co, ss 1.98 V 0 °C] | 468 [co, ss 1.98 V 0 °C] | – | – |
+| Output distance from VREF after the drift (mV) | 3 | 3 | 16 [co, ss 1.98 V 50 °C] | 16 [co, ss 1.98 V 50 °C] | 418 [co, fs 1.98 V 70 °C] | 418 [co, fs 1.98 V 70 °C] | – | – |
+| Gain at 10 Hz after the drift (dB) | 37.8 | 37.7 | 37.8 [co, ff 1.62 V 50 °C] | 37.7 [co, ff 1.62 V 50 °C] | -24.1 [co, fs 1.98 V 70 °C] | -23.9 [co, fs 1.98 V 70 °C] | – | – |
+| High-pass corner after the drift (AC; blank below 1 mHz) (Hz) | 0.0158 | 0.0141 | 0.002 [co, ff 1.62 V 0 °C] – 0.316 [co, fs 1.62 V 50 °C] | 0.002 [co, ff 1.62 V 0 °C] – 0.316 [co, fs 1.62 V 50 °C] | 0.002 [co, ff 1.62 V 0 °C] – 2 [co, sf 1.62 V 70 °C] | 0.002 [co, ff 1.62 V 0 °C] – 2 [co, sf 1.62 V 70 °C] | – | – |
+| Conditions where the amplifier no longer works after the drift (output more than 100 mV from VREF or gain more than 1 dB from 37.8 dB), both model sets counted | works [co] | works [co] | 0 of 60 | 0 of 60 | 6 of 75 | 6 of 75 | – | – |
+| Time until the input common mode is 100 mV below VREF (transient, no input) | 232 s [co] | – | – | – | – | – | – | – |
+
 **Monte Carlo at tt, 1.8 V, 27 °C** (mean ± 3σ, or median and minimum for CMRR)
 
 | Metric | Typical, schematic | Typical, layout | Worst 0–50 °C, schematic | Worst 0–50 °C, layout | Worst 0–70 °C, schematic | Worst 0–70 °C, layout | Monte Carlo, schematic | Monte Carlo, layout |
@@ -141,6 +162,14 @@ and 45 Hz) is given as an upper bound.
 
 | Metric | Typical, schematic | Typical, layout | Worst 0–50 °C, schematic | Worst 0–50 °C, layout | Worst 0–70 °C, schematic | Worst 0–70 °C, layout | Monte Carlo, schematic | Monte Carlo, layout |
 |---|---|---|---|---|---|---|---|---|
+| THD, 0.1 mVpp at 10 Hz (%) | < 0.0090 (numerical floor) | < 0.0069 (numerical floor) | < 0.0090 (numerical floor) | – | < 0.0090 (numerical floor) | – | – | – |
+| THD, 0.5 mVpp at 10 Hz (%) | < 0.0010 (numerical floor) | < 0.0015 (numerical floor) | < 0.0010 (numerical floor) | – | < 0.0010 (numerical floor) | – | – | – |
+| THD, 1 mVpp at 10 Hz (%) | 0.0011 | 0.0018 | 0.0011 | – | 0.0642 [ff 1.98 V 70 °C] | – | – | – |
+| Gain from the 1 mVpp tone fit (dB) | 37.78 | 37.74 | 37.78 [sf 1.62 V 0 °C] | – | 37.77 [ff 1.98 V 70 °C] | – | – | – |
+| THD, 1 mVpp on a +300 mV electrode offset (%) | 0.0009 | 0.0019 | 0.0009 | – | 0.0642 [ff 1.98 V 70 °C] | – | – | – |
+| THD, 1 mVpp on a −300 mV electrode offset (%) | 0.0010 | 0.0019 | 0.0010 | – | 0.0642 [ff 1.98 V 70 °C] | – | – | – |
+| Gain on a +300 mV electrode offset (dB) | 37.78 | 37.74 | 37.78 [sf 1.62 V 0 °C] | – | 37.77 [ff 1.98 V 70 °C] | – | – | – |
+| Gain on a −300 mV electrode offset (dB) | 37.78 | 37.74 | 37.78 [sf 1.62 V 0 °C] | – | 37.77 [ff 1.98 V 70 °C] | – | – | – |
 | Back within 100 mV of the output baseline after a ±20 mV artifact, no reset (time after the step) (s) | not within 59 s [+ step] | not within 59 s [+ step] | not within 59 s [+ step] | – | not within 59 s [+ step] | – | – | – |
 | Back within 10 mV of the output baseline after a ±20 mV artifact, no reset (time after the step) (s) | not within 59 s [+ step] | not within 59 s [+ step] | not within 59 s [+ step] | – | not within 59 s [+ step] | – | – | – |
 | Back within 100 mV of the output baseline after a ±50 mV artifact, no reset (time after the step) (s) | not within 59 s [+ step] | not within 59 s [+ step] | not within 59 s [+ step] | – | not within 59 s [+ step] | – | – | – |

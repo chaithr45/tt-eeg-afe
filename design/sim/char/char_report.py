@@ -299,13 +299,13 @@ def build(sets=('ngspice', 'combined')):
         row('Conditions where reset oscillates (phase margin ≤ 0°), both model sets counted', '', cells + [None, None])
     dch = load('dchold_op.json')
     if dch:
+        sys.path.insert(0, HERE)
+        from char_dchold import suspect
         nu = sum(1 for r in dch['rows'] if 'error' not in r and suspect(r) and r['models'] in sets)
         lines.append('\n**DC bias after the inputs drift (operating point with the real pseudo-resistors, no input; AC around it; '
                      '`dchold.md`)**' + (f' ({nu} DC solutions that the circuit does not stay in are left out; LOG.md)' if nu else '') + '\n')
         lines.append(head)
         # DC solutions that a 60 s transient started from them leaves are not where the circuit settles (char_dchold.py verify)
-        sys.path.insert(0, HERE)
-        from char_dchold import suspect
         D = [dict(r, out_dev_abs_mv=abs(r['out_minus_vref_mv'])) for r in dch['rows'] if 'error' not in r and not suspect(r)]
         for key, label, unit, how, nd in (('input_cm_below_vref_mv', 'Input common mode below VREF after the drift', 'mV', 'max', 0),
                                           ('out_dev_abs_mv', 'Output distance from VREF after the drift', 'mV', 'max', 0),

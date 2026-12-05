@@ -201,6 +201,8 @@ for mv in (20, 50):
                                 and bool(r['reset']) == rst)(mv, rst),
                                f'recovery_{tol}mv_' + ('ms' if rst else 's'), 'max', 1 if rst else 2))
 TR_METRICS += [
+    ('Control: output drift over 59 s with no artifact (numerical floor of the recovery rows)', 'mV',
+     lambda r: r['test'] == 'artifact' and abs(r['step_mv']) < 1e-9, 'dev_end_mv', 'absmax', 1),
     ('Output step at reset release', 'mV', lambda r: r['test'] == 'reset', 'release_step_mv', 'absmax', 2),
     ('Output drift over 2 s after power-up reset', 'mV', lambda r: r['test'] == 'reset', 'drift_2s_mv', 'absmax', 2),
     ('Output − VREF 5 s after reset release (70 °C corners)', 'mV', lambda r: r['test'] == 'dc', 'dev_5s_mv', 'absmax', 1),

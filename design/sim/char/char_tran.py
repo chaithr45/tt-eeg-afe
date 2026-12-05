@@ -36,6 +36,11 @@ TRST = 0.3
 # method=gear: the default trapezoidal method gave a false output drift (1.4-1.7 mV/s against about
 # 0.4 mV/s with 5 us steps) and a larger slow numerical wander, which sets the small-signal THD floor.
 OPTS = 'gmin=1e-15 abstol=1e-15 chgtol=1e-18 reltol=1e-4 method=gear klu'
+# The 60 s no-reset artifact runs only need a few mV (recovery is judged at 10 and 100 mV), and with the
+# options above a 60 s run in linear operation did not finish in 25 minutes. They use the default
+# trapezoidal method and reltol with the tight charge tolerance (+2.2 / -1.3 mV after a 1 s power-up);
+# a 60 s control run with no artifact at each condition measures the drift that these options leave.
+OPTS_LONG = 'gmin=1e-15 abstol=1e-15 chgtol=1e-18 klu'
 
 def _netlist(view):
     fn = tp.netlist(view, small_signal=False)
@@ -43,13 +48,13 @@ def _netlist(view):
     open(spice.path(out), 'w').write(open(spice.path(fn)).read())
     return out
 
-def _run(view, lib, corner, vdd, temp, src, rst_pwl, tstop, tmax, name, extra_nodes=''):
+def _run(view, lib, corner, vdd, temp, src, rst_pwl, tstop, tmax, name, extra_nodes='', opts=None):
     spice.WORK = os.path.join(spice.SIM_DIR, 'work', f'tr_{os.getpid()}')
     os.makedirs(spice.WORK, exist_ok=True)
     fn = _netlist(view)
     n = tp.NODES[view]
     body = f'''
-.option {OPTS}
+.option {opts or OPTS}
 .include {fn}
 Vdd vdd 0 PWL(0 0 100u {vdd})
 Vin src 0 {src}
@@ -121,7 +126,7 @@ def t_artifact(view, lib, corner, vdd, temp, step, with_reset, tstop):
         r0 = ta + 5e-3
         rst = rst_powerup(vdd) + f' {r0} 0 {r0 + 10e-6} {vdd} {r0 + 10e-3} {vdd} {r0 + 10e-3 + 10e-6} 0'
     t, vo, vi, vr = _run(view, lib, corner, vdd, temp, src, rst, tstop, '1m' if not with_reset else '200u',
-                         f'art_{view}_{lib}_{corner}_{vdd}_{temp}_{step}_{int(with_reset)}')
+                         f'art_{view}_{lib}_{corner}_{vdd}_{temp}_{step}_{int(with_reset)}', opts=None if with_reset else OPTS_LONG)
     before = float(np.interp(ta - 1e-3, t, vo))
     t0 = ta + 1e-4 if not with_reset else ta + 5e-3 + 10e-3 + 10e-6
     rec = {f'recovery_{int(tol * 1e3)}mv_s': _recovery(t, vo, t0, before, tol) for tol in (0.1, 0.01)}
@@ -194,6 +199,10 @@ def jobs(quick=False):
                     J.append(('artifact', view, lib, c, v, t, step, True, 1.5))
                 if t == 70:
                     J.append(('dc', view, lib, c, v, t))
+    # controls: no artifact, no reset, 60 s, to measure the numerical drift of the long runs
+    for lib in ('ngspice', 'combined'):
+        for (c, v, t) in ((TYP,) if quick else (TYP, WORST[0])):
+            J.append(('artifact', 'schematic', lib, c, v, t, 0.0, False, 60.0))
     # longest runs first, so that the two workers finish together
     cost = lambda a: (a[8] if a[0] == 'artifact' else {'thd': 3, 'offset': 3, 'reset': 2.5, 'dc': 5.3}[a[0]])
     return sorted(J, key=cost, reverse=True)

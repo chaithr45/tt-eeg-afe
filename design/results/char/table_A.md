@@ -15,7 +15,9 @@ at the default charge tolerance the floating amplifier input collects numerical 
 at the output (LOG.md, 5 Dec). Artifact recovery is the time until the output is back within 100 mV or
 10 mV of a control run with no step (same settings) and stays there; each cell is the worse of the two
 step polarities and names it. A THD within 3 times the run's numerical floor (the fit's content at 15, 25, 35
-and 45 Hz) is given as an upper bound.
+and 45 Hz) is given as an upper bound. The ±300 mV electrode offset is the ECG convention (Kruse and Lee,
+2008, "a dc offset of up to 300 mV": https://www.analog.com/en/resources/technical-articles/biopotential-electrode-sensors-ecg-eeg-emg.html),
+stricter than EEG needs; the EEG value in IEC 80601-2-26:2019 (clause 201.12.1.103) was not available.
 
 **Small signal (AC and noise analyses; pseudo-resistors linearised at their R0)**
 

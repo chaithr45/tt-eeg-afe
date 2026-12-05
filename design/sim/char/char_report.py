@@ -272,6 +272,26 @@ def build(sets=('ngspice', 'combined')):
         row(label, unit, [cs['schematic'].get('typ'), cs['layout'].get('typ'),
                           cs['schematic'].get('w50'), cs['layout'].get('w50'),
                           cs['schematic'].get('w70'), cs['layout'].get('w70')] + mcs)
+    stab = [r for v in VIEWS for r in (load(f'stab_{v}.json') or {}).get('rows', [])]
+    if stab:
+        lines.append('\n**Loop stability (AC, Middlebrook double injection at the OTA input; `stab.md`)**\n')
+        lines.append(head)
+        P = [dict(r, **{f'pm_{r["mode"]}': r.get('pm_deg')}) for r in stab if 'error' not in r]
+        for key, label in (('pm_normal', 'Phase margin, normal operation (closed-loop gain about 78)'),
+                           ('pm_reset', 'Phase margin during reset (OTA as a unity-gain buffer)')):
+            cs = {v: ac_cells(P, key, 'min', 1, v, sets) for v in VIEWS}
+            row(label, '°', [cs['schematic'].get('typ'), cs['layout'].get('typ'), cs['schematic'].get('w50'),
+                             cs['layout'].get('w50'), cs['schematic'].get('w70'), cs['layout'].get('w70'), None, None])
+        cells = []
+        for lim in (None, 50, 70):
+            for v in VIEWS:
+                R = [r for r in P if r['view'] == v and r['models'] in sets and 'pm_reset' in r and r['pm_reset'] is not None
+                     and (lim is None or r['temp'] <= lim) and (lim is not None or (r['corner'], r['vdd'], r['temp']) == TYP)]
+                if not R:
+                    cells.append(None); continue
+                bad = sum(1 for r in R if r['pm_reset'] <= 0)
+                cells.append(f'{bad} of {len(R)}' if lim is not None else ('unstable' if bad else 'stable'))
+        row('Conditions where reset oscillates (phase margin ≤ 0°), both model sets counted', '', cells + [None, None])
     if mc:
         lines.append('\n**Monte Carlo at tt, 1.8 V, 27 °C** (mean ± 3σ, or median and minimum for CMRR)\n')
         lines.append(head)
@@ -283,7 +303,8 @@ def build(sets=('ngspice', 'combined')):
     if tran:
         TR = tran_rows(tran)
         lines.append('\n**Large signal (transient analyses with the MOS pseudo-resistors)** (worst corners: '
-                     'ss and sf at 1.62 V and 0 °C; ff and fs at 1.98 V and 70 °C; schematic only)\n')
+                     'sf at 1.62 V and 0 °C; ff and fs at 1.98 V and 70 °C; schematic only. ss at 1.62 V and 0 °C is left out because '
+                     'the amplifier oscillates there while reset is high, so reset cannot initialise it)\n')
         lines.append(head)
         typf = lambda r: (r['corner'], r['vdd'], r['temp']) == TYP
         for label, unit, sel, key, how, nd in TR_METRICS:

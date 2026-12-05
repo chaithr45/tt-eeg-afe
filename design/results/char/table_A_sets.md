@@ -9,7 +9,12 @@ Magic 8.3.710. Each headline cell is the **worse of the two SKY130 model sets** 
 supply and temperature. Corners: tt, ff, ss, fs, sf; supply 1.62, 1.8, 1.98 V (±10 %); temperature
 0, 27, 37, 50, 70 °C. Typical = tt, 1.8 V, 27 °C. Test environment: 500 Ω + 5 pF pad path at the
 input and the output, 15 pF ∥ 1 MΩ load. The v1 specification is 0–50 °C; the 0–70 °C column is
-reported for completeness (DECISIONS.md).
+reported for completeness (DECISIONS.md). Transient runs: ngspice gear integration with chgtol = 1e-18 C
+and reltol = 1e-4; at the default tolerances the floating amplifier input collects numerical charge errors
+of tens of mV at the output (LOG.md, 5 Dec). Artifact recovery is the time until the output is back within
+100 mV or 10 mV of its value before the step and stays there; each cell is the worse of the two step
+polarities and names it. A THD within 3 times the run's numerical floor (the fit's content at 15, 25, 35
+and 45 Hz) is given as an upper bound.
 
 Not yet available: tran (TODO(measure)).
 
@@ -38,6 +43,14 @@ Not yet available: tran (TODO(measure)).
 | Input impedance at the tile input, 1 Hz (GΩ) | 13.35 | 12.46 | 13.34 [cl, fs 1.8 V 50 °C] | 12.46 [cl, tt 1.98 V 0 °C] | 13.32 [cl, fs 1.62 V 70 °C] | 12.46 [cl, tt 1.98 V 0 °C] | – | – |
 | Input impedance at the tile input, 50 Hz (MΩ) | 267 | 249 | 267 [cl, tt 1.62 V 0 °C] | 249 [cl, ff 1.98 V 0 °C] | 267 [cl, tt 1.62 V 0 °C] | 249 [cl, ff 1.98 V 0 °C] | – | – |
 | M5 saturation margin, VDS minus VDSAT as magnitudes (schematic only) (V) | 0.224 | – | -0.035 [cl, ss 1.62 V 0 °C] | – | -0.035 [cl, ss 1.62 V 0 °C] | – | 0.223 ± 0.030 [within, n = 200] | – |
+
+**Loop stability (AC, Middlebrook double injection at the OTA input; `stab.md`)**
+
+| Metric | Typical, schematic | Typical, layout | Worst 0–50 °C, schematic | Worst 0–50 °C, layout | Worst 0–70 °C, schematic | Worst 0–70 °C, layout | Monte Carlo, schematic | Monte Carlo, layout |
+|---|---|---|---|---|---|---|---|---|
+| Phase margin, normal operation (closed-loop gain about 78) (°) | 87.3 | – | 87.1 [cl, ss 1.62 V 0 °C] | – | 87.1 [cl, ss 1.62 V 0 °C] | – | – | – |
+| Phase margin during reset (OTA as a unity-gain buffer) (°) | 6.5 | – | -18.1 [cl, ss 1.62 V 0 °C] | – | -18.1 [cl, ss 1.62 V 0 °C] | – | – | – |
+| Conditions where reset oscillates (phase margin ≤ 0°), both model sets counted | stable | – | 13 of 60 | – | 16 of 75 | – | – | – |
 
 **Monte Carlo at tt, 1.8 V, 27 °C** (mean ± 3σ, or median and minimum for CMRR)
 
@@ -78,6 +91,14 @@ Not yet available: tran (TODO(measure)).
 | Input impedance at the tile input, 1 Hz (GΩ) | 13.35 | 12.47 | 13.35 [co, ss 1.98 V 0 °C] | 12.47 [co, ss 1.98 V 0 °C] | 13.33 [co, ff 1.8 V 70 °C] | 12.47 [co, ss 1.98 V 0 °C] | – | – |
 | Input impedance at the tile input, 50 Hz (MΩ) | 267 | 249 | 267 [co, ss 1.62 V 0 °C] | 249 [co, ss 1.98 V 0 °C] | 267 [co, ss 1.62 V 0 °C] | 249 [co, ss 1.98 V 0 °C] | – | – |
 | M5 saturation margin, VDS minus VDSAT as magnitudes (schematic only) (V) | 0.257 | – | -0.000 [co, ss 1.62 V 0 °C] | – | -0.000 [co, ss 1.62 V 0 °C] | – | 0.255 ± 0.026 [die, n = 200] | – |
+
+**Loop stability (AC, Middlebrook double injection at the OTA input; `stab.md`)**
+
+| Metric | Typical, schematic | Typical, layout | Worst 0–50 °C, schematic | Worst 0–50 °C, layout | Worst 0–70 °C, schematic | Worst 0–70 °C, layout | Monte Carlo, schematic | Monte Carlo, layout |
+|---|---|---|---|---|---|---|---|---|
+| Phase margin, normal operation (closed-loop gain about 78) (°) | 87.6 | – | 87.4 [co, ss 1.62 V 0 °C] | – | 87.4 [co, ss 1.62 V 0 °C] | – | – | – |
+| Phase margin during reset (OTA as a unity-gain buffer) (°) | 5.8 | – | -7.5 [co, ss 1.62 V 0 °C] | – | -7.5 [co, ss 1.62 V 0 °C] | – | – | – |
+| Conditions where reset oscillates (phase margin ≤ 0°), both model sets counted | stable | – | 8 of 60 | – | 8 of 75 | – | – | – |
 
 **Monte Carlo at tt, 1.8 V, 27 °C** (mean ± 3σ, or median and minimum for CMRR)
 

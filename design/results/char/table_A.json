@@ -208,6 +208,39 @@
   "Monte Carlo, schematic": "0.223 ± 0.030 [cl, within, n = 200]",
   "Monte Carlo, layout": null
  },
+ "Phase margin, normal operation (closed-loop gain about 78)": {
+  "unit": "°",
+  "Typical, schematic": "87.3 [cl]",
+  "Typical, layout": null,
+  "Worst 0–50 °C, schematic": "87.1 [cl, ss 1.62 V 0 °C]",
+  "Worst 0–50 °C, layout": null,
+  "Worst 0–70 °C, schematic": "87.1 [cl, ss 1.62 V 0 °C]",
+  "Worst 0–70 °C, layout": null,
+  "Monte Carlo, schematic": null,
+  "Monte Carlo, layout": null
+ },
+ "Phase margin during reset (OTA as a unity-gain buffer)": {
+  "unit": "°",
+  "Typical, schematic": "5.8 [co]",
+  "Typical, layout": null,
+  "Worst 0–50 °C, schematic": "-18.1 [cl, ss 1.62 V 0 °C]",
+  "Worst 0–50 °C, layout": null,
+  "Worst 0–70 °C, schematic": "-18.1 [cl, ss 1.62 V 0 °C]",
+  "Worst 0–70 °C, layout": null,
+  "Monte Carlo, schematic": null,
+  "Monte Carlo, layout": null
+ },
+ "Conditions where reset oscillates (phase margin ≤ 0°), both model sets counted": {
+  "unit": "",
+  "Typical, schematic": "stable",
+  "Typical, layout": null,
+  "Worst 0–50 °C, schematic": "21 of 120",
+  "Worst 0–50 °C, layout": null,
+  "Worst 0–70 °C, schematic": "24 of 150",
+  "Worst 0–70 °C, layout": null,
+  "Monte Carlo, schematic": null,
+  "Monte Carlo, layout": null
+ },
  "Mid-band gain (10 Hz)": {
   "unit": "dB",
   "Typical, schematic": null,

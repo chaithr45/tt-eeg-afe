@@ -6,11 +6,14 @@ Tests (each its own ngspice run; supply ramps from 0 V, reset held high until t_
            least-squares fit over 10 periods (offset and drift terms included), as tb_tran.fit_tone.
   offset   the 1.0 mVpp tone on top of a DC electrode offset of +300 mV and -300 mV that is present
            from power-up (the input capacitor charges to it while reset is high).
-  artifact a 20 mV or 50 mV step of either polarity at the electrode once the output has settled; without reset the
+  artifact a 20 mV or 50 mV step of either polarity at the electrode, 0.7 s after reset release; without reset the
            output saturates and recovers through the pseudo-resistors; with reset a 10 ms pulse on
            rst starts 5 ms after the step. Recovery time = time after the step (no reset) or after the
-           reset is released (with reset) until |v_out - v_before| < 100 mV and < 10 mV (output-referred;
-           0.13 mV at the input for 10 mV) and stays there. 1 mV is below the numerical floor (see OPTS).
+           reset is released (with reset) until the output is back within 100 mV and within 10 mV
+           (output-referred; 0.13 mV at the input for 10 mV) of a CONTROL run and stays there. The control
+           is the same run with a zero-height step: after power-up reset the output itself still settles
+           for tens of seconds (tau = R0 C2), so comparing against the value just before the step would
+           mix that settling into the recovery time. The control's own drift over the run is recorded.
   reset    power-up reset release: output step at release (resolved with 2 us steps) and the output
            drift over the next 2 s.
   dc70     DC level of the output over 5 s after reset release at the hot corners: checks whether the
@@ -108,15 +111,31 @@ def _thd_floor(t, vo, t0, a1, f0=10.0):
     inter = [np.hypot(c[3 + 2 * k], c[4 + 2 * k]) for k in range(5, 9)]
     return float(np.sqrt(sum(x * x for x in inter)) / a1 * 100)
 
-def _recovery(t, vo, t0, ref, tol):
+def _recovery(t, dev, t0, tol):
+    """Time after t0 until |dev| < tol and stays there (None if not by the end of the run)."""
     m = t > t0
-    bad = np.where(abs(vo[m] - ref) >= tol)[0]
+    bad = np.where(abs(dev[m]) >= tol)[0]
     if len(bad) == 0:
         return 0.0
     last = bad[-1]
     if last == m.sum() - 1:
         return None                      # not recovered by the end of the run
     return float(t[m][last + 1] - t0)
+
+def _control(view, lib, corner, vdd, temp, rst, tstop, tmax, opts, ta, with_reset):
+    """The same run with a zero-height step (same source breakpoints), cached per condition: the output's
+    own slow settling after power-up reset (tau = R0 C2: about 10 s at 27 C, minutes at 0 C) and the
+    numerical drift both appear in it, and the artifact run is compared against it point by point."""
+    key = f'ctl_{view}_{lib}_{corner}_{vdd}_{temp}_{int(with_reset)}_{tstop}'
+    cache = os.path.join(spice.SIM_DIR, 'work', 'controls', key + '.npz')
+    if os.path.exists(cache):
+        d = np.load(cache)
+        return d['t'], d['vo']
+    t, vo, _, _ = _run(view, lib, corner, vdd, temp, f'PWL(0 0 {ta} 0 {ta + 1e-4} 0)', rst, tstop, tmax, key, opts=opts)
+    os.makedirs(os.path.dirname(cache), exist_ok=True)
+    tmp = cache + f'.{os.getpid()}.npz'
+    np.savez(tmp, t=t, vo=vo); os.replace(tmp, cache)
+    return t, vo
 
 def t_artifact(view, lib, corner, vdd, temp, step, with_reset, tstop):
     ta = 1.0
@@ -125,14 +144,22 @@ def t_artifact(view, lib, corner, vdd, temp, step, with_reset, tstop):
     if with_reset:
         r0 = ta + 5e-3
         rst = rst_powerup(vdd) + f' {r0} 0 {r0 + 10e-6} {vdd} {r0 + 10e-3} {vdd} {r0 + 10e-3 + 10e-6} 0'
-    t, vo, vi, vr = _run(view, lib, corner, vdd, temp, src, rst, tstop, '1m' if not with_reset else '200u',
-                         f'art_{view}_{lib}_{corner}_{vdd}_{temp}_{step}_{int(with_reset)}', opts=None if with_reset else OPTS_LONG)
+    tmax = '1m' if not with_reset else '200u'
+    opts = None if with_reset else OPTS_LONG
+    tc, vc = _control(view, lib, corner, vdd, temp, rst, tstop, tmax, opts, ta, with_reset)
+    ctl = dict(ctrl_v_at_step=float(np.interp(ta, tc, vc)), ctrl_drift_mv=float((vc[-1] - np.interp(ta, tc, vc)) * 1e3))
+    if step == 0:
+        return dict(test='artifact', step_mv=0.0, reset=with_reset, t_end_s=float(tc[-1]), **ctl)
+    t, vo, vi, vr = _run(view, lib, corner, vdd, temp, src, rst, tstop, tmax,
+                         f'art_{view}_{lib}_{corner}_{vdd}_{temp}_{step}_{int(with_reset)}', opts=opts)
+    dev = vo - np.interp(t, tc, vc)                  # artifact run minus control, point by point
     before = float(np.interp(ta - 1e-3, t, vo))
     t0 = ta + 1e-4 if not with_reset else ta + 5e-3 + 10e-3 + 10e-6
-    rec = {f'recovery_{int(tol * 1e3)}mv_s': _recovery(t, vo, t0, before, tol) for tol in (0.1, 0.01)}
-    sat = float(np.max(abs(vo[(t > ta) & (t < ta + 0.05)] - before)))
+    rec = {f'recovery_{int(round(tol * 1e3))}mv_s': _recovery(t, dev, t0, tol) for tol in (0.1, 0.01)}
+    sat = float(np.max(abs(dev[(t > ta) & (t < ta + 0.05)])))
     return dict(test='artifact', step_mv=step * 1e3, reset=with_reset, v_before=before, peak_dev_v=sat,
-                t_end_s=float(t[-1]), dev_end_mv=float((vo[-1] - before) * 1e3), **rec)
+                pre_step_mismatch_mv=float(np.max(abs(dev[(t > ta - 0.1) & (t < ta)])) * 1e3),
+                t_end_s=float(t[-1]), dev_end_mv=float(dev[-1] * 1e3), **rec, **ctl)
 
 def t_reset(view, lib, corner, vdd, temp):
     t, vo, vi, vr = _run(view, lib, corner, vdd, temp, '0', f'0 0 50u 0 60u {vdd} 10m {vdd} 10.01m 0', 30e-3, '2u',
@@ -199,10 +226,6 @@ def jobs(quick=False):
                     J.append(('artifact', view, lib, c, v, t, step, True, 1.5))
                 if t == 70:
                     J.append(('dc', view, lib, c, v, t))
-    # controls: no artifact, no reset, 60 s, to measure the numerical drift of the long runs
-    for lib in ('ngspice', 'combined'):
-        for (c, v, t) in ((TYP,) if quick else (TYP, WORST[0])):
-            J.append(('artifact', 'schematic', lib, c, v, t, 0.0, False, 60.0))
     # longest runs first, so that the two workers finish together
     cost = lambda a: (a[8] if a[0] == 'artifact' else {'thd': 3, 'offset': 3, 'reset': 2.5, 'dc': 5.3}[a[0]])
     return sorted(J, key=cost, reverse=True)

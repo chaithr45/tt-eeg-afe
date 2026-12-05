@@ -201,8 +201,10 @@ for mv in (20, 50):
                                 and bool(r['reset']) == rst)(mv, rst),
                                f'recovery_{tol}mv_' + ('ms' if rst else 's'), 'max', 1 if rst else 2))
 TR_METRICS += [
-    ('Control: output drift over 59 s with no artifact (numerical floor of the recovery rows)', 'mV',
-     lambda r: r['test'] == 'artifact' and abs(r['step_mv']) < 1e-9, 'dev_end_mv', 'absmax', 1),
+    ('Control run (no artifact): output drift in the 59 s after the step time, no reset', 'mV',
+     lambda r: r['test'] == 'artifact' and not r['reset'] and r.get('ctrl_drift_mv') is not None, 'ctrl_drift_mv', 'absmax', 1),
+    ('Artifact run minus control before the step (numerical mismatch)', 'mV',
+     lambda r: r['test'] == 'artifact' and r.get('pre_step_mismatch_mv') is not None, 'pre_step_mismatch_mv', 'max', 2),
     ('Output step at reset release', 'mV', lambda r: r['test'] == 'reset', 'release_step_mv', 'absmax', 2),
     ('Output drift over 2 s after power-up reset', 'mV', lambda r: r['test'] == 'reset', 'drift_2s_mv', 'absmax', 2),
     ('Output − VREF 5 s after reset release (70 °C corners)', 'mV', lambda r: r['test'] == 'dc', 'dev_5s_mv', 'absmax', 1),
@@ -330,10 +332,11 @@ supply and temperature. Corners: tt, ff, ss, fs, sf; supply 1.62, 1.8, 1.98 V (�
 0, 27, 37, 50, 70 °C. Typical = tt, 1.8 V, 27 °C. Test environment: 500 Ω + 5 pF pad path at the
 input and the output, 15 pF ∥ 1 MΩ load. The v1 specification is 0–50 °C; the 0–70 °C column is
 reported for completeness (DECISIONS.md). Transient runs: ngspice gear integration with chgtol = 1e-18 C
-and reltol = 1e-4; at the default tolerances the floating amplifier input collects numerical charge errors
-of tens of mV at the output (LOG.md, 5 Dec). Artifact recovery is the time until the output is back within
-100 mV or 10 mV of its value before the step and stays there; each cell is the worse of the two step
-polarities and names it. A THD within 3 times the run's numerical floor (the fit's content at 15, 25, 35
+and reltol = 1e-4, except the 60 s no-reset artifact runs (trapezoidal, default reltol, chgtol = 1e-18 C);
+at the default charge tolerance the floating amplifier input collects numerical charge errors of tens of mV
+at the output (LOG.md, 5 Dec). Artifact recovery is the time until the output is back within 100 mV or
+10 mV of a control run with no step (same settings) and stays there; each cell is the worse of the two
+step polarities and names it. A THD within 3 times the run's numerical floor (the fit's content at 15, 25, 35
 and 45 Hz) is given as an upper bound.
 """
 

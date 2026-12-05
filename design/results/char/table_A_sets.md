@@ -48,9 +48,9 @@ Not yet available: tran (TODO(measure)).
 
 | Metric | Typical, schematic | Typical, layout | Worst 0–50 °C, schematic | Worst 0–50 °C, layout | Worst 0–70 °C, schematic | Worst 0–70 °C, layout | Monte Carlo, schematic | Monte Carlo, layout |
 |---|---|---|---|---|---|---|---|---|
-| Phase margin, normal operation (closed-loop gain about 78) (°) | 87.3 | – | 87.1 [cl, ss 1.62 V 0 °C] | – | 87.1 [cl, ss 1.62 V 0 °C] | – | – | – |
-| Phase margin during reset (OTA as a unity-gain buffer) (°) | 6.5 | – | -18.1 [cl, ss 1.62 V 0 °C] | – | -18.1 [cl, ss 1.62 V 0 °C] | – | – | – |
-| Conditions where reset oscillates (phase margin ≤ 0°), both model sets counted | stable | – | 13 of 60 | – | 16 of 75 | – | – | – |
+| Phase margin, normal operation (closed-loop gain about 78) (°) | 87.3 | 87.4 | 87.1 [cl, ss 1.62 V 0 °C] | 87.1 [cl, ss 1.62 V 0 °C] | 87.1 [cl, ss 1.62 V 0 °C] | 87.1 [cl, ss 1.62 V 0 °C] | – | – |
+| Phase margin during reset (OTA as a unity-gain buffer) (°) | 6.5 | 4.8 | -18.1 [cl, ss 1.62 V 0 °C] | -18.1 [cl, ss 1.62 V 0 °C] | -18.1 [cl, ss 1.62 V 0 °C] | -18.1 [cl, ss 1.62 V 0 °C] | – | – |
+| Conditions where reset oscillates (phase margin ≤ 0°), both model sets counted | stable | stable | 13 of 60 | 17 of 60 | 16 of 75 | 21 of 75 | – | – |
 
 **Monte Carlo at tt, 1.8 V, 27 °C** (mean ± 3σ, or median and minimum for CMRR)
 
@@ -96,9 +96,9 @@ Not yet available: tran (TODO(measure)).
 
 | Metric | Typical, schematic | Typical, layout | Worst 0–50 °C, schematic | Worst 0–50 °C, layout | Worst 0–70 °C, schematic | Worst 0–70 °C, layout | Monte Carlo, schematic | Monte Carlo, layout |
 |---|---|---|---|---|---|---|---|---|
-| Phase margin, normal operation (closed-loop gain about 78) (°) | 87.6 | – | 87.4 [co, ss 1.62 V 0 °C] | – | 87.4 [co, ss 1.62 V 0 °C] | – | – | – |
-| Phase margin during reset (OTA as a unity-gain buffer) (°) | 5.8 | – | -7.5 [co, ss 1.62 V 0 °C] | – | -7.5 [co, ss 1.62 V 0 °C] | – | – | – |
-| Conditions where reset oscillates (phase margin ≤ 0°), both model sets counted | stable | – | 8 of 60 | – | 8 of 75 | – | – | – |
+| Phase margin, normal operation (closed-loop gain about 78) (°) | 87.6 | 87.7 | 87.4 [co, ss 1.62 V 0 °C] | 87.4 [co, ss 1.62 V 0 °C] | 87.4 [co, ss 1.62 V 0 °C] | 87.4 [co, ss 1.62 V 0 °C] | – | – |
+| Phase margin during reset (OTA as a unity-gain buffer) (°) | 5.8 | 5.0 | -7.5 [co, ss 1.62 V 0 °C] | -7.5 [co, ss 1.62 V 0 °C] | -7.5 [co, ss 1.62 V 0 °C] | -7.5 [co, ss 1.62 V 0 °C] | – | – |
+| Conditions where reset oscillates (phase margin ≤ 0°), both model sets counted | stable | stable | 8 of 60 | 9 of 60 | 8 of 75 | 11 of 75 | – | – |
 
 **Monte Carlo at tt, 1.8 V, 27 °C** (mean ± 3σ, or median and minimum for CMRR)
 

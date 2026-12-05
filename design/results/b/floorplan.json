@@ -1,0 +1,572 @@
+{
+ "row": {
+  "bias": 1,
+  "startup": 2,
+  "support": 3,
+  "npocket": 4,
+  "pwell": 5,
+  "gmc_cap": 6,
+  "gmc": 7,
+  "buf": 8,
+  "rstdrv": 9,
+  "ota": 10
+ },
+ "release_step_per_ff_mv": {
+  "1.62": 10.540067872832129,
+  "1.8": 11.711186525369031,
+  "1.98": 12.882305177905936
+ },
+ "c2_f": 1.536992e-13,
+ "gds": "gds/tt_um_saichaithr_eeg_afe.gds",
+ "tile_um": [
+  161.0,
+  225.76
+ ],
+ "raster_um": 0.25,
+ "gap_um": 1.0,
+ "density_gate_to_footprint": 2.2344584760273976,
+ "rules": {
+  "dnw_to_nwell_um": 4.5,
+  "dnw_to_dnw_um": 6.3,
+  "via2_to_mim_um": 0.1,
+  "mim_to_mim_um": 0.84,
+  "nwell_ring_on_dnw": "0.4 um outside, 1.03 um inside (nwell.5a)"
+ },
+ "v1_cells": {
+  "n042_015": {
+   "w": 2.0,
+   "h": 2.41,
+   "bbox_um2": 4.82,
+   "gate_um2": 0.063
+  },
+  "mim_2225_2x1": {
+   "w": 52.15,
+   "h": 22.650000000000002,
+   "bbox_um2": 1181.1975,
+   "gate_um2": 0
+  },
+  "mim_86": {
+   "w": 10.76,
+   "h": 9.0,
+   "bbox_um2": 96.84,
+   "gate_um2": 0
+  },
+  "rxh_16": {
+   "w": 1.9000000000000001,
+   "h": 21.71,
+   "bbox_um2": 41.249,
+   "gate_um2": 0
+  },
+  "n042_2": {
+   "w": 3.85,
+   "h": 2.41,
+   "bbox_um2": 9.278500000000001,
+   "gate_um2": 0.84
+  },
+  "n7_1_nf2": {
+   "w": 4.14,
+   "h": 8.99,
+   "bbox_um2": 37.218599999999995,
+   "gate_um2": 14.0
+  },
+  "p06_20": {
+   "w": 21.96,
+   "h": 2.79,
+   "bbox_um2": 61.2684,
+   "gate_um2": 12.0
+  },
+  "n7_1_nf6": {
+   "w": 9.3,
+   "h": 8.99,
+   "bbox_um2": 83.60700000000001,
+   "gate_um2": 42.0
+  },
+  "p4_2": {
+   "w": 3.96,
+   "h": 6.19,
+   "bbox_um2": 24.512400000000003,
+   "gate_um2": 8.0
+  },
+  "n7_1_nf8": {
+   "w": 11.88,
+   "h": 8.99,
+   "bbox_um2": 106.80120000000001,
+   "gate_um2": 56.0
+  },
+  "bias": {
+   "w": 39.575,
+   "h": 41.75,
+   "bbox_um2": 1652.2562500000001,
+   "gate_um2": 222.84000000000006
+  },
+  "p042_1": {
+   "w": 2.96,
+   "h": 2.61,
+   "bbox_um2": 7.725599999999999,
+   "gate_um2": 0.42
+  },
+  "pseudo_r": {
+   "w": 16.04,
+   "h": 7.555,
+   "bbox_um2": 121.1822,
+   "gate_um2": 1.8689999999999996
+  },
+  "mim_256_3x3": {
+   "w": 89.94,
+   "h": 82.8,
+   "bbox_um2": 7447.031999999999,
+   "gate_um2": 0
+  },
+  "rxh_3p3": {
+   "w": 1.9000000000000001,
+   "h": 9.01,
+   "bbox_um2": 17.119,
+   "gate_um2": 0
+  },
+  "p4_2_nf10": {
+   "w": 24.57,
+   "h": 6.19,
+   "bbox_um2": 152.0883,
+   "gate_um2": 80.0
+  },
+  "n5_2_nf4": {
+   "w": 10.72,
+   "h": 6.99,
+   "bbox_um2": 74.9328,
+   "gate_um2": 40.0
+  },
+  "p4_2_nf8": {
+   "w": 19.990000000000002,
+   "h": 6.19,
+   "bbox_um2": 123.73810000000002,
+   "gate_um2": 64.0
+  },
+  "n7_20": {
+   "w": 21.85,
+   "h": 8.99,
+   "bbox_um2": 196.43150000000003,
+   "gate_um2": 140.0
+  },
+  "p5_8_nf6": {
+   "w": 51.410000000000004,
+   "h": 7.19,
+   "bbox_um2": 369.63790000000006,
+   "gate_um2": 240.0
+  },
+  "ota": {
+   "w": 61.3,
+   "h": 127.725,
+   "bbox_um2": 7829.5425,
+   "gate_um2": 3503.9999999999995
+  },
+  "eeg_afe_core": {
+   "w": 159.09,
+   "h": 224.71,
+   "bbox_um2": 35749.113900000004,
+   "gate_um2": 3730.704
+  },
+  "tt_um_saichaithr_eeg_afe": {
+   "w": 161.0,
+   "h": 225.76,
+   "bbox_um2": 36347.36,
+   "gate_um2": 3730.704
+  }
+ },
+ "v1_placements": {
+  "SW2": {
+   "cell": "n042_015",
+   "rect": [
+    62.0,
+    51.795,
+    64.0,
+    54.205
+   ]
+  },
+  "CREF": {
+   "cell": "mim_2225_2x1",
+   "rect": [
+    7.925,
+    9.675,
+    60.075,
+    32.325
+   ]
+  },
+  "C2'": {
+   "cell": "mim_86",
+   "rect": [
+    49.62,
+    48.5,
+    60.38,
+    57.5
+   ]
+  },
+  "bias": {
+   "cell": "bias",
+   "rect": [
+    7.85,
+    47.145,
+    47.425,
+    88.895
+   ]
+  },
+  "SW1": {
+   "cell": "n042_015",
+   "rect": [
+    62.0,
+    62.795,
+    64.0,
+    65.205
+   ]
+  },
+  "PR2": {
+   "cell": "pseudo_r",
+   "rect": [
+    49.02,
+    70.75,
+    65.06,
+    78.305
+   ]
+  },
+  "PR1": {
+   "cell": "pseudo_r",
+   "rect": [
+    49.02,
+    79.75,
+    65.06,
+    87.305
+   ]
+  },
+  "C2": {
+   "cell": "mim_86",
+   "rect": [
+    49.62,
+    59.5,
+    60.38,
+    68.5
+   ]
+  },
+  "C1": {
+   "cell": "mim_256_3x3",
+   "rect": [
+    70.9,
+    5.0,
+    160.84,
+    87.8
+   ]
+  },
+  "C1'": {
+   "cell": "mim_256_3x3",
+   "rect": [
+    70.9,
+    90.75,
+    160.84,
+    173.55
+   ]
+  },
+  "Cc": {
+   "cell": "mim_2225_2x1",
+   "rect": [
+    70.9,
+    176.55,
+    123.05,
+    199.2
+   ]
+  },
+  "OTA": {
+   "cell": "ota",
+   "rect": [
+    7.15,
+    92.995,
+    68.45,
+    220.72
+   ]
+  }
+ },
+ "removed": [
+  "bias",
+  "PR1",
+  "PR2",
+  "SW1",
+  "SW2"
+ ],
+ "removed_um2": 1904.2606499999997,
+ "free_silicon_um2": {
+  "under C1'": 7385.4375,
+  "under C1": 7385.4375,
+  "under CREF": 1170.0,
+  "under Cc": 1183.0,
+  "under C2": 99.0,
+  "under C2'": 99.0,
+  "open (no MIM above)": 7223.375,
+  "total": 24545.25
+ },
+ "blocks": [
+  {
+   "key": "bias",
+   "name": "Bias, matched group: beta multiplier and offset currents at 16x area, cascoded, with R_S, R_N and R_P",
+   "group": "bias",
+   "gate_um2": 1752,
+   "est_um2": 4602.5,
+   "note": "devices whose mismatch moves f_L, kept together; the three xhigh_po resistors (R_S 16 um, R_N 120 um, R_P 112 um, 688 um2 folded in 20 um segments, footprint per segment measured on v1 R_S) sit with them because f_L depends on R_N/R_S and R_P/R_S",
+   "assumed": false,
+   "parts": [
+    [
+     "M9, 16x v1 (7x1, m=8)",
+     896
+    ],
+    [
+     "M10, 16x v1 (7x1, m=2)",
+     224
+    ],
+    [
+     "M11 and M12, 16x v1 (4x2 each)",
+     256
+    ],
+    [
+     "I_s sink of the NMOS offset branch, a copy of M10 at 16x",
+     224
+    ],
+    [
+     "I_s source of the PMOS offset branch, a copy of M11 at 16x",
+     128
+    ],
+    [
+     "six cascodes, 4x1 each (assumed)",
+     24
+    ]
+   ],
+   "rect": [
+    71.5,
+    94.0,
+    157.0,
+    172.8
+   ],
+   "rect_um2": 6737.4,
+   "fill": 0.683,
+   "above": "C1\u2032, plate vss"
+  },
+  {
+   "key": "startup",
+   "name": "Bias, start-up and VREF (v1 circuit)",
+   "group": "bias",
+   "gate_um2": 136.84000000000006,
+   "est_um2": 1407.2,
+   "note": "v1 bias cell footprint (1652 um2) less its M9-M12 and R_S, which move to the matched group",
+   "assumed": false,
+   "parts": [],
+   "rect": [
+    8.0,
+    34.0,
+    48.5,
+    91.5
+   ],
+   "rect_um2": 2328.8,
+   "fill": 0.604,
+   "above": "open (no MIM above)"
+  },
+  {
+   "key": "support",
+   "name": "Replica support: current dividers, loop amplifiers, level shift",
+   "group": "bias",
+   "gate_um2": 536,
+   "est_um2": 1197.7,
+   "note": "",
+   "assumed": true,
+   "parts": [
+    [
+     "two 1:500 current dividers for the replicas (2 x 45 units of 2/2, assumed)",
+     360
+    ],
+    [
+     "two replica loop amplifiers (5 devices of 4/4 each, assumed)",
+     160
+    ],
+    [
+     "PMOS replica level shift, a source follower (2 x 4/2, assumed)",
+     16
+    ]
+   ],
+   "rect": [
+    71.5,
+    6.0,
+    160.3,
+    23.0
+   ],
+   "rect_um2": 1509.6,
+   "fill": 0.793,
+   "above": "C1, plate ua0 (electrode)"
+  },
+  {
+   "key": "npocket",
+   "name": "f_L NMOS: replica, elements and reset switches in a deep-n-well p-well at VREF",
+   "group": "element",
+   "gate_um2": 819.966,
+   "est_um2": 2085.2,
+   "note": "deep n-well ring 1.43 um (nwell.5a: 0.4 outside + 1.03 inside)",
+   "assumed": false,
+   "parts": [
+    [
+     "NMOS replica, 100 x 0.42/16",
+     672.0
+    ],
+    [
+     "two NMOS elements (inn, inp), 0.42/16",
+     13.44
+    ],
+    [
+     "two reset switches, 0.42/0.15",
+     0.126
+    ],
+    [
+     "dummies, 20 % of the replica (assumed)",
+     134.4
+    ]
+   ],
+   "rect": [
+    73.0,
+    27.5,
+    114.5,
+    86.3
+   ],
+   "rect_um2": 2440.2,
+   "fill": 0.855,
+   "above": "C1, plate ua0 (electrode)"
+  },
+  {
+   "key": "pwell",
+   "name": "f_L PMOS: low-threshold replica and elements in an n-well at VREF",
+   "group": "element",
+   "gate_um2": 819.84,
+   "est_um2": 2007.1,
+   "note": "n-well tap ring 1.0 um (assumed)",
+   "assumed": false,
+   "parts": [
+    [
+     "PMOS low-threshold replica, 100 x 0.42/16",
+     672.0
+    ],
+    [
+     "two PMOS low-threshold elements, 0.42/16",
+     13.44
+    ],
+    [
+     "dummies, 20 % of the replica (assumed)",
+     134.4
+    ]
+   ],
+   "rect": [
+    119.0,
+    27.5,
+    160.3,
+    86.3
+   ],
+   "rect_um2": 2428.4,
+   "fill": 0.826,
+   "above": "C1, plate ua0 (electrode)"
+  },
+  {
+   "key": "gmc_cap",
+   "name": "40 Hz Gm-C capacitor, two MIM of 30 x 16.6 um (2.03 pF), bottom plate to ground",
+   "group": "output",
+   "gate_um2": null,
+   "est_um2": 1067.7,
+   "note": "met3 surround 0.14 um (capm.3), 1.5 um between the two",
+   "assumed": false,
+   "parts": [],
+   "rect": [
+    125.5,
+    176.5,
+    158.0,
+    213.5
+   ],
+   "rect_um2": 1202.5,
+   "fill": 0.888,
+   "above": "open (no MIM above)"
+  },
+  {
+   "key": "gmc",
+   "name": "40 Hz Gm-C transconductor (5x linearised pair, 0.18 nA tail), under its own capacitor",
+   "group": "output",
+   "gate_um2": 200,
+   "est_um2": 446.9,
+   "note": "10 devices of 2/8 plus a 5:1 tail divider (assumed)",
+   "assumed": true,
+   "parts": [],
+   "rect": [
+    125.5,
+    176.5,
+    158.0,
+    213.5
+   ],
+   "rect_um2": 1202.5,
+   "fill": 0.372,
+   "above": "open (no MIM above)"
+  },
+  {
+   "key": "buf",
+   "name": "Pad buffer (single-stage follower, low-threshold PMOS pair, 1.5 uA)",
+   "group": "output",
+   "gate_um2": null,
+   "est_um2": 600,
+   "note": "2x the hand analysis allowance of 300 um2, in case the 1 MOhm load needs a larger output stage",
+   "assumed": true,
+   "parts": [],
+   "rect": [
+    71.5,
+    201.0,
+    122.5,
+    222.0
+   ],
+   "rect_um2": 1071.0,
+   "fill": 0.56,
+   "above": "open (no MIM above)"
+  },
+  {
+   "key": "rstdrv",
+   "name": "Reset slow-edge driver (current-starved inverter)",
+   "group": "output",
+   "gate_um2": null,
+   "est_um2": 100,
+   "note": "",
+   "assumed": true,
+   "parts": [],
+   "rect": [
+    125.5,
+    215.0,
+    158.0,
+    222.0
+   ],
+   "rect_um2": 227.5,
+   "fill": 0.44,
+   "above": "open (no MIM above)"
+  },
+  {
+   "key": "ota",
+   "name": "OTA: low-threshold input pair, degenerated mirror (two R_d of 112 kOhm), 2 uA second stage",
+   "group": "v1",
+   "gate_um2": null,
+   "est_um2": 7829.5,
+   "note": "stays in v1's footprint: the smaller second stage frees about 353 um2, the two R_d need 106 um2",
+   "assumed": false,
+   "parts": [],
+   "rect": null,
+   "rect_um2": null,
+   "fill": null,
+   "above": "as v1"
+  }
+ ],
+ "extra": {
+  "rd_um2": 105.80160000000001,
+  "second_stage_saving_um2": 353.0444392123288,
+  "gmc_cap_f": 2.0274160000000004e-12
+ },
+ "new_blocks_um2": 13514.3,
+ "net_um2": 11610.03935,
+ "footprint_used_um2": 17945.39,
+ "problems": [],
+ "hand_estimate": {
+  "net_um2": 4681,
+  "removed_um2": 1599,
+  "density": 1.5
+ }
+}

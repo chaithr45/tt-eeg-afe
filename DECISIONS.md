@@ -103,3 +103,14 @@ One line of context, the choice, the reason. Newest at the bottom of each sectio
 - **Paper source:** moved to a new private repository with its disclosure intact; removed from the public repository going forward (no history rewrite); the pre-push check's exception is removed. When the paper is on arXiv, the public README links to it.
 - **main and kappa-fix:** left as they are.
 - **Order of work:** quick floorplan with estimated block areas first, then the B schematic and full simulation against the part A table, then layout. If anything cannot be finished by 15 January, the owner is told by 1 January what will be cut.
+
+## Part B floorplan (5 Dec 2026; `design/results/b/floorplan.md`)
+
+- **No cut is needed.** The approved cut order (Gm-C capacitor over the OTA, then a smaller C1′) is not used; C1′ and the bias area are unchanged.
+- **Devices go under the MIM arrays**, which v1 left empty:
+  - the bias matched group (16× beta multiplier, offset-current source and sink at 16×, R_S, R_N, R_P) under C1′, whose bottom plate is vss;
+  - the f_L NMOS pocket (deep n-well, p-well at VREF) and the PMOS well at VREF, and the replica support, under C1, whose bottom plate is the input electrode ua0 and whose top plate (inn) the plate shields;
+  - the 40 Hz transconductor under its own capacitor (bottom plate to ground), in the free top-right corner.
+- **The bias matched group costs about 4,600 µm²** in layout (devices 3,915 µm² at the measured density, resistors 688 µm²), not the 1,600 µm² of the hand estimate. The owner's decision (16× area, never cut) is kept; it fits.
+- **The resistors R_N, R_P sit with R_S** in the matched group, because f_L depends on R_N/R_S and R_P/R_S.
+- **The reset line keeps away from inn** (route in floorplan.md): coupling, not edge speed, sets the release step.

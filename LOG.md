@@ -184,3 +184,14 @@ Problems met and what was done about them. Newest at the bottom.
 
 - `paper/` is removed from this repository going forward (its history stays; no rewrite), and `.public-check-exempt` with it, so the pre-push check has no exception.
 - The paper's own history was split out with `git subtree split` into a separate repository (`main`), and the unmerged kappa correction of the old `kappa-fix` branch came along as a branch of that repository. It is to be pushed to a new private repository.
+
+## 5 Dec 2026 — B quick floorplan (`design/results/b/floorplan.md`, script `design/sim/b/b_floorplan.py`)
+
+- **B fits in v1's tile with no cut.** v1 put no devices under its four MIM capacitors. With v1's bias, pseudo-resistors and switches removed, 24,545 µm² of the 36,347 µm² tile has no front-end layer within 1 µm (OTA interior, power stripes, routing channel and pin row excluded); 7,385 µm² of it is under C1′, whose bottom plate is vss.
+- **The hand analysis underestimated B's area by 2.5×** (net +11,610 µm², not +4,681):
+  - Layout density measured on v1's OTA is 2.23 µm² of footprint per µm² of gate; the hand analysis assumed 1.5.
+  - The hand count left out M11 and M12 at 16×, the offset-current source and sink at 16×, cascodes, the replica current dividers and loop amplifiers, the PMOS level shift, dummies, and R_S joining R_N and R_P.
+  - Its removed area (1,599 µm²) came from `.mag` bounding boxes, which include each cell's DRC halo; the GDS gives 252 µm² for the pseudo-resistors and switches.
+- **Rules read from the PDK, not quoted from memory:** deep n-well to n-well 4.5 µm, deep n-well to deep n-well 6.3 µm (magic tech file); no via2 within 0.1 µm of the MIM layer (capm.8), so routes under a MIM use li1, met1 and met2. Neither DRC deck has a MIM rule involving a front-end layer.
+- **Reset-line coupling, worked out for the layout phase:** each femtofarad from rst to inn gives 11.7 mV at the output at 1.8 V (1.8 V × 1 fF / C2), whatever the edge speed. This is the likely cause of part A's 0.46 mV (schematic) to 3.63 mV (post-layout) release step.
+- **Still to confirm:** Tiny Tapeout's analog specification forbids only metal 5 and says nothing about deep n-well; the precheck on a deep-n-well tile is a layout-phase check.

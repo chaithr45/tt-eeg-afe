@@ -141,3 +141,17 @@ Problems met and what was done about them. Newest at the bottom.
 - **Reset release step:** 0.46 mV typical (schematic), 3.63 mV post-layout (continuous), 0.64 mV worst (classic, sf 1.62 V 0 °C). Drift over the 2 s after power-up reset: at most 3.3 mV.
 - **THD at 70 °C:** 0.10 % at 1 mVpp (classic, fs 1.98 V), with or without a ±300 mV electrode offset. At 70 °C the inputs have already drifted by the time the tone is measured (100 mV in 4 s), so this is the drifted amplifier.
 - None of the with-reset conditions is one where reset oscillates (ss 1.62 V 0 °C was left out for that reason); at the oscillating corners reset would not clear an artifact.
+
+## 5 Dec 2026 — after the review of part A: v1 claims, offset label, public-repository cleanup
+
+- **v1 temperature claims:** every "0–50 °C" claim now has the three v1 limitations next to it: `README.md` (table row and a limitations list), `design/README.md` (§1 and §5 items 6–8), `docs/info.md` and the paper draft (`paper/eeg_seizure_system.tex`, Discussion; the PDF was rebuilt and is now 7 pages).
+- **Electrode offset:** the source of the ±300 mV is opened and recorded in DECISIONS.md (Kruse and Lee, Analog Devices, 2008); the table A preamble labels it as the ECG convention.
+- **Backup before any history change:** a git bundle of every ref (all branches, the full history) was made outside the repository and is not pushed.
+- **main and kappa-fix were left alone:** GitHub Actions runs (gds and docs) point at every commit on main from the first one that carries a co-author trailer onward, and at the kappa-fix commit, so by the owner's rule they keep their history. Six commits on main and seven on kappa-fix carry trailers. No tags, releases or pull requests exist.
+- **analog-upgrade was rewritten** to drop the trailers from its own commits (the commit contents are unchanged; `git diff` of the trees before and after is empty apart from the new commit) and pushed with `--force-with-lease`.
+- **Machine paths removed from tracked files:**
+  - The netlists are regenerated with `design/xschem/export_netlists.py` (Xschem 3.4.4): only the `sch_path` comments and the testbench's `.lib` line change, to repository-relative and `$PDK_ROOT` paths. The stale `netlist/ota.spice` (an older Cc, used by no script) only had its path comment changed; it does not match the current OTA.
+  - `summary.json` and `summary_combined.json` were regenerated (`run_all.py`): every number agrees with the committed files to 2.7e-10 relative, so the committed numbers are kept and only the library path changed. (The full run also rewrote `corners.json`; that file was restored, since the committed summaries come from a `--quick` run.)
+  - `montecarlo.json` came from a trimmed copy of the continuous library on the development machine. Regenerated with the PDK's own library it agrees to 1.0e-5 relative, not exactly, so the committed numbers are kept and its library path is written home-relative (`~/pdk/mini_combined/...`), which is still where those numbers came from.
+  - Scripts: `spice.py` and `layout/lay.py` default to home-relative paths; `run_all.py` and `tb_mc.py` record library paths as `$PDK_ROOT/...`.
+- **Pre-push check:** `tools/check_public.py` (installed as the pre-push hook here; once per clone with `--install`). One allowed match, listed in `.public-check-exempt`: the paper's statement of the tools used in its preparation, kept for the publisher's policy until the owner decides (DECISIONS.md).

@@ -45,7 +45,7 @@ One line of context, the choice, the reason. Newest at the bottom of each sectio
 - **f_L in the PVT table:** 1/(2π R0 C2) from the measured R0, because at 0 °C the corner falls below the AC sweep's lowest frequency. The Monte Carlo f_L is read from the AC response (interpolated), since there R0 changes with every sample.
 - **Noise breakdown:** ngspice's per-generator output noise (needs the pts_per_summary argument), grouped by block, referred to the input with the analysis' own gain, integrated over the band. The sum of generators matches the total to better than 1e-12. Schematic only (post-layout noise is within 1 %).
 - **Operating point table:** ngspice device operating-point values at tt/1.8 V/27 °C, both model sets, schematic.
-- **Electrode DC offset test:** ±300 mV, present from power-up. This is a proposed value, pending a citation and your approval.
+- **Electrode DC offset test:** ±300 mV, present from power-up (approved and labelled in the review of part A, below).
 - **Transient solver settings (5 Dec):** ngspice's default charge tolerance leaves tens of mV of error on the floating amplifier input (LOG). Two settings, both with gmin = 1e-15 and abstol = 1e-15:
   - THD, electrode offset, reset and the short with-reset artifact runs: chgtol = 1e-18, reltol = 1e-4, gear integration (±0.6 mV after a 1 s power-up against a 5 µs reference).
   - The 60 s no-reset artifact runs: chgtol = 1e-18 with the default trapezoidal method and reltol (+2.2 / −1.3 mV). With gear and reltol = 1e-4 a quiet 60 s run did not finish in 25 minutes.
@@ -61,6 +61,7 @@ One line of context, the choice, the reason. Newest at the bottom of each sectio
   2. the input bias drifts about 0.38 V below VREF (minutes at 27 °C, seconds at 70 °C); after the drift the amplifier fails at ss from 37–50 °C (classic models);
   3. without reset, an artifact of ±20 or ±50 mV is not recovered within 59 s.
 - **Electrode offset test:** ±300 mV, labelled "ECG convention (Kruse and Lee, 2008), stricter than EEG needs". The EEG value in IEC 80601-2-26 (clause 201.12.1.103) replaces it if the owner obtains the standard.
+  - Source (opened): J. Kruse and S. Lee, "Biopotential Electrode Sensors in ECG/EEG/EMG Systems", Analog Devices technical article, April 2008, https://www.analog.com/en/resources/technical-articles/biopotential-electrode-sensors-ecg-eeg-emg.html: the ECG signal rides "on a dc offset of up to 300 mV"; it gives about 220 mV as the Ag/AgCl half-cell potential and cites no standard.
 - **Budgets for B:**
   - power at most 28 µW per channel (v1), aim 20 µW;
   - area: v1's tile, 161 × 226 µm; where the bias element, the 40 Hz pole or a larger C2 do not fit, report the area each needs and the owner decides;
@@ -71,7 +72,9 @@ One line of context, the choice, the reason. Newest at the bottom of each sectio
   - CMRR: at most one 4× step in C2 area, and only if it fits; the rest is reported as a limitation.
 - **Chopper stretch goal:** cut first; confirmed by 1 January.
 - **Part D additions:** the CV bullets and the one-pager get noise about 2.9 µVrms, PSRR about 83 dB and the v1 limitations.
-- **Public repository:** no trace of the assistant (no co-author trailers, no session links, no home-directory paths); a check runs before every push. Notes about the assistant live only in a private repository.
+- **Public repository:** no trace of the assistant (no co-author trailers, no session links, no home-directory paths); `tools/check_public.py` runs before every push (install once per clone with `python3 tools/check_public.py --install`). Notes about the assistant live only in a private repository.
+  - Exception, pending the owner's decision: the paper source keeps its statement of the tools used in its preparation, because the publisher's policy asks for that statement in the article itself. It is listed in `.public-check-exempt`; the alternatives are to move the paper source to a private repository or to keep it here.
+  - main and kappa-fix keep their history: GitHub Actions runs point at every commit there that would need rewriting, so they were left alone (owner's rule). Their old commit messages still carry trailers.
 
 ## Reporting
 

@@ -16,7 +16,7 @@ from magparse import Mag, region, bbox_of, M1COV, LICOV
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 MAGDIR = os.path.join(HERE, '..', 'mag')
-PDK_ROOT = os.environ.get('PDK_ROOT', '/home/claude/pdks')
+PDK_ROOT = os.environ.get('PDK_ROOT', os.path.expanduser('~/pdks'))
 MAGICRC = os.path.join(PDK_ROOT, 'sky130A', 'libs.tech', 'magic', 'sky130A.magicrc')
 MAGIC = os.environ.get('MAGIC', 'magic')
 U = 200                       # internal units per um

@@ -1,5 +1,5 @@
 {
- "model_library": "/home/claude/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice",
+ "model_library": "$PDK_ROOT/sky130A/libs.tech/ngspice/sky130.lib.spice",
  "design_source": "xschem",
  "typical": {
   "gain_db": 37.7909106,

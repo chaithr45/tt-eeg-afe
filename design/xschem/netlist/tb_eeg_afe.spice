@@ -1,4 +1,4 @@
-** sch_path: /home/claude/tt-eeg-afe/design/xschem/tb_eeg_afe.sch
+** sch_path: design/xschem/tb_eeg_afe.sch
 **.subckt tb_eeg_afe
 XTOP ua0 ua1 rst vdd 0 eeg_afe_top
 VDD vdd 0 PWL(0 0 100u 1.8)
@@ -10,7 +10,7 @@ RSW2 ua1 pad 500 m=1
 CL pad 0 15p m=1
 RL pad 0 1meg m=1
 **** begin user architecture code
-.lib /home/claude/pdks/sky130A/libs.tech/combined/sky130.lib.spice tt
+.lib $PDK_ROOT/sky130A/libs.tech/combined/sky130.lib.spice tt
 
 * MIM capacitors: ideal C fitted to the PDK model (<0.1 % error), cap_mim_m3_1_ideal
 * The PDK model's milliohm series resistors make transient runs ~200x slower. LVS netlists use the PDK model.
@@ -42,8 +42,8 @@ C1 c0 c1 {2.0e-15*w*l + 0.336e-15*(w+l)}
 **.ends
 
 * expanding   symbol:  eeg_afe_top.sym # of pins=5
-** sym_path: /home/claude/tt-eeg-afe/design/xschem/eeg_afe_top.sym
-** sch_path: /home/claude/tt-eeg-afe/design/xschem/eeg_afe_top.sch
+** sym_path: design/xschem/eeg_afe_top.sym
+** sch_path: design/xschem/eeg_afe_top.sch
 .subckt eeg_afe_top ua0 ua1 rst vdd vss
 *.iopin ua0
 *.iopin ua1
@@ -56,8 +56,8 @@ XAFE ua0 ua1 vdd vss vbp vref rst afe
 
 
 * expanding   symbol:  bias.sym # of pins=4
-** sym_path: /home/claude/tt-eeg-afe/design/xschem/bias.sym
-** sch_path: /home/claude/tt-eeg-afe/design/xschem/bias.sch
+** sym_path: design/xschem/bias.sym
+** sch_path: design/xschem/bias.sch
 .subckt bias vdd vss vbp vref
 *.iopin vdd
 *.iopin vss
@@ -83,8 +83,8 @@ XCREF vref vss sky130_fd_pr__cap_mim_m3_1_ideal W=22.25 L=22.25 MF=2 m=2
 
 
 * expanding   symbol:  afe.sym # of pins=7
-** sym_path: /home/claude/tt-eeg-afe/design/xschem/afe.sym
-** sch_path: /home/claude/tt-eeg-afe/design/xschem/afe.sch
+** sym_path: design/xschem/afe.sym
+** sch_path: design/xschem/afe.sch
 .subckt afe vin vout vdd vss vbp vref rst
 *.ipin vin
 *.opin vout
@@ -106,8 +106,8 @@ XSW2 inp rst vref vss sky130_fd_pr__nfet_01v8 L=0.15 W=0.42 nf=1 ad=0.1218 as=0.
 
 
 * expanding   symbol:  pseudo_r.sym # of pins=4
-** sym_path: /home/claude/tt-eeg-afe/design/xschem/pseudo_r.sym
-** sch_path: /home/claude/tt-eeg-afe/design/xschem/pseudo_r.sch
+** sym_path: design/xschem/pseudo_r.sym
+** sch_path: design/xschem/pseudo_r.sch
 .subckt pseudo_r a b rst vss
 *.iopin a
 *.iopin b
@@ -124,8 +124,8 @@ XS3 m2 rst a vss sky130_fd_pr__nfet_01v8 L=0.15 W=0.42 nf=1 ad=0.1218 as=0.1218 
 
 
 * expanding   symbol:  ota.sym # of pins=6
-** sym_path: /home/claude/tt-eeg-afe/design/xschem/ota.sym
-** sch_path: /home/claude/tt-eeg-afe/design/xschem/ota.sch
+** sym_path: design/xschem/ota.sym
+** sch_path: design/xschem/ota.sch
 .subckt ota inn inp out vdd vss vbp
 *.ipin inn
 *.ipin inp

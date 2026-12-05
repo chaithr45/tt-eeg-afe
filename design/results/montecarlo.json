@@ -1,5 +1,5 @@
 {
- "model_library": "/home/claude/pdk/mini_combined/sky130.lib.spice",
+ "model_library": "~/pdk/mini_combined/sky130.lib.spice",
  "tt_27C_1.8V": {
   "n": 200,
   "failed": 0,

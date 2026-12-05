@@ -13,11 +13,11 @@ if {[file exists $pdk_root/sky130A/libs.tech/xschem/xschemrc]} {
     if {[file exists $d/sky130.lib.spice]} { set SKYWATER_MODELS $d; break }
   }
 } else {
-  # stand-alone: xschem devices + a local clone of xschem_sky130 (dev machine)
+  # stand-alone: xschem devices + a local clone of xschem_sky130 in ~/pdk (dev machine)
   set XSCHEM_LIBRARY_PATH {}
   append XSCHEM_LIBRARY_PATH :${XSCHEM_SHAREDIR}/xschem_library/devices
-  append XSCHEM_LIBRARY_PATH :/home/claude/pdk/xschem_sky130
-  set SKYWATER_MODELS /home/claude/pdk/mini_models
+  append XSCHEM_LIBRARY_PATH :[file normalize ~/pdk/xschem_sky130]
+  set SKYWATER_MODELS [file normalize ~/pdk/mini_models]
 }
 # this project's schematics and symbols
 append XSCHEM_LIBRARY_PATH :[file dirname [file normalize [info script]]]

@@ -82,7 +82,7 @@ if __name__ == '__main__':
     t0 = time.time()
     print('model library:', LIB)
     _design()
-    out = {'model_library': LIB}
+    out = {'model_library': spice.portable_path(LIB)}
     keys = ('gain', 'out_offset_mv', 'vref', 'iunit_ua', 'idd_ua', 'm5_margin')
     for corner, temp, vdd, nn in (('tt', 27, 1.8, n), ('ss', 0, 1.71, max(n // 2, 10))):
         rows, failed = run_mc(nn, corner, temp, vdd)

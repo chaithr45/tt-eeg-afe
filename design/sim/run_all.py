@@ -8,7 +8,7 @@ import spice, tb_ac, tb_tran, tb_bias, corners
 
 t0 = time.time()
 print('model library:', spice.LIB)
-S = {'model_library': spice.LIB, 'design_source': spice.DESIGN}
+S = {'model_library': spice.portable_path(spice.LIB), 'design_source': spice.DESIGN}
 
 # 1. Small-signal: gain, bandwidth, noise, current (typical, on-chip bias)
 r = tb_ac.frontend_ac(bias=tb_ac.REAL_BIAS, quiet=True)

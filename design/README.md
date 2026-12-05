@@ -14,13 +14,13 @@ The chip is a low-noise capacitive-feedback biopotential amplifier for neonatal 
 
 Results are typical corner, 27 °C, 1.8 V unless stated. "Corners" means 5 process corners (tt/ss/ff/sf/fs) × 0, 27 and 37 °C × 1.71, 1.8 and 1.89 V. Two numbers are given where the model sets differ: **classic** = `libs.tech/ngspice` (original binned models, used for the design), **continuous** = `libs.tech/combined` (newer models, Xschem's default). See §4.
 
-**Operating temperature: 0–50 °C** (lab bench and body temperature). Above that the pseudo-resistors and junction leakage take over (§5).
+**Operating temperature: 0–50 °C** (lab bench and body temperature) for the small-signal specifications only. Above that the pseudo-resistors and junction leakage take over, and three v1 limitations apply within the range too: reset can oscillate, the input bias drifts, and an artifact is not recovered without reset (§5, items 6–8).
 
 | Parameter | Target | Classic models | Continuous models | Status |
 |---|---|---|---|---|
 | Supply | 1.8 V (VDPWR) | 1.71–1.89 V checked | same | ✓ |
 | Midband gain | 38 ± 1 dB | 37.79 dB (77.5 V/V); corners 37.79 dB | 37.79 dB; corners 37.79 dB | ✓ |
-| High-pass corner f_L | ≤ 0.5 Hz | MOS pseudo-resistor alone: 0.006–0.01 Hz at 0 °C, 0.04–0.14 Hz at 37 °C, 0.19–0.46 Hz at 50 °C | not separately checked | ✓ to 50 °C (§5) |
+| High-pass corner f_L | ≤ 0.5 Hz | MOS pseudo-resistor alone: 0.006–0.01 Hz at 0 °C, 0.04–0.14 Hz at 37 °C, 0.19–0.46 Hz at 50 °C | not separately checked | ✓ to 50 °C at the designed bias (§5; after the input bias drift see §5 item 7) |
 | Low-pass corner f_H | ≥ 100 Hz | 22–25 kHz | 18–20 kHz | ✓ |
 | Input-referred noise, 0.5–100 Hz | ≤ 4 µVrms (goal 3) | **2.93 µVrms**; ≤ 3.00 over corners | **3.05 µVrms**; ≤ 3.08 over corners; ≤ 3.11 up to 55 °C | ✓ |
 | Linear range | ≥ 1 mV input | THD 0.007 % at 1 mV, 0.19 % at 5 mV | 0.002 %, 0.24 % | ✓ |
@@ -90,7 +90,10 @@ The four schematic sheets are in `docs/EEG_front_end_schematic_v1.pdf`. The edit
    - A v2 option: replace them with T-switches (two series NMOS with the middle node held at VREF when off) or DNW-isolated switches; this would push the temperature limit up.
 4. **Tail-current-source headroom.** M5 has 0.04 V saturation margin at ss/0 °C/1.71 V (classic models): the PMOS input pair's Vsg is about 1.1 V cold in ss. Gain and noise still meet spec there. Mismatch moves it very little (σ = 8 mV in Monte Carlo; worst of 100 samples 0.07 V on the continuous models). If more margin is wanted: lower VREF by 30–50 mV (costs the 5 mV linear-range margin, not the 1 mV spec) or use `pfet_01v8_lvt` for M1/M2.
 5. **Not modelled:** Tiny Tapeout's analog mux (`tt_asw_3v3`) is approximated by 500 Ω + 5 pF on each pin. Layout parasitics are included since the post-layout runs (§9); the MIM capacitors are still simulated as fitted ideal capacitors (§4).
-6. **Output DC level** is VREF (≈ 0.45 V), not mid-rail. That is fine for small EEG signals: the linear range is ±5 mV at the input.
+6. **Reset can oscillate (v1 limitation, found in the characterisation on branch analog-upgrade).** While reset is high the OTA is a unity-gain buffer with about 5° of phase margin at typical. At cold, low-supply corners the margin is at or below 0° and the amplifier oscillates: 21 of 120 schematic and 26 of 120 post-layout conditions from 0 to 50 °C, both model sets counted (`results/char/stab.md`, confirmed in transient in `results/char/osc.md`).
+7. **The input bias drifts (v1 limitation).** With no input, the n+ junctions of the NMOS reset switches pull both amplifier inputs about 0.38 V below VREF, because the pseudo-resistors can only resupply that current with a few hundred mV across them: 100 mV of drift in about 4 minutes at 27 °C, in seconds at 70 °C. After the drift the amplifier still works from 0 to 27 °C; at the ss corner it fails from 37 °C (1.98 V) and at 50 °C (classic models) (`results/char/dchold.md`). Every other number in this README describes the first minutes after reset.
+8. **No artifact recovery without reset (v1 limitation).** A ±20 or ±50 mV electrode artifact is not recovered within 59 s; a 10 ms reset clears it within 15 ms (`results/char/table_A.md`).
+9. **Output DC level** is VREF (≈ 0.45 V), not mid-rail. That is fine for small EEG signals: the linear range is ±5 mV at the input.
 
 ## 6. Files
 

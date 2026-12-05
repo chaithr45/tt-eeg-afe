@@ -8,11 +8,11 @@ A capacitive-feedback biopotential amplifier for neonatal EEG, built in SkyWater
 - An on-chip subthreshold beta-multiplier with a start-up circuit provides 0.4–0.5 µA unit currents, and a diode-connected NMOS provides VREF ≈ 0.45 V, which is the output DC level.
 - `ui_in[0]` (rst) closes small NMOS switches across the pseudo-resistors. This forces the output to VREF, which is needed because pseudo-resistors alone take seconds to settle after power-up or a large artifact.
 
-Simulated pre-layout on both SKY130 model sets (typical corner, 27 °C): 12–16 µA from 1.8 V (22–28 µW), PSRR 91–97 dB at 50 Hz, THD 0.19–0.24 % for a 5 mV input amplitude at 10 Hz. Over 200 Monte Carlo mismatch samples the gain varies by σ = 0.06 % and the output DC offset by σ = 0.26 mV. Specified temperature range: 0–50 °C.
+Simulated pre-layout on both SKY130 model sets (typical corner, 27 °C): 12–16 µA from 1.8 V (22–28 µW), PSRR 91–97 dB at 50 Hz, THD 0.19–0.24 % for a 5 mV input amplitude at 10 Hz. Over 200 Monte Carlo mismatch samples the gain varies by σ = 0.06 % and the output DC offset by σ = 0.26 mV. Specified temperature range: 0–50 °C for the small-signal specifications. Three v1 limitations apply (simulation, found in a later characterisation): during reset the amplifier can oscillate at cold, low-supply corners; with no input the amplifier inputs drift about 0.38 V below VREF within minutes at 27 °C, after which the amplifier fails at the ss corner from 37–50 °C; and without reset an electrode artifact of ±20 or ±50 mV is not recovered within 59 s (a 10 ms reset clears it within 15 ms).
 
 ![Simulated closed-loop gain](gain.png)
 
-The layout (below) is DRC and LVS clean. Simulated with its extracted parasitic capacitances, the gain is within 0.05 dB of the schematic and the noise within 0.03 µVrms, at all five process corners and at 0 and 50 °C. The PSRR at 50 Hz is 81–91 dB.
+The layout (below) is DRC and LVS clean. Simulated with its extracted parasitic capacitances, the gain is within 0.05 dB of the schematic and the noise within 0.03 µVrms, at all five process corners and at 0 and 50 °C, at the designed bias (see the v1 limitations above). The PSRR at 50 Hz is 81–91 dB.
 
 ![Layout of the 1x2 tile: OTA and bias on the left, the C1 and C1' capacitor arrays on the right](layout.png)
 

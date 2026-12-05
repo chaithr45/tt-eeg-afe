@@ -15,9 +15,16 @@ A capacitive-feedback biopotential amplifier for neonatal EEG, designed for the 
 | PSRR at 50 Hz | 90–103 dB | 81–91 dB |
 | Mismatch (200 Monte Carlo samples) | gain σ = 0.06 %, output offset σ = 0.26 mV | |
 | Reset | `ui_in[0]` high for 10 ms: settles after power-up or an electrode artifact | output step at release ≈ 1 mV |
-| Temperature range | 0–50 °C | |
+| Temperature range | 0–50 °C for the small-signal specifications; see the v1 limitations below | |
 
 Ranges cover both SKY130 model sets (original binned and newer continuous) and the five process corners at 27 °C, plus 0 °C and 50 °C. Details: [design/README.md](design/README.md) §1 and §9.
+
+**v1 limitations** (simulation, worse of the two SKY130 model sets; characterisation in `design/results/char/`, method in `LOG.md`):
+1. **Reset can oscillate.** While reset is high the OTA is a unity-gain buffer with about 5° of phase margin at typical. At cold, low-supply corners the margin is at or below 0° and the amplifier oscillates (21 of 120 schematic and 26 of 120 post-layout conditions from 0 to 50 °C).
+2. **The input bias drifts.** With no input, junction leakage of the reset switches pulls both amplifier inputs about 0.38 V below VREF: 100 mV in about 4 minutes at 27 °C, in seconds at 70 °C. After this drift the amplifier still works from 0 to 27 °C, but at the ss corner it fails from 37 °C (1.98 V) and at 50 °C (classic models).
+3. **No artifact recovery without reset.** A ±20 or ±50 mV electrode artifact is not recovered within 59 s. A 10 ms reset clears it within 15 ms.
+
+A revised amplifier that addresses all three is in progress.
 
 ![Simulated closed-loop gain](docs/gain.png)
 

@@ -3,7 +3,7 @@
 Model library selection (first match wins):
   1. environment variable SKY130_LIB (path to an ngspice .lib file)
   2. $PDK_ROOT/sky130A/libs.tech/ngspice/sky130.lib.spice  (IIC-OSIC-TOOLS / open_pdks install)
-  3. the trimmed library used during development (/home/claude/pdk/mini/sky130_mini.lib.spice)
+  3. the trimmed library used during development (~/pdk/mini/sky130_mini.lib.spice)
 Process corners: tt, ss, ff, sf, fs.
 
 All generated netlists and data files go to sim/work/ so the source folder stays clean.
@@ -15,8 +15,16 @@ SIM_DIR = os.path.dirname(os.path.abspath(__file__))
 WORK = os.environ.get('EEG_WORK', os.path.join(SIM_DIR, 'work'))   # separate work dirs allow parallel runs
 os.makedirs(WORK, exist_ok=True)
 
-DEV_LIBS = {'ngspice': '/home/claude/pdk/mini/sky130_mini.lib.spice',            # dev-machine copies
-            'combined': '/home/claude/pdk/mini_combined/sky130.lib.spice'}
+DEV_LIBS = {'ngspice': os.path.expanduser('~/pdk/mini/sky130_mini.lib.spice'),            # dev-machine copies
+            'combined': os.path.expanduser('~/pdk/mini_combined/sky130.lib.spice')}
+
+def portable_path(p):
+    """A library path as it is recorded in result files: $PDK_ROOT/... or ~/..., never a machine's home folder."""
+    pdk_root = os.environ.get('PDK_ROOT')
+    if pdk_root and p.startswith(os.path.normpath(pdk_root) + os.sep):
+        return '$PDK_ROOT' + p[len(os.path.normpath(pdk_root)):]
+    home = os.path.expanduser('~')
+    return '~' + p[len(home):] if p.startswith(home + os.sep) else p
 
 def lib_path(choice):
     """'ngspice' (original binned models) or 'combined' (newer continuous models) -> sky130.lib.spice path.

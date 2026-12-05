@@ -80,3 +80,17 @@ One line of context, the choice, the reason. Newest at the bottom of each sectio
 
 - **Worse of the two model sets:** every headline number is the worse of classic and continuous, and the set is named.
 - **Two worst-corner columns:** 0–50 °C, the v1 specification, and 0–70 °C.
+
+## Part B, hand analysis (5 Dec 2026; proposals awaiting the owner's review)
+
+- **Method:** hand calculations in `design/sim/b/b_hand.py`, from simulated device data (`b_devices.py`) and element prototypes (`b_fl_element.py`).
+  - Element f_L = I_F/(UT·2π·C2), from a DC run with the element saturated (its source current is I_F).
+  - Monte Carlo: mismatch only ('tt_mm'), 200 samples per model set.
+  - A run with fixed bias currents splits the spread between the bias generator and the element.
+- **Proposed architecture (not decided):**
+  - Every diffusion on the input nodes in a well tied to VREF: NMOS in a deep-n-well p-well, PMOS in an n-well.
+  - Complementary feedback element (NMOS + low-threshold PMOS), each a scaled copy of a replica at 1 nA, gate offset by I_unit·R. The PMOS replica's drain is held below its gate.
+  - The OTA drives only internal nodes; a unity-gain buffer drives the pad.
+  - A 40 Hz Gm-C pole biased from the PTAT unit current.
+  - Reset through minimum NMOS switches in the VREF p-well, with a shielded rst line.
+- **Why complementary rather than one NMOS:** a one-sided element rectifies signals. The output baseline moves by UT·ln I0(A/UT), 60 mV for a 100 mV output amplitude. It also recovers one artifact polarity in milliseconds and the other in about 90 s.

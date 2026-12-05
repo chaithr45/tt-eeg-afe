@@ -155,3 +155,27 @@ Problems met and what was done about them. Newest at the bottom.
   - `montecarlo.json` came from a trimmed copy of the continuous library on the development machine. Regenerated with the PDK's own library it agrees to 1.0e-5 relative, not exactly, so the committed numbers are kept and its library path is written home-relative (`~/pdk/mini_combined/...`), which is still where those numbers came from.
   - Scripts: `spice.py` and `layout/lay.py` default to home-relative paths; `run_all.py` and `tb_mc.py` record library paths as `$PDK_ROOT/...`.
 - **Pre-push check:** `tools/check_public.py` (installed as the pre-push hook here; once per clone with `--install`). One allowed match, listed in `.public-check-exempt`: the paper's statement of the tools used in its preparation, kept for the publisher's policy until the owner decides (DECISIONS.md).
+
+## 5 Dec 2026 — B hand analysis (`design/B_hand_analysis.md`; scripts in `design/sim/b/`)
+
+- **Device data** (`results/b/devices.md`):
+  - One minimum n+ diffusion leaks 0.65 fA at 27 °C and 71 fA at 70 °C (reverse 0.45 V).
+  - The PDK's n-well/substrate diode exists only in the classic library; the continuous library has no model for it.
+  - The models carry no gate current at any temperature.
+  - A minimum NMOS switch in a p-well at VREF has 3.6–4.5 kΩ on-resistance at 1.62 V.
+  - Several small-device bins give identical numbers in the two libraries (for example, NMOS 0.42/4 subthreshold current), so for those devices the two model sets do not bracket anything.
+- **A measurement trap, fixed before any result was used:**
+  - A junction measured with as = 0, ps = 0 gave 10 fA, flat over temperature. A zero source perimeter makes BSIM4's sidewall perimeter negative.
+  - Junctions are now measured on a symmetric device and halved.
+- **Prototype 1 of the f_L element** (simple mirrors, replica in moderate inversion):
+  - f_L moved only 1.2–1.8× over 0–70 °C at one corner. The PTAT offset tracks.
+  - But a ±10 % supply moved it 2.2×: the offset current moved 5 %, and the exponent (about 16) amplifies it.
+  - A wiring error (drain 0.2 V below VREF, not above) first gave 1000× the current. It was found by checking the element alone with ideal sources.
+- **Prototype 2** (ideal mirrors, replica in weak inversion, exponent about 8): 0.072–0.312 Hz (classic) and 0.082–0.173 Hz (continuous) over all PVT.
+  - The Monte Carlo spread (σ(ln f_L) 0.40 / 0.29) is almost all the bias generator.
+  - With fixed bias currents it falls to 0.086 / 0.079. The beta multiplier's ΔVGS mismatch moves the offset current, and the exponent amplifies it.
+- **Prototype 3** (complementary): at ff and fs and 70 °C the low-threshold PMOS replica would need its gate above its source. Its drain, tied to the gate, then forward-biases into the n-well and the bias stops tracking (up to 0.57 Hz).
+  - **Prototype 3b** holds the replica's drain 0.4 V below its gate and fixes it: 0.086–0.230 Hz (classic) and 0.079–0.147 Hz (continuous) over all PVT. This is the smallest spread of all prototypes.
+- **Not yet results:**
+  - The best-window estimate (0.058–0.259 Hz, classic) assumes 16× bias-device area and a cascoded bias. The schematic has to prove both.
+  - Every prototype uses ideal current mirrors and an ideal level shift.

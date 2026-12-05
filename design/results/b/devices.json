@@ -1,0 +1,180 @@
+{
+ "pdk": "open_pdks sky130 0fe599b2",
+ "corner": "tt",
+ "rows": [
+  {
+   "models": "ngspice",
+   "temp": 0,
+   "n_diff_leak_a": 1.643385e-17,
+   "n_diff_gj_s": 5.401492499999999e-16,
+   "nwell_psub_100um2_a": 2.66976e-18,
+   "pdiff_nwell_100um2_a": 5.551115e-17,
+   "input_gate_current_a": 0.0,
+   "reset_ron_ohm": 3553.9014908261365
+  },
+  {
+   "models": "ngspice",
+   "temp": 27,
+   "n_diff_leak_a": 6.4629e-16,
+   "n_diff_gj_s": 1.93314075e-14,
+   "nwell_psub_100um2_a": 2.64953e-16,
+   "pdiff_nwell_100um2_a": 1.540434e-15,
+   "input_gate_current_a": 0.0,
+   "reset_ron_ohm": 3768.9370240774774
+  },
+  {
+   "models": "ngspice",
+   "temp": 37,
+   "n_diff_leak_a": 2.15483e-15,
+   "n_diff_gj_s": 6.237507499999999e-14,
+   "nwell_psub_100um2_a": 1.19874e-15,
+   "pdiff_nwell_100um2_a": 4.565792e-15,
+   "input_gate_current_a": 0.0,
+   "reset_ron_ohm": 3845.4542692810114
+  },
+  {
+   "models": "ngspice",
+   "temp": 50,
+   "n_diff_leak_a": 9.26805e-15,
+   "n_diff_gj_s": 2.5748442499999996e-13,
+   "nwell_psub_100um2_a": 7.47141e-15,
+   "pdiff_nwell_100um2_a": 1.697253e-14,
+   "input_gate_current_a": 0.0,
+   "reset_ron_ohm": 3942.5802610776645
+  },
+  {
+   "models": "ngspice",
+   "temp": 70,
+   "n_diff_leak_a": 7.1148e-14,
+   "n_diff_gj_s": 1.8614045e-12,
+   "nwell_psub_100um2_a": 9.6514e-14,
+   "pdiff_nwell_100um2_a": 1.070671e-13,
+   "input_gate_current_a": 0.0,
+   "reset_ron_ohm": 4087.139447884681
+  },
+  {
+   "models": "combined",
+   "temp": 0,
+   "n_diff_leak_a": 1.647985e-17,
+   "n_diff_gj_s": 5.3956025e-16,
+   "nwell_psub_100um2_a": null,
+   "pdiff_nwell_100um2_a": null,
+   "input_gate_current_a": 0.0,
+   "reset_ron_ohm": 3990.8338528068734
+  },
+  {
+   "models": "combined",
+   "temp": 27,
+   "n_diff_leak_a": 6.4575e-16,
+   "n_diff_gj_s": 1.933141e-14,
+   "nwell_psub_100um2_a": null,
+   "pdiff_nwell_100um2_a": null,
+   "input_gate_current_a": 0.0,
+   "reset_ron_ohm": 4205.883020934362
+  },
+  {
+   "models": "combined",
+   "temp": 37,
+   "n_diff_leak_a": 2.15496e-15,
+   "n_diff_gj_s": 6.237497500000001e-14,
+   "nwell_psub_100um2_a": null,
+   "pdiff_nwell_100um2_a": null,
+   "input_gate_current_a": 0.0,
+   "reset_ron_ohm": 4282.405821331177
+  },
+  {
+   "models": "combined",
+   "temp": 50,
+   "n_diff_leak_a": 9.2682e-15,
+   "n_diff_gj_s": 2.5748415e-13,
+   "nwell_psub_100um2_a": null,
+   "pdiff_nwell_100um2_a": null,
+   "input_gate_current_a": 0.0,
+   "reset_ron_ohm": 4379.5377485497165
+  },
+  {
+   "models": "combined",
+   "temp": 70,
+   "n_diff_leak_a": 7.11485e-14,
+   "n_diff_gj_s": 1.8614042499999998e-12,
+   "nwell_psub_100um2_a": null,
+   "pdiff_nwell_100um2_a": null,
+   "input_gate_current_a": 0.0,
+   "reset_ron_ohm": 4524.104883228329
+  }
+ ],
+ "pmos_replica": [
+  {
+   "device": "sky130_fd_pr__pfet_01v8",
+   "models": "ngspice",
+   "temp": 0,
+   "vsg_1na_v": 0.6362022194829071
+  },
+  {
+   "device": "sky130_fd_pr__pfet_01v8",
+   "models": "ngspice",
+   "temp": 27,
+   "vsg_1na_v": 0.5846566262628595
+  },
+  {
+   "device": "sky130_fd_pr__pfet_01v8",
+   "models": "ngspice",
+   "temp": 70,
+   "vsg_1na_v": 0.5080997228859665
+  },
+  {
+   "device": "sky130_fd_pr__pfet_01v8",
+   "models": "combined",
+   "temp": 0,
+   "vsg_1na_v": 0.6362022194829071
+  },
+  {
+   "device": "sky130_fd_pr__pfet_01v8",
+   "models": "combined",
+   "temp": 27,
+   "vsg_1na_v": 0.5846566251565603
+  },
+  {
+   "device": "sky130_fd_pr__pfet_01v8",
+   "models": "combined",
+   "temp": 70,
+   "vsg_1na_v": 0.5080997257939429
+  },
+  {
+   "device": "sky130_fd_pr__pfet_01v8_lvt",
+   "models": "ngspice",
+   "temp": 0,
+   "vsg_1na_v": 0.24503370821120765
+  },
+  {
+   "device": "sky130_fd_pr__pfet_01v8_lvt",
+   "models": "ngspice",
+   "temp": 27,
+   "vsg_1na_v": 0.1804909483998422
+  },
+  {
+   "device": "sky130_fd_pr__pfet_01v8_lvt",
+   "models": "ngspice",
+   "temp": 70,
+   "vsg_1na_v": 0.07846103622945637
+  },
+  {
+   "device": "sky130_fd_pr__pfet_01v8_lvt",
+   "models": "combined",
+   "temp": 0,
+   "vsg_1na_v": 0.24503370390743826
+  },
+  {
+   "device": "sky130_fd_pr__pfet_01v8_lvt",
+   "models": "combined",
+   "temp": 27,
+   "vsg_1na_v": 0.180490961808875
+  },
+  {
+   "device": "sky130_fd_pr__pfet_01v8_lvt",
+   "models": "combined",
+   "temp": 70,
+   "vsg_1na_v": 0.07846102445350714
+  }
+ ]
+}

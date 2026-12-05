@@ -3,7 +3,8 @@
   python3 char/char_report.py
 
 Reads (whichever exist) ../results/char/ac_grid.json (char_ac.py), mc.json (char_mc.py),
-tran.json (char_tran.py), ac_curves_tt.json and pr_r0.json, and writes to ../results/char/:
+tran.json (char_tran.py), stab_*.json (char_stab.py), dchold_op.json and dchold_tran.json (char_dchold.py),
+ac_curves_tt.json and pr_r0.json, and writes to ../results/char/:
   table_A.md        the headline table: typical, worst corner over 0-50 C and over 0-70 C,
                     Monte Carlo mean +- 3 sigma, schematic against extracted layout
   table_A_sets.md   the same numbers for each model set separately (the headline is the worse of the two)
@@ -296,6 +297,42 @@ def build(sets=('ngspice', 'combined')):
                 bad = sum(1 for r in R if r['pm_reset'] <= 0)
                 cells.append(f'{bad} of {len(R)}' if lim is not None else ('unstable' if bad else 'stable'))
         row('Conditions where reset oscillates (phase margin ≤ 0°), both model sets counted', '', cells + [None, None])
+    dch = load('dchold_op.json')
+    if dch:
+        nu = sum(1 for r in dch['rows'] if r.get('op_stable') is False and r['models'] in sets)
+        lines.append('\n**DC bias after the inputs drift (operating point with the real pseudo-resistors, no input; AC around it; '
+                     '`dchold.md`)**' + (f' ({nu} DC solutions that the circuit does not stay in are left out; LOG.md)' if nu else '') + '\n')
+        lines.append(head)
+        # DC solutions that a 60 s transient started from them leaves are not where the circuit settles (char_dchold.py verify)
+        D = [dict(r, out_dev_abs_mv=abs(r['out_minus_vref_mv'])) for r in dch['rows'] if 'error' not in r and r.get('op_stable') is not False]
+        for key, label, unit, how, nd in (('input_cm_below_vref_mv', 'Input common mode below VREF after the drift', 'mV', 'max', 0),
+                                          ('out_dev_abs_mv', 'Output distance from VREF after the drift', 'mV', 'max', 0),
+                                          ('gain_10hz_db', 'Gain at 10 Hz after the drift', 'dB', 'min', 1),
+                                          ('f_l_hz', 'High-pass corner after the drift (AC; blank below 1 mHz)', 'Hz', 'range', -1)):
+            cs = {v: ac_cells(D, key, how, nd, v, sets) for v in VIEWS}
+            row(label, unit, [cs['schematic'].get('typ'), cs['layout'].get('typ'), cs['schematic'].get('w50'),
+                              cs['layout'].get('w50'), cs['schematic'].get('w70'), cs['layout'].get('w70'), None, None])
+        cells = []
+        for lim in (None, 50, 70):
+            for v in VIEWS:
+                R = [r for r in D if r['view'] == v and r['models'] in sets and (lim is None or r['temp'] <= lim)
+                     and (lim is not None or (r['corner'], r['vdd'], r['temp']) == TYP)]
+                if not R:
+                    cells.append(None); continue
+                bad = [r for r in R if not r['works']]
+                if lim is None:
+                    cells.append(', '.join(f'{"fails" if not r["works"] else "works"} [{TAG[r["models"]]}]' for r in R))
+                else:
+                    cells.append(f'{len(bad)} of {len(R)}')
+        row('Conditions where the amplifier no longer works after the drift (output more than 100 mV from VREF or '
+            'gain more than 1 dB from 37.8 dB), both model sets counted', '', cells + [None, None])
+        dtr = load('dchold_tran.json')
+        if dtr:
+            T = [r for r in dtr['rows'] if 'error' not in r and r['models'] in sets and (r['corner'], r['vdd'], r['temp']) == TYP]
+            if T:
+                txt = ', '.join(('not within ' + f'{r["t_end_s"]:.0f} s' if r['t_cm_100mv_s'] is None else f'{r["t_cm_100mv_s"]:.0f} s')
+                                + f' [{TAG[r["models"]]}]' for r in T)
+                row('Time until the input common mode is 100 mV below VREF (transient, no input)', '', [txt] + [None] * 7)
     if mc:
         lines.append('\n**Monte Carlo at tt, 1.8 V, 27 °C** (mean ± 3σ, or median and minimum for CMRR)\n')
         lines.append(head)

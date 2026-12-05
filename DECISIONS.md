@@ -26,7 +26,8 @@ One line of context, the choice, the reason. Newest at the bottom of each sectio
   - **Operating point:** each linear pseudo-resistor gets a parallel 1e12 Ω branch in series with a 1e19 H inductor, which is a short at DC and open at every analysis frequency. This lets the operating point converge with R0 up to 1e15 Ω, adds no AC load and no noise, and is checked by f_L matching 1/(2π R0 C2).
 - **Corners:**
   - **AC sweep:** 5 process corners, 1.62 / 1.8 / 1.98 V (±10 %), and 0 / 27 / 37 / 50 / 70 °C, for the schematic and the extracted layout, with both model sets.
-  - **Transient tests:** the typical point for both views, plus four corners for the schematic only: ss/1.62 V/0 °C, sf/1.62 V/0 °C, ff/1.98 V/70 °C and fs/1.98 V/70 °C. Transient runs cost minutes each, and these corners bound the pseudo-resistor and supply extremes.
+  - **Transient tests:** the typical point for both views, plus three corners for the schematic only: sf/1.62 V/0 °C, ff/1.98 V/70 °C and fs/1.98 V/70 °C. Transient runs cost minutes each, and these corners bound the pseudo-resistor and supply extremes.
+    - ss/1.62 V/0 °C was in the first plan and is left out: the amplifier oscillates there while reset is high (phase margin −18° classic, −8° continuous), so reset cannot initialise it and every transient result would describe the oscillation (LOG, 5 Dec). The oscillation itself is reported.
 - **Noise and NEF bands:**
   - Noise is integrated over 0.5–100 Hz and over 0.5–35 Hz.
   - NEF and PEF are given over the amplifier's full −3 dB band, the convention of Harrison and Charles, and over 0.5–100 Hz. Both use the total supply current, bias included.
@@ -45,6 +46,13 @@ One line of context, the choice, the reason. Newest at the bottom of each sectio
 - **Noise breakdown:** ngspice's per-generator output noise (needs the pts_per_summary argument), grouped by block, referred to the input with the analysis' own gain, integrated over the band. The sum of generators matches the total to better than 1e-12. Schematic only (post-layout noise is within 1 %).
 - **Operating point table:** ngspice device operating-point values at tt/1.8 V/27 °C, both model sets, schematic.
 - **Electrode DC offset test:** ±300 mV, present from power-up. This is a proposed value, pending a citation and your approval.
+- **Transient solver settings (5 Dec):** ngspice's default charge tolerance leaves tens of mV of error on the floating amplifier input (LOG). Two settings, both with gmin = 1e-15 and abstol = 1e-15:
+  - THD, electrode offset, reset and the short with-reset artifact runs: chgtol = 1e-18, reltol = 1e-4, gear integration (±0.6 mV after a 1 s power-up against a 5 µs reference).
+  - The 60 s no-reset artifact runs: chgtol = 1e-18 with the default trapezoidal method and reltol (+2.2 / −1.3 mV). With gear and reltol = 1e-4 a quiet 60 s run did not finish in 25 minutes.
+- **Artifact recovery:** measured against a control run with the same settings and source breakpoints but a zero-height step, so the drift that is there without an artifact is not counted as non-recovery. Recovered = the difference back within 100 mV and within 10 mV at the output (1.3 and 0.13 mV at the electrode) and staying there. The control's own drift is reported next to it.
+- **THD bound:** THD is fitted with a quadratic drift term. The interharmonic floor (15, 25, 35, 45 Hz) measures what the numerics leave; a THD within 3× that floor is reported as an upper bound, "< 3 × floor".
+- **Loop stability:** Middlebrook's double injection at the OTA's inverting input, two AC runs per condition, pseudo-resistors linearised at R0, in normal operation and with reset high. Checked first on a test loop against the exact return ratio, and in the time domain at seven conditions (`osc.md`). Phase margin is read at the last unity-gain crossing.
+- **DC bias after the inputs drift (5 Dec):** the DC operating point with the real (nonlinear) pseudo-resistors is where the circuit goes when left alone with no input. AC around that operating point gives the gain and band the amplifier has then. Long transients (no input, up to 30 minutes, step limit 0.5 s) check that it really goes there and give the time scale. A first scan with 60 s runs was stopped (LOG): 60 s cannot show a drift that takes about 20 minutes at 27 °C.
 
 ## Reporting
 

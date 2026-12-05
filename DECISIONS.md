@@ -54,6 +54,25 @@ One line of context, the choice, the reason. Newest at the bottom of each sectio
 - **Loop stability:** Middlebrook's double injection at the OTA's inverting input, two AC runs per condition, pseudo-resistors linearised at R0, in normal operation and with reset high. Checked first on a test loop against the exact return ratio, and in the time domain at seven conditions (`osc.md`). Phase margin is read at the last unity-gain crossing.
 - **DC bias after the inputs drift (5 Dec):** the DC operating point with the real (nonlinear) pseudo-resistors is where the circuit goes when left alone with no input. AC around that operating point gives the gain and band the amplifier has then. Long transients (no input, up to 30 minutes, step limit 0.5 s) check that it really goes there and give the time scale. A first scan with 60 s runs was stopped (LOG): 60 s cannot show a drift that takes about 20 minutes at 27 °C.
 
+## Review of part A (owner, 5 Dec 2026)
+
+- **v1 sign-off:** small-signal specifications over 0–50 °C, with three v1 limitations that B fixes, stated next to every temperature claim (READMEs, docs and the paper draft):
+  1. reset can oscillate (phase margin during reset about 5° at typical, at or below 0° at cold, low-supply corners);
+  2. the input bias drifts about 0.38 V below VREF (minutes at 27 °C, seconds at 70 °C); after the drift the amplifier fails at ss from 37–50 °C (classic models);
+  3. without reset, an artifact of ±20 or ±50 mV is not recovered within 59 s.
+- **Electrode offset test:** ±300 mV, labelled "ECG convention (Kruse and Lee, 2008), stricter than EEG needs". The EEG value in IEC 80601-2-26 (clause 201.12.1.103) replaces it if the owner obtains the standard.
+- **Budgets for B:**
+  - power at most 28 µW per channel (v1), aim 20 µW;
+  - area: v1's tile, 161 × 226 µm; where the bias element, the 40 Hz pole or a larger C2 do not fit, report the area each needs and the owner decides;
+  - f_L between 0.05 and 0.3 Hz over 0–70 °C, all corners and Monte Carlo 3σ (the detector's 0.5 Hz band edge loses at most about 1.3 dB); if the hand analysis shows it cannot be met, report the best achievable window before any layout;
+  - phase margin at least 45° in every mode, reset included, at every PVT condition, post-layout;
+  - input bias: with leakage included, both inputs' DC point within 20 mV of VREF at every corner from 0 to 70 °C, confirmed by one long transient at the worst corner; the hand analysis includes an n-well leakage estimate, since the netlists lack it;
+  - artifacts: with reset, a ±50 mV artifact cleared within 15 ms and the step at reset release under 5 mV post-layout at every corner; without reset, the expected recovery time follows from the new f_L and is given in the hand analysis;
+  - CMRR: at most one 4× step in C2 area, and only if it fits; the rest is reported as a limitation.
+- **Chopper stretch goal:** cut first; confirmed by 1 January.
+- **Part D additions:** the CV bullets and the one-pager get noise about 2.9 µVrms, PSRR about 83 dB and the v1 limitations.
+- **Public repository:** no trace of the assistant (no co-author trailers, no session links, no home-directory paths); a check runs before every push. Notes about the assistant live only in a private repository.
+
 ## Reporting
 
 - **Worse of the two model sets:** every headline number is the worse of classic and continuous, and the set is named.

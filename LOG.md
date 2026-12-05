@@ -210,3 +210,10 @@ Scripts: `design/sim/b/b_bias.py` (bias and f_L element bias), `b_design.py` (OT
 - **The hand analysis was wrong about reset stability.** It assumed the OTA drives 0.6 pF during reset. With the reset switch closed, C1 (11.95 pF) hangs on the OTA output through the switch, as in v1. First simulations of a hard-switch reset gave phase margins near 0°. A resistive ("soft") reset of some tens of MΩ keeps the loop at its normal-mode crossover and gave 45–70° in a first study with an ideal resistor; a replica-biased NMOS reset element is drawn in `b_design.py` and is not yet verified.
 - **The degenerated load mirror of the hand analysis did not leave the input pair enough headroom** with v1's 7/60 mirror (the first-stage output sat 0.05 V below the tail). The mirror is now a low-threshold NMOS of the same gate area and W/L 4.2.
 - **Open:** a first Monte Carlo of the real bias gave σ(ln f_L) of about 0.25, more than the hand estimate, so the window including 3σ is not yet met; `b_fl_mismatch.py` is running to find which devices dominate (R_S alone has σ = 1.5 % in the PDK model).
+
+## 5 Dec 2026 — B schematic: which devices set the f_L spread (`design/results/b/fl_mismatch.md`, classic, 60 samples)
+
+- **The bias generator still dominates.** With the 16× devices the unit current spreads by 3.45 % (1σ) and σ(ln f_L) is 0.241. Four times more bias-device area gives 2.34 % and 0.181.
+- **R_S is not the cause:** drawing it 16× or 64× larger moves σ(ln f_L) only from 0.241 to 0.224.
+- **The 4 × 4-unit element variant is not a clean test** (σ rose to 0.352 and the median fell to 0.088 Hz): a series stack does not behave as one unit at these currents. It needs a different experiment before any conclusion about the elements.
+- **Consequence:** the window including 3σ needs more than 16× bias area, or a bias whose unit current depends less on threshold mismatch. Not yet decided; the owner will be told with numbers.

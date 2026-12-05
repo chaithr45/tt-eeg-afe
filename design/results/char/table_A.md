@@ -10,13 +10,14 @@ supply and temperature. Corners: tt, ff, ss, fs, sf; supply 1.62, 1.8, 1.98 V (�
 0, 27, 37, 50, 70 °C. Typical = tt, 1.8 V, 27 °C. Test environment: 500 Ω + 5 pF pad path at the
 input and the output, 15 pF ∥ 1 MΩ load. The v1 specification is 0–50 °C; the 0–70 °C column is
 reported for completeness (DECISIONS.md). Transient runs: ngspice gear integration with chgtol = 1e-18 C
-and reltol = 1e-4; at the default tolerances the floating amplifier input collects numerical charge errors
-of tens of mV at the output (LOG.md, 5 Dec). Artifact recovery is the time until the output is back within
-100 mV or 10 mV of its value before the step and stays there; each cell is the worse of the two step
-polarities and names it. A THD within 3 times the run's numerical floor (the fit's content at 15, 25, 35
+and reltol = 1e-4, except the 60 s no-reset artifact runs (trapezoidal, default reltol, chgtol = 1e-18 C);
+at the default charge tolerance the floating amplifier input collects numerical charge errors of tens of mV
+at the output (LOG.md, 5 Dec). Artifact recovery is the time until the output is back within 100 mV or
+10 mV of a control run with no step (same settings) and stays there; each cell is the worse of the two
+step polarities and names it. A THD within 3 times the run's numerical floor (the fit's content at 15, 25, 35
 and 45 Hz) is given as an upper bound.
 
-Not yet available: tran (TODO(measure)).
+**Transient results are PARTIAL (tran_partial.json): the run has not finished.**
 
 **Small signal (AC and noise analyses; pseudo-resistors linearised at their R0)**
 
@@ -65,3 +66,23 @@ Not yet available: tran (TODO(measure)).
 | CMRR at 0.5 Hz after re-referencing, two channels on one die (dB) | – | – | – | – | – | – | median 46.5, min 36.2 [cl, within, n = 200] | median 47.0, min 37.9 [cl, within, n = 200] |
 | CMRR at 50 Hz after re-referencing, channels on two chips (dB) | – | – | – | – | – | – | median 49.4, min 35.2 [co, die pairs, n = 100] | median 48.7, min 38.7 [co, die pairs, n = 100] |
 | CMRR at 0.5 Hz after re-referencing, channels on two chips (dB) | – | – | – | – | – | – | median 44.3, min 34.6 [co, die pairs, n = 100] | median 44.9, min 37.8 [co, die pairs, n = 100] |
+
+**Large signal (transient analyses with the MOS pseudo-resistors)** (worst corners: sf at 1.62 V and 0 °C; ff and fs at 1.98 V and 70 °C; schematic only. ss at 1.62 V and 0 °C is left out because the amplifier oscillates there while reset is high, so reset cannot initialise it)
+
+| Metric | Typical, schematic | Typical, layout | Worst 0–50 °C, schematic | Worst 0–50 °C, layout | Worst 0–70 °C, schematic | Worst 0–70 °C, layout | Monte Carlo, schematic | Monte Carlo, layout |
+|---|---|---|---|---|---|---|---|---|
+| THD, 0.1 mVpp at 10 Hz (%) | < 0.1969 (numerical floor) [cl] | < 0.0015 (numerical floor) [cl] | < 0.1969 (numerical floor) [cl] | – | < 0.1969 (numerical floor) [cl] | – | – | – |
+| THD, 0.5 mVpp at 10 Hz (%) | < 0.0289 (numerical floor) [cl] | – | < 0.0289 (numerical floor) [cl] | – | < 0.0289 (numerical floor) [cl] | – | – | – |
+| THD, 1 mVpp at 10 Hz (%) | < 0.0114 (numerical floor) [cl] | – | < 0.0114 (numerical floor) [cl] | – | < 0.0114 (numerical floor) [cl] | – | – | – |
+| Gain from the 1 mVpp tone fit (dB) | 37.79 [cl] | – | 37.79 [cl] | – | 37.79 [cl] | – | – | – |
+| THD, 1 mVpp on a +300 mV electrode offset (%) | < 0.0211 (numerical floor) [cl] | – | < 0.0211 (numerical floor) [cl] | – | < 0.0211 (numerical floor) [cl] | – | – | – |
+| THD, 1 mVpp on a −300 mV electrode offset (%) | < 0.0189 (numerical floor) [cl] | – | < 0.0189 (numerical floor) [cl] | – | < 0.0189 (numerical floor) [cl] | – | – | – |
+| Gain on a +300 mV electrode offset (dB) | 37.79 [cl] | – | 37.79 [cl] | – | 37.79 [cl] | – | – | – |
+| Gain on a −300 mV electrode offset (dB) | 37.79 [cl] | – | 37.79 [cl] | – | 37.79 [cl] | – | – | – |
+| Back within 100 mV of the output baseline after a ±20 mV artifact, no reset (time after the step) (s) | not within 59 s [cl, + step] | not within 59 s [cl, + step] | not within 59 s [cl, + step] | – | not within 59 s [cl, + step] | – | – | – |
+| Back within 10 mV of the output baseline after a ±20 mV artifact, no reset (time after the step) (s) | not within 59 s [cl, + step] | not within 59 s [cl, + step] | not within 59 s [cl, + step] | – | not within 59 s [cl, + step] | – | – | – |
+| Back within 100 mV of the output baseline after a ±50 mV artifact, no reset (time after the step) (s) | not within 59 s [cl, + step] | not within 59 s [cl, + step] | not within 59 s [cl, + step] | – | not within 59 s [cl, + step] | – | – | – |
+| Back within 10 mV of the output baseline after a ±50 mV artifact, no reset (time after the step) (s) | not within 59 s [cl, + step] | not within 59 s [cl, + step] | not within 59 s [cl, + step] | – | not within 59 s [cl, + step] | – | – | – |
+| Control run (no artifact): output drift in the 59 s after the step time, no reset (mV) | 22.9 [cl] | -3.3 [cl] | 135.7 [cl, sf 1.62 V 0 °C] | – | -417.3 [co, fs 1.98 V 70 °C] | – | – | – |
+| Artifact run minus control before the step (numerical mismatch) (mV) | 0.00 [cl] | 0.00 [cl] | 0.00 [cl] | – | 0.00 [cl] | – | – | – |
+| Output − VREF 5 s after reset release (70 °C corners) (mV) | – | – | – | – | -3.3 [co, ff 1.98 V 70 °C] | – | – | – |
